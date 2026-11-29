@@ -4,16 +4,21 @@
 # Déroulé : vérifie que /boot (ESP) est monté (sinon une MAJ du noyau
 # désynchronise l'ESP et ses modules → mode d'urgence), liste les mises à jour
 # du dépôt standard (checkupdates) et de l'AUR (pamac-cli) sans sudo, affiche
-# les actualités Arch pas encore lues (avec pause pour les lire), puis lance
-# les mises à jour standard (pacman) puis AUR (pamac), seulement si nécessaire.
+# les actualités Arch pas encore lues, demande UNE validation, puis seulement
+# alors le mot de passe, et lance pacman puis pamac.
 # Actualités déjà vues : ~/.local/state/update-system/arch-news-seen.
 #
-#   • le mot de passe n'est demandé que s'il y a vraiment quelque chose à faire ;
+#   • aucun mot de passe tant que la mise à jour n'est pas validée ;
 #   • tout échec (listage, montage, upgrade) est signalé et arrête le script :
 #     jamais de « système à jour » ou de « ✓ » non vérifiés ;
 #   • l'AUR n'est pas lancée si la mise à jour standard a échoué ;
 #   • le besoin de redémarrer est détecté de façon fiable (modules du noyau en
-#     cours disparus), indépendamment du nom du paquet noyau.
+#     cours disparus), indépendamment du nom du paquet noyau ;
+#   • une notification est envoyée à la fin, quel que soit le résultat.
+#
+# Présentation façon GNOME/Adwaita : marge commune de 2 espaces, titres en
+# casse de phrase et en gras, texte secondaire en gris, palette Adwaita,
+# tableaux à coins arrondis, aucune ligne de séparation pleine largeur.
 #
 # Outils utilisés :
 #   – dépôt standard : pacman (autonome, pas besoin du daemon pamac).
@@ -21,11 +26,12 @@
 #                      demande — service « static », jamais lancé au boot).
 #
 # 2026-11-22 : version remplaçant update-shelly.sh (Shelly désinstallé).
+# 2026-11-28 : validation avant mot de passe, pacman sans question cachée,
+#              total à télécharger, notification finale, refonte de l'affichage.
 #
 # Ptyxis est lancé avec --standalone : le processus vit aussi longtemps que sa
 # fenêtre, donc ce wrappeur attend vraiment la fin de la mise à jour avant de
-# nettoyer témoin et fichier temporaire (sans --standalone, une fenêtre Ptyxis
-# déjà ouverte faisait rendre la main tout de suite → script supprimé trop tôt).
+# nettoyer témoin et fichier temporaire.
 
 set -euo pipefail
 
@@ -52,172 +58,260 @@ function __u_cleanup --on-event fish_exit
     rm -f -- $flag $self 2>/dev/null
 end
 
-set -g BLUE 3584e4
+# Palette Adwaita (lisible sur fond sombre comme clair).
+set -g BLUE 1c71d8
 set -g GREEN 2ec27e
-set -g ORANGE ff7800
+set -g ORANGE e66100
 set -g RED e01b24
-set -g CYAN 62a0ea
 set -g DIM 77767b
 
-function __rule -a color
-    set -l w $COLUMNS
-    test -n "$w"; or set w 80
-    set_color $color
-    string repeat -n $w '━'
-    set_color normal
-end
+# --- Éléments d'affichage ------------------------------------
+# Tout le texte part de la même marge (2 espaces) ; le texte secondaire
+# est décalé de 2 espaces de plus et en gris.
 
-function __header -a title color
+# Titre de section : « Dépôts  · 12 paquets ».
+function __section -a title detail color
+    set -e __bar
     echo
-    __rule $color
+    printf '  '
     set_color --bold $color
-    printf '  %s\n' $title
+    printf '%s' $title
+    if test -n "$detail"
+        set_color normal
+        set_color $DIM
+        printf '  ·  %s' $detail
+    end
+    set_color normal
+    echo
+    echo
+end
+
+# Ligne d'état façon bannière Adwaita : barre colorée à gauche, symbole et
+# titre en couleur ; les lignes __detail qui suivent reprennent la barre.
+function __status -a symbol color text
+    set -g __bar $color
+    printf '  '
+    set_color $color
+    printf '▌ '
+    set_color --bold $color
+    printf '%s  %s' $symbol $text
     set_color normal
     echo
 end
 
-# Affiche un message d'erreur (1er argument = titre, suivants = détails),
-# notifie, attend ENTRÉE puis quitte.
+# Texte secondaire (gris), sous une ligne d'état ou dans une section.
+function __detail
+    for l in $argv
+        printf '  '
+        if set -q __bar
+            set_color $__bar
+            printf '▌ '
+            set_color normal
+            printf '   '
+        else
+            printf '   '
+        end
+        set_color $DIM
+        printf '%s\n' $l
+        set_color normal
+    end
+end
+
+function __close
+    set -e __bar
+    echo
+    read -P (set_color $DIM)'  Appuie sur Entrée pour fermer'(set_color normal) __ignored
+end
+
+# « 1 paquet », « 12 paquets ».
+function __count -a n word
+    test $n -gt 1; and printf '%d %ss' $n $word; or printf '%d %s' $n $word
+end
+
+# Notification de bureau (icône de pamac par CHEMIN ABSOLU : la résolution
+# par nom donnait une icône de repli).
+function __notify -a urgency body
+    command -q notify-send; or return
+    notify-send -u $urgency -a 'Mise à jour CachyOS' \
+        -i "$HOME/.local/share/icons/hicolor/scalable/apps/pamac-manager.svg" \
+        'Mise à jour CachyOS' "$body"
+end
+
+# Erreur : 1er argument = titre, suivants = détails ; notifie et quitte.
 function __fail
     set -l title $argv[1]
     set -e argv[1]
     echo
-    set_color --bold $RED
-    echo "✗  $title"
-    set_color normal
-    for l in $argv
-        echo "   $l"
-    end
-    if command -q notify-send
-        # -a fixe le nom d'application affiché (sinon « notify-send ») ;
-        # icône : pamac-manager. On passe le CHEMIN ABSOLU du fichier SVG :
-        # la résolution par nom ne marchait pas (le démon affichait une icône
-        # de repli), alors que le chemin absolu s'affiche correctement.
-        notify-send -u critical -a 'Mise à jour CachyOS' \
-            -i "$HOME/.local/share/icons/hicolor/scalable/apps/pamac-manager.svg" \
-            'Mise à jour CachyOS' "$title"
-    end
-    echo
-    read -P 'Fermer avec ENTRÉE '
+    __status '✖' $RED $title
+    __detail $argv
+    __notify critical $title
+    __close
     exit 1
 end
 
-# Extrait les noms des lignes « nom version -> nouvelle_version ».
-# Filtre aussi les lignes de progression des outils (synchronisation de bases…).
+# Noms de paquets, que pamac affiche « nom version -> nouvelle » ou « nom » (-q) ;
+# les lignes de progression (avec espaces) sont ignorées.
 function __names
     for l in $argv
-        string match -q -r '.+ -> .+' -- $l
-        and string replace -r '^([^ ]+).*' '$1' -- $l
+        set l (string trim -- $l)
+        if string match -q -r '.+ -> .+' -- $l
+            string replace -r '^([^ ]+).*' '$1' -- $l
+        else if string match -q -r '^[^ ]+$' -- $l
+            echo $l
+        end
     end
 end
 
-# Taille humaine d'un nombre d'octets (Ko, Mo, Go).
+# Taille lisible en unités françaises (o, Ko, Mo, Go), virgule décimale.
 function __hrsize -a bytes
     set -l n (math $bytes 2>/dev/null)
     test -n "$n"; or set n 0
     if test $n -lt 1024
-        printf '%do' $n
+        printf '%d o' $n
     else if test $n -lt 1048576
-        printf '%s Ko' (math -s1 "$n / 1024")
+        printf '%s Ko' (math -s1 "$n / 1024" | string replace . ,)
     else if test $n -lt 1073741824
-        printf '%s Mo' (math -s1 "$n / 1048576")
+        printf '%s Mo' (math -s1 "$n / 1048576" | string replace . ,)
     else
-        printf '%s Go' (math -s1 "$n / 1073741824")
+        printf '%s Go' (math -s1 "$n / 1073741824" | string replace . ,)
     end
 end
 
-# --- Vérif des outils utilisés ---------------------------------
-if not command -q pacman
-    __fail 'pacman est introuvable : impossible de mettre à jour le système.'
-end
-if not command -q pamac
-    __fail 'pamac est introuvable : impossible de gérer l’AUR.' \
-        'Installe-le : sudo pacman -S pamac-aur'
-end
-if not command -q checkupdates
-    __fail 'checkupdates est introuvable : impossible de lister les mises à jour.' \
-        'Installe-le : sudo pacman -S pacman-contrib'
-end
-if not command -q curl
-    echo '⚠  curl absent : les actualités Arch ne seront pas affichées.' >&2
+# Tableau à coins arrondis ; chaque ligne = champs séparés par « | ».
+# Colonnes : paquet (gras), versions (gris), taille (bleu), dépôt (gris).
+function __table
+    set -l headers 'Paquet' 'Version' 'Taille' 'Dépôt'
+    set -l w (string length -- $headers)
+    for r in $argv
+        set -l c (string split '|' -- $r)
+        for i in 1 2 3 4
+            test (string length -- $c[$i]) -gt $w[$i]; and set w[$i] (string length -- $c[$i])
+        end
+    end
+    set -l bars
+    for i in 1 2 3 4
+        set -a bars (string repeat -n (math $w[$i] + 2) '─')
+    end
+    set_color $DIM
+    printf '  ╭%s╮\n' (string join '┬' $bars)
+    printf '  │'
+    for i in 1 2 3 4
+        set_color normal
+        set_color --bold
+        printf ' %s ' (string pad -r -w $w[$i] -- $headers[$i])
+        set_color normal
+        set_color $DIM
+        printf '│'
+    end
+    echo
+    printf '  ├%s┤\n' (string join '┼' $bars)
+    set -l colors '' $DIM $BLUE $DIM
+    for r in $argv
+        set -l c (string split '|' -- $r)
+        printf '  │'
+        for i in 1 2 3 4
+            set_color normal
+            # Nom en gras (couleur du texte) ; tailles alignées à droite.
+            if test $i -eq 1
+                set_color --bold
+            else
+                set_color $colors[$i]
+            end
+            if test $i -eq 3
+                printf ' %s ' (string pad -w $w[$i] -- $c[$i])
+            else
+                printf ' %s ' (string pad -r -w $w[$i] -- $c[$i])
+            end
+            set_color normal
+            set_color $DIM
+            printf '│'
+        end
+        echo
+    end
+    printf '  ╰%s╯\n' (string join '┴' $bars)
+    set_color normal
 end
 
-# --- Bannière -------------------------------------------------
-set_color --bold $BLUE
-printf '\n  ◆  MISE À JOUR SYSTÈME  \n'
-set_color $DIM
-printf '     %s\n' (date +'%a %d %b %Y — %H:%M')
+# --- En-tête ---------------------------------------------------
+# Titre dans une pastille bleue (couleur d'accent Adwaita), date en gris.
+echo
+printf '  '
+set_color --bold --background 3584e4 ffffff
+printf ' ↻  Mise à jour du système '
 set_color normal
-__rule $BLUE
+echo
+set_color $DIM
+printf '  %s\n' (date +'%A %-d %B %Y · %H:%M')
+set_color normal
+
+# --- Vérification des outils ------------------------------------
+command -q pacman; or __fail 'pacman est introuvable.' 'Impossible de mettre à jour le système.'
+command -q pamac; or __fail 'pamac est introuvable.' 'Installe-le : sudo pacman -S pamac-aur'
+command -q checkupdates; or __fail 'checkupdates est introuvable.' 'Installe-le : sudo pacman -S pacman-contrib'
 
 # --- /boot : vérification + montage si besoin -----------------
 if not mountpoint -q /boot
-    set_color $ORANGE
     echo
-    echo '⚠  /boot n’est PAS monté : mise à jour du noyau dangereuse.'
-    set_color normal
-    echo 'Tentative de montage…'
+    __status '⚠' $ORANGE '/boot n’est pas monté'
+    __detail 'Une mise à jour du noyau serait dangereuse. Tentative de montage…'
     if not sudo mount /boot
         if not test -d /usr/lib/modules/(uname -r)
-            __fail 'Impossible de monter /boot. Mise à jour ANNULÉE.' \
-                'Les modules du noyau en cours ont disparu (noyau déjà mis à jour) :' \
-                'redémarre d’abord, puis relance la mise à jour.'
+            __fail 'Impossible de monter /boot : mise à jour annulée.' \
+                'Les modules du noyau en cours ont disparu (noyau déjà mis à jour).' \
+                'Redémarre d’abord, puis relance la mise à jour.'
         else
-            __fail 'Impossible de monter /boot. Mise à jour ANNULÉE.' \
+            __fail 'Impossible de monter /boot : mise à jour annulée.' \
                 'Vérifie : journalctl -u boot.mount'
         end
     end
-    set_color $GREEN
-    echo '✓  /boot monté.'
-    set_color normal
+    __status '✔' $GREEN '/boot monté'
 end
 
 # --- Listage des mises à jour (sans mot de passe) -------------
+echo
+set_color $BLUE
+printf '  ⋯  '
+set_color normal
+printf 'Recherche des mises à jour…\n'
+
 # Dépôt standard : checkupdates (pacman-contrib) synchronise une copie
-# temporaire des bases, sans sudo. « pacman -Qu » seul lirait les bases
-# locales, pas rafraîchies depuis le dernier -Syu → liste périmée.
-# Codes retour : 0 = mises à jour, 2 = aucune, autre = erreur.
+# temporaire des bases, sans sudo. Codes retour : 0 = mises à jour,
+# 2 = aucune, autre = erreur.
 set -l cu_err (mktemp)
 set -l std_upd (checkupdates 2>$cu_err)
 set -l st $status
 set -l cu_msg (cat $cu_err)
 rm -f -- $cu_err
 if test $st -ne 0 -a $st -ne 2
-    __fail "Impossible de lister les mises à jour du dépôt (checkupdates, code $st)." \
-        $cu_msg
+    __fail "Impossible de lister les mises à jour des dépôts (code $st)." $cu_msg
 end
 set -l repo_names (string replace -r '^([^ ]+).*' '$1' -- $std_upd)
 set -l std_count (count $std_upd)
 
-# AUR : pamac checkupdates liste dépôt + AUR ; on retire les noms du dépôt
-# déjà comptés pour ne garder que les paquets AUR.
+# AUR : pamac checkupdates liste dépôt + AUR ; on retire les noms du dépôt.
 # Codes retour : 0 = rien, 100 = mises à jour disponibles, autre = erreur.
-set -l aur_raw (pamac checkupdates --aur --devel -q 2>/dev/null)
+set -l aur_raw (pamac checkupdates --aur -q 2>/dev/null)
 set -l st $status
+set -l aur_failed 0
 if test $st -ne 0 -a $st -ne 100
-    set_color $ORANGE
-    echo "⚠  Listage AUR en échec (pamac, code $st) : l’AUR sera ignorée cette fois."
-    set_color normal
+    set aur_failed $st
     set aur_raw
 end
-set -l aur_mix (__names $aur_raw)
-set -l aur_names ()
-for n in $aur_mix
-    not contains -- $n $repo_names; and set -a aur_names $n
+set -l aur_names
+for n in (__names $aur_raw)
+    contains -- $n $repo_names; or set -a aur_names $n
 end
 set -l aur_count (count $aur_names)
 
 # --- Actualités Arch : seulement celles pas encore lues -------
-# Les titres déjà vus sont mémorisés dans un fichier d'état ; seules les
-# nouvelles actualités sont affichées. Elles ne sont marquées « lues »
-# qu'une fois la suite acceptée (si tu annules, elles reviendront).
+# Marquées « lues » seulement une fois la mise à jour acceptée.
 set -l state_dir (set -q XDG_STATE_HOME; and echo $XDG_STATE_HOME; or echo $HOME/.local/state)/update-system
 set -l seen_file $state_dir/arch-news-seen
-set -l seen ()
+set -l seen
 test -r $seen_file; and set seen (cat $seen_file)
 
-set -l news ()
-set -l all_titles ()
+set -l news
+set -l all_titles
 if command -q curl
     set -l feed (curl -s --max-time 10 https://archlinux.org/feeds/news/)
     set all_titles (string match -r '<title>[^<]+</title>' -- $feed \
@@ -225,7 +319,7 @@ if command -q curl
         | string replace -a '&amp;' '&' | string replace -a '&#39;' "'" \
         | string replace -a '&quot;' '"' | string replace -a '&lt;' '<' \
         | string replace -a '&gt;' '>')
-    # La 1ère entrée est le titre du flux ; on la retire.
+    # La 1ère entrée est le titre du flux.
     test (count $all_titles) -gt 1; and set -e all_titles[1]
     for t in $all_titles
         contains -- $t $seen; or set -a news $t
@@ -235,186 +329,149 @@ end
 function __mark_news_read -V state_dir -V seen_file -V all_titles
     test (count $all_titles) -gt 0; or return
     mkdir -p $state_dir
-    # Le flux ne garde que les ~10 dernières : on enregistre la liste
-    # actuelle, le fichier ne grossit donc jamais.
+    # Le flux ne garde que les ~10 dernières : le fichier ne grossit jamais.
     printf '%s\n' $all_titles > $seen_file
 end
 
+# --- Rien à faire ----------------------------------------------
+if test $std_count -eq 0 -a $aur_count -eq 0
+    __mark_news_read
+    echo
+    __status '✔' $GREEN 'Système à jour'
+    __detail 'Aucune mise à jour à installer.'
+    test $aur_failed -ne 0; and __detail "(AUR non vérifiée : pamac a échoué, code $aur_failed.)"
+    __notify low 'Système à jour : rien à installer.'
+    __close
+    exit 0
+end
+
+# --- Actualités ------------------------------------------------
 if test (count $news) -gt 0
-    __header "ACTUALITÉS ARCH — "(count $news)" nouvelle(s)" $CYAN
+    __section 'Actualités Arch' (__count (count $news) nouvelle) $BLUE
     for t in $news
-        echo "  ▸ $t"
+        printf '  •  %s\n' $t
     end
     echo
-    set_color $DIM
-    echo '  https://archlinux.org/news/'
-    set_color normal
-    if test $std_count -gt 0 -o $aur_count -gt 0
-        echo
-        set_color --bold $ORANGE
-        echo '  Lis ces actualités : certaines demandent une intervention manuelle.'
-        set_color normal
-        read -l -P '  Continuer la mise à jour ? [o/N] ' rep
-        if not string match -qir '^(o|oui|y|yes)$' -- $rep
-            __header 'ANNULÉ' $ORANGE
-            echo '  Mise à jour non lancée.'
-            echo
-            read -P 'Fermer avec ENTRÉE '
-            exit 0
+    __detail 'Certaines demandent une intervention manuelle : lis-les avant de continuer.' \
+        'https://archlinux.org/news/'
+end
+
+# --- Dépôts : tableau ------------------------------------------
+if test $std_count -gt 0
+    # Détails (taille, dépôt) lus dans la copie fraîche des bases
+    # synchronisée par checkupdates, sans root, via --print-format.
+    set -l cu_db (set -q TMPDIR; and string length -q -- "$TMPDIR"; and echo "$TMPDIR"; or echo /tmp)"/checkup-db-"(id -u)
+    set -l info_lines
+    test -d "$cu_db"; and set info_lines (pacman --dbpath "$cu_db" -S -u -p --print-format '%n|%s|%r' 2>/dev/null)
+    set -l rows
+    set -l total_bytes 0
+    for l in $std_upd
+        set -l f (string split ' ' -- $l)             # nom ancienne -> nouvelle
+        set -l name $f[1]
+        set -l size ''
+        set -l repo ''
+        for i in $info_lines
+            set -l fld (string split '|' -- $i)
+            if test "$fld[1]" = "$name"
+                set size (__hrsize $fld[2])
+                set repo $fld[3]
+                set total_bytes (math $total_bytes + $fld[2])
+                break
+            end
         end
+        set -a rows "$name|$f[2] → $f[4]|$size|$repo"
     end
+    __section 'Dépôts' (__count $std_count paquet)' · '(__hrsize $total_bytes)' à télécharger' $BLUE
+    __table $rows
+end
+
+# --- AUR : liste ------------------------------------------------
+if test $aur_count -gt 0
+    __section 'AUR' (__count $aur_count paquet) $ORANGE
+    for n in $aur_names
+        printf '  •  %s\n' $n
+    end
+else if test $aur_failed -ne 0
+    echo
+    __status '⚠' $ORANGE 'AUR non vérifiée'
+    __detail "pamac a échoué (code $aur_failed) : l’AUR sera ignorée cette fois."
+end
+
+# --- Validation unique, AVANT tout mot de passe ---------------
+echo
+read -l -P '  Lancer la mise à jour ? [O/n] ' rep
+if string match -qir '^(n|non|no)$' -- $rep
+    echo
+    __status '–' $DIM 'Mise à jour annulée'
+    __detail 'Aucun mot de passe n’a été demandé.'
+    __close
+    exit 0
 end
 __mark_news_read
 
-# --- Mise à jour effective ------------------------------------
 set -l running_kernel (uname -r)
 set -l did_std 0
 set -l did_aur 0
 
 if test $std_count -gt 0
-    __header "MISE À JOUR SYSTÈME (dépôt) — $std_count paquet(s)" $BLUE
-    # Tableau : noms, versions, taille et dépôt d'origine en bout de ligne.
-    # Détails lus dans la copie de bases fraîche synchronisée par checkupdates
-    # (sans root) via --print-format.
-    set -l cu_db (set -q TMPDIR; and string length -q -- "$TMPDIR"; and echo "$TMPDIR"; or echo /tmp)"/checkup-db-"(id -u)
-    set -l info_lines ()
-    if test -d "$cu_db"
-        set info_lines (pacman --dbpath "$cu_db" -S -u -p --print-format '%n|%v|%s|%r' 2>/dev/null)
-    end
-    # Rassemble les lignes puis calcule la largeur de chaque colonne.
-    set -l rows ()
-    for l in $std_upd
-        set -l f (string split ' ' -- $l)             # repo/name old -> new
-        set -l name (string replace -r '^[^/]+/' '' -- $f[1])
-        set -l ver "$f[2] -> $f[4]"
-        set -l sz ''
-        set -l repo ''
-        # Recherche de la ligne info (nom | nouvelle version | taille | dépôt)
-        # par comparaison du 1er champ : `string match -r` ne renverrait ici que
-        # le groupe capturé, pas toute la ligne.
-        set -l hit ''
-        for i in $info_lines
-            set -l fld (string split '|' -- $i)
-            if test "$fld[1]" = "$name"
-                set hit $i
-                break
-            end
-        end
-        if test -n "$hit"
-            set -l p (string split '|' -- $hit)       # name | new | bytes | repo
-            set sz (__hrsize $p[3])
-            set repo $p[4]
-        end
-        set -a rows "$name|$ver|$sz|$repo"
-    end
-    set -l w1 6    # Paquet
-    set -l w2 19   # Ancienne -> Nouvelle
-    set -l w3 6    # Taille
-    set -l w4 5    # Dépôt
-    for r in $rows
-        set -l c (string split '|' -- $r)
-        test (string length -- $c[1]) -gt $w1; and set w1 (string length -- $c[1])
-        test (string length -- $c[2]) -gt $w2; and set w2 (string length -- $c[2])
-        test (string length -- $c[3]) -gt $w3; and set w3 (string length -- $c[3])
-        test (string length -- $c[4]) -gt $w4; and set w4 (string length -- $c[4])
-    end
-    set_color $BLUE
-    printf '┌─%s─┬─%s─┬─%s─┬─%s─┐\n' (string repeat -n $w1 '─') (string repeat -n $w2 '─') (string repeat -n $w3 '─') (string repeat -n $w4 '─')
-    set_color --bold $BLUE
-    printf '│ %s │ %s │ %s │ %s │\n' \
-        (string pad -w $w1 -- 'Paquet') \
-        (string pad -w $w2 -- 'Ancienne -> Nouvelle') \
-        (string pad -w $w3 -- 'Taille') \
-        (string pad -w $w4 -- 'Dépôt')
-    set_color $BLUE
-    printf '├─%s─┼─%s─┼─%s─┼─%s─┤\n' (string repeat -n $w1 '─') (string repeat -n $w2 '─') (string repeat -n $w3 '─') (string repeat -n $w4 '─')
-    for r in $rows
-        set -l c (string split '|' -- $r)
-        set_color $BLUE
-        printf '│ '
-        set_color --bold $BLUE
-        printf '%s' (string pad -w $w1 -- $c[1])
-        set_color $BLUE
-        printf ' │ '
-        set_color $DIM
-        printf '%s' (string pad -w $w2 -- $c[2])
-        set_color $BLUE
-        printf ' │ '
-        set_color $CYAN
-        printf '%s' (string pad -w $w3 -- $c[3])
-        set_color $BLUE
-        printf ' │ '
-        set_color $DIM
-        printf '%s' (string pad -w $w4 -- $c[4])
-        set_color $BLUE
-        echo ' │'
-    end
-    printf '└─%s─┴─%s─┴─%s─┴─%s─┘\n' (string repeat -n $w1 '─') (string repeat -n $w2 '─') (string repeat -n $w3 '─') (string repeat -n $w4 '─')
-    set_color normal
-    echo
-    # et on filtre aussi la ligne « Packages (N) » qu'affiche pacman lui-même.
-    # --color=always conserve les couleurs syntaxiques de pacman malgré le
-    # filtre en pipe ; stderr (progression, erreurs) n'est pas pipé.
-    sudo pacman -Syu --color=always | perl -pe '
-        s/\e\[[0-9;]*m//g;
-        if (/^Packages\s*\((\d+)\)/) {
-            my $n = $1;
-            my @pkgs = grep { length } split /\s+/, (split /\)/, $_, 2)[1];
-            my @names = map {
-                my $x = $_;
-                $x =~ s{^[^/]+/}{};   # retire « dépôt/ »
-                $x =~ s{-[^-]+$}{};   # retire l’éventuel -pkgrel (peut être « -1.1 »)
-                $x =~ s{-[^-]+$}{};   # retire la version
-                $x
-            } @pkgs;
-            $_ = "\e[1;38;2;53;132;228mPackages ($n)\e[0m " . join(" ", @names) . "\n";
-        }
+    __section 'Installation' 'dépôts' $BLUE
+    # Déjà validé : --noconfirm supprime la question de pacman (invisible
+    # derrière le filtre). En cas de conflit, pacman garde sa réponse par
+    # défaut et s'arrête : l'échec est signalé. Le filtre retire la liste et
+    # les tailles natives (déjà dans le tableau) et aligne le reste sur la marge.
+    sudo pacman -Syu --noconfirm --color=always | perl -ne '
+        my $plain = $_ =~ s/\e\[[0-9;]*m//gr;
+        next if $plain =~ /^(Paquets|Packages)\s*\(\d+\)/;
+        next if $plain =~ /^(Taille (totale|de mise)|Total (Download|Installed) Size|Net Upgrade Size)/;
+        next if $plain =~ /(Procéder à l.installation|Proceed with installation)/;
+        next if $plain =~ /^\s*$/;
+        print "  $_";
     '
     set -l ps $pipestatus
     if test $ps[1] -ne 0
-        __fail 'La mise à jour système a échoué ou a été interrompue.' \
-            'La mise à jour AUR n’a pas été lancée.'
+        __fail 'La mise à jour des dépôts a échoué ou a été interrompue.' \
+            'La mise à jour AUR n’a pas été lancée.' \
+            'En cas de conflit de paquets, relance à la main : sudo pacman -Syu'
     end
     set did_std 1
 end
 
 if test $aur_count -gt 0
-    __header "MISE À JOUR AUR — $aur_count paquet(s)" $ORANGE
-    pamac upgrade --aur --devel
-    or __fail 'La mise à jour AUR a échoué ou a été interrompue.' \
-        (test $did_std -eq 1; and echo 'La mise à jour du dépôt, elle, a bien été faite.')
+    __section 'Installation' 'AUR' $ORANGE
+    if not pamac upgrade --aur --no-confirm
+        if test $did_std -eq 1
+            __fail 'La mise à jour AUR a échoué ou a été interrompue.' \
+                'Les dépôts, eux, ont bien été mis à jour.'
+        else
+            __fail 'La mise à jour AUR a échoué ou a été interrompue.'
+        end
+    end
     set did_aur 1
 end
 
 # --- Verdict final --------------------------------------------
-__header 'TERMINÉ' $GREEN
-if test $did_std -eq 1 -o $did_aur -eq 1
-    set_color $GREEN
-    printf '  ✓  Mise à jour effectuée'
-    set_color normal
-    test $did_std -eq 0; and printf ' (dépôt inchangé)'
-    test $did_aur -eq 0; and printf ' (AUR inchangée)'
+echo
+set -l what
+test $did_std -eq 1; and set -a what (__count $std_count paquet)' des dépôts'
+test $did_aur -eq 1; and set -a what (__count $aur_count paquet)' AUR'
+__status '✔' $GREEN 'Mise à jour terminée'
+__detail (string join ' et ' $what)' mis à jour.'
+# Fiable quel que soit le nom du paquet noyau : si les modules du noyau
+# en cours ont disparu, il a été remplacé.
+if not test -d /usr/lib/modules/$running_kernel
     echo
-    echo
-    # Fiable quel que soit le nom du paquet noyau (linux, linux-cachyos…) :
-    # si les modules du noyau en cours ont disparu, il a été remplacé.
-    if not test -d /usr/lib/modules/$running_kernel
-        set_color --bold $ORANGE
-        echo '  ⚠  Le noyau a été mis à jour : redémarre pour utiliser le nouveau noyau.'
-        set_color normal
-        echo
-    end
+    __status '⚠' $ORANGE 'Redémarrage nécessaire'
+    __detail 'Le noyau a été mis à jour : redémarre pour l’utiliser.'
+    __notify normal 'Mise à jour terminée. Redémarre pour utiliser le nouveau noyau.'
 else
-    set_color $GREEN
-    echo '  Rien à faire — système à jour.'
-    set_color normal
-    echo
+    __notify low 'Mise à jour terminée.'
 end
-
-read -P 'Fermer avec ENTRÉE '
+__close
 FISH
 
-touch -- "$flag"
+# PID du wrappeur dans le témoin : la tuile Quick Settings vérifie qu'il vit
+# encore pendant toute la mise à jour (sinon elle repasse au gris après 10 min).
+echo $$ > "$flag"
 
 # Fenêtre Ptyxis maximisée, instance autonome : la commande ne rend la main
 # qu'à la fermeture de la fenêtre.
