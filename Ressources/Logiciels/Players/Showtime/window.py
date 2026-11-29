@@ -347,6 +347,7 @@ class Window(Adw.ApplicationWindow):
         self.select_language(0)
         self.rate = "1.0"
 
+        self._pipeline_connection.connect(self.pipeline)  # [ogu] réarm auto-play (fenêtre unique)
         self.play.props.uri = uri
         self._try_auto_subtitles(uri)
         self.pause()
