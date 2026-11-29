@@ -331,7 +331,7 @@ Aligner le port d'écoute sur les [règles du pare-feu](06-network.md#61--config
 Port 2234, réglage sur wlan0, réglage de l'UI.
 ## 10.5 — Showtime
 
-[**Showtime**](https://apps.gnome.org/Showtime/) est le lecteur vidéo GNOME retenu dans ce setup.
+[**Showtime**](https://apps.gnome.org/Showtime/) est le lecteur vidéo GNOME retenu dans ce setup. Ce setup lui applique **trois correctifs locaux** (clavier, sous-titres externes, fenêtre unique), tous conservés dans `Ressources/Logiciels/Players/Showtime/` et ré-injectables après chaque mise à jour.
 
 Installation et lancement :
 
@@ -339,6 +339,15 @@ Installation et lancement :
 sudo pacman -Syu --needed showtime
 showtime
 ```
+
+Contenu du dossier des correctifs :
+
+| Fichier | Rôle |
+| --- | --- |
+| `window.py` | Fichier `window.py` **complet corrigé** (clavier + SRT + réarm auto-play), aligné sur la version actuellement installée. |
+| `main.py` | Fichier `main.py` **complet corrigé** (fenêtre unique), aligné sur la version actuellement installée. |
+| `patch_showtime.py` | Script de **ré-injection des trois correctifs** après une mise à jour — additif, idempotent, basé sur la version neuve du paquet. |
+| `README.md` | Mode d’emploi détaillé. |
 
 ### Astuce d’interface — sauts proportionnels et suppression du fichier en cours
 
@@ -350,43 +359,57 @@ Un petit correctif local de `window.py` personnalise le clavier : recherche prop
 - **Supr** : déplace le fichier vidéo en cours vers la **corbeille** (dialogue de confirmation, fichiers locaux uniquement, Showtime se ferme ensuite).
 - **Volume** : déplacé sur `Ctrl + ↑ / ↓` (les flèches ↑/↓ étant réutilisées pour les sauts de 5 %).
 
-Le correctif est conservé dans le dépôt : `Ressources/Logiciels/Players/Showtime/window.py`.
+Le correctif (dans `window.py`) est conservé dans le dépôt.
 
 ### Astuce — chargement automatique des sous-titres externes (SRT)
 
 Par défaut Showtime n’affiche pas les fichiers `.srt` externes dans son menu (il faut « Ajouter un fichier de sous-titres… »). Un correctif local fait que, à l’ouverture d’une vidéo `video.mp4`, Showtime charge automatiquement un fichier jumeau nommé `video.fr.srt` (prioritaire) ou `video.srt`, sans aucun menu. Pratique pour des sous-titres français générés à côté des vidéos.
 
-Le correctif est en deux fichiers dans `Ressources/Logiciels/Players/Showtime/` :
-- `window.py` : fichier complet corrigé (clavier **+** SRT), référence pour une réinstallation (`pkexec cp`, voir plus bas) ;
-- `patch_showtime.py` : **script de ré-injection des DEUX** correctifs (clavier + SRT) après une mise à jour — additif/idempotent, basé sur la version neuve du paquet.
+Le correctif (dans `window.py`) branche le fichier trouvé via `self.play.props.suburi` — le même mécanisme interne que « Ajouter un fichier de sous-titres ».
 
-> **⚠️ Après une mise à jour de Showtime :** le paquet remplace `window.py` et efface les correctifs. Il ne faut **pas** écrire un ancien fichier entier à la place du nouveau (risque d’incompatibilité qui empêche Showtime de se lancer). Il faut réinjecter **uniquement les blocs des correctifs** sur le `window.py` neuf — fait automatiquement par le script :
+### Astuce — fenêtre unique (réutilisation de la fenêtre)
+
+Par défaut, double-cliquer une 2ᵉ vidéo pendant qu’une autre est ouverte **empile une nouvelle fenêtre**. Le correctif change ce comportement :
+
+- **ouvrir une nouvelle vidéo réutilise la fenêtre déjà ouverte** : la vidéo courante est remplacée dans la même fenêtre, qui **démarre directement en lecture** (comme une fenêtre neuve, y compris la reprise si une position a été mémorisée) ;
+- une seule fenêtre reste ouverte, au même endroit / même taille ;
+- l’action **« Nouvelle fenêtre »** (Ctrl+N, clic droit sur l’icône → Nouvelle fenêtre) **continue de créer une vraie nouvelle fenêtre**, volontairement.
+
+Mécanique (deux points) :
+- dans `main.py`, `do_activate()` **réutilise la fenêtre visible** (`active_window`) au lieu d’en créer toujours une nouvelle, sauf demande explicite (`_force_new_window` via l’action « Nouvelle fenêtre ») ;
+- dans `window.py`, `play_video()` **réarme le connecteur `source-setup`** (`_pipeline_connection.connect(self.pipeline)`) avant de changer l’URI : ce connecteur est one-shot dans Showtime (il actionne le démarrage automatique), donc sans ce réarm une 2ᵉ vidéo ouverte dans la même fenêtre resterait **en pause**.
+
+> Le fichier `.desktop` garde `showtime --new-window %U` : sans cette option, Showtime **abandonne** purement et simplement le fichier quand une instance tourne déjà. Avec elle, l’invocation est transférée à l’instance principale, et le correctif « fenêtre unique » fait le reste.
+
+### Ré-injection après une mise à jour de Showtime
+
+> **⚠️** Après une mise à jour, le paquet **réécrit `window.py` ET `main.py`** et efface les correctifs. Il ne faut **pas** écrire un ancien fichier entier à la place du nouveau (risque d’incompatibilité qui empêche Showtime de se lancer). Il faut réinjecter **uniquement les blocs des correctifs** sur les fichiers neufs — fait automatiquement par le script unique :
 > ```fish
 > pkexec python3 "Ressources/Logiciels/Players/Showtime/patch_showtime.py"
 > ```
-> Idempotent, vérifie ses ancrages, sauvegarde l’original en `window.py.pre-ogu.bak`, reproduit à l’identique le `window.py` corrigé de référence. Si un ancrage manque (version trop différente), il s’arrête proprement sans rien écrire ; cf. `README.md` du dossier Showtime pour re-calibrer.
+> Il part de la **version neuve du paquet** (extraite de `/var/cache/pacman/pkg/`, sinon des fichiers installés), applique des transformations **ancrées** (chaque ancrage doit apparaître une fois, sinon il s’arrête proprement sans rien écrire), est **idempotent** (relançable), sauvegarde les originaux en `*.pre-ogu.bak`, et reproduit à l’identique les fichiers corrigés de référence. Si un ancrage échoue (version trop différente), cf. `README.md` du dossier Showtime pour re-calibrer.
 
-Depuis la racine du dépôt, après avoir placé le fichier corrigé :
+Reinstallation from scratch (poser les fichiers complets corrigés) :
 
 ```fish
 pkexec cp "Ressources/Logiciels/Players/Showtime/window.py" (pacman -Ql showtime | string match -r '\S+/widgets/window\.py$')
+pkexec cp "Ressources/Logiciels/Players/Showtime/main.py"    (pacman -Ql showtime | string match -r '\S+/main\.py$')
 ```
 
-Vérifier le fichier installé et rechercher les correctifs :
+Vérifier les fichiers installés et rechercher les correctifs :
 
 ```fish
-cat /usr/lib/python3.14/site-packages/showtime/widgets/window.py
-grep -n "_try_auto_subtitles" /usr/lib/python3.14/site-packages/showtime/widgets/window.py
+grep -n "_try_auto_subtitles"     /usr/lib/python3.14/site-packages/showtime/widgets/window.py
 grep -n "_seek_by_percent\|_delete_current_video" /usr/lib/python3.14/site-packages/showtime/widgets/window.py
+grep -n "réarm auto-play"         /usr/lib/python3.14/site-packages/showtime/widgets/window.py
+grep -n "_open_new_window"        /usr/lib/python3.14/site-packages/showtime/main.py
 ```
 
 Si le chemin change avec la version de Python ou du paquet, retrouver le chemin installé avec :
 
 ```fish
-pacman -Ql showtime | string match -r '\S+/widgets/window\.py$'
+pacman -Ql showtime | string match -r '\S+/widgets/window\.py$|\S+/main\.py$'
 ```
-
-Une mise à jour de Showtime peut écraser le fichier modifié ; il faudra alors réappliquer le correctif à partir de `Ressources/Logiciels/Players/Showtime/window.py`.
 
 ## 10.6 — Applications Vibe Coded
 

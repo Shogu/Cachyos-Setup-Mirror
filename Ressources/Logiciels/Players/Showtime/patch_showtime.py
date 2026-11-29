@@ -1,21 +1,28 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Ré-injecte les deux correctifs locaux dans le window.py de Showtime.
+"""Ré-injecte les correctifs locaux dans Showtime (window.py + main.py).
 
-Correctifs injectés (tous ADDITIFS ou substitutions ciblées, ancrés sur le
-fichier d'origine) :
-  A. Chargement automatique des sous-titres externes :
+Correctifs injectés (tous ADDITIFS ou substitutions ciblées, ancrés sur la
+version d'origine du paquet) :
+
+  A. Chargement automatique des sous-titres externes (window.py) :
         à l'ouverture d'une vidéo, cherche <video>.fr.srt puis <video>.srt
         et la branche via self.play.props.suburi  (méthode _try_auto_subtitles)
-  B. Comportement clavier :
+  B. Comportement clavier (window.py) :
         sauts ←/→ = 1% (min 5 s), ↑/↓ = 5% (min 30 s),
         Maj+←/→ = 10 s (ajustement fin), Supr = corbeille,
         volume déplacé sur Ctrl+↑/↓.
+  C. Fenêtre unique (main.py + window.py) :
+        ouvrir une nouvelle vidéo réutilise la fenêtre déjà ouverte (la vidéo
+        courante est remplacée dans la même fenêtre) au lieu d'en empiler une
+        deuxième, et la nouvelle vidéo démarre directement (réarm de l'auto-play
+        dans play_video). L'action « Nouvelle fenêtre » (Ctrl+N / menu
+        contextuel) continue de créer une vraie nouvelle fenêtre.
 
-Sur une MAJ de Showtime, le paquet réécrit window.py et efface les correctifs.
-Ce script les ré-applique proprement, SANS régresser le fichier entier :
+Sur une MAJ de Showtime, le paquet réécrit window.py ET main.py et efface les
+correctifs. Ce script les ré-applique proprement, SANS régresser les fichiers :
 il part de la version NEUVE du paquet (extraite de /var/cache/pacman/pkg,
-sinon du fichier installé) et y applique des transformations vérifiées.
+sinon des fichiers installés) et y applique des transformations vérifiées.
 
 Idempotent : déjà tout appliqué -> ne fait rien.  Chaque transformation a un
 ancrage ; si un ancrage manque (version trop différente), il s'arrête proprement
@@ -32,6 +39,9 @@ import sys
 
 TARGET = "/usr/lib/python3.14/site-packages/showtime/widgets/window.py"
 BACKUP = TARGET + ".pre-ogu.bak"
+
+MAIN_TARGET = "/usr/lib/python3.14/site-packages/showtime/main.py"
+MAIN_BACKUP = MAIN_TARGET + ".pre-ogu.bak"
 
 
 # --------------------------------------------------------------------------- #
@@ -149,6 +159,32 @@ DELETE_FILE_ACTION = """        self._create_action(
 
 """
 
+# Correctif C (main.py) : fenêtre unique. Le bloc remplace l'en-tête de
+# do_activate et ajoute la méthode _open_new_window juste avant.
+MAIN_REUSE = '''    def _open_new_window(self, *_args) -> None:
+        """Force the creation of a brand new window (Ctrl+N / « Nouvelle fenêtre »)."""
+        self._force_new_window = True
+        self.activate()
+
+    def do_activate(self, gfile: Gio.File | None = None) -> None:
+        """Create a new window, set up MPRIS."""
+        # [ogu] Fenêtre unique : si une fenêtre est déjà visible, on la réutilise
+        # (la nouvelle vidéo remplace la courante) sauf demande explicite
+        # d'une nouvelle fenêtre via l'action « Nouvelle fenêtre » (Ctrl+N).
+        if not getattr(self, "_force_new_window", False):
+            existing = (
+                win if isinstance(win := self.props.active_window, Window) else None
+            )
+            if existing is not None and existing.get_visible():
+                if gfile:
+                    existing.play_video(gfile)
+                existing.present()
+                return
+        self._force_new_window = False
+
+        win = Window(
+'''
+
 
 # --------------------------------------------------------------------------- #
 # Transformations ordonnées (old -> new). old doit exister UNE fois au départ.
@@ -162,6 +198,16 @@ PATCHES = [
     (
         "sous-titres auto : appel dans play_video",
         "        self.play.props.uri = uri\n        self.pause()\n",
+        "        self.play.props.uri = uri\n"
+        "        self._try_auto_subtitles(uri)\n"
+        "        self.pause()\n",
+    ),
+    (
+        "fenêtre unique : réarmer l'auto-play dans play_video",
+        "        self.play.props.uri = uri\n"
+        "        self._try_auto_subtitles(uri)\n"
+        "        self.pause()\n",
+        '        self._pipeline_connection.connect(self.pipeline)  # [ogu] réarm auto-play (fenêtre unique)\n'
         "        self.play.props.uri = uri\n"
         "        self._try_auto_subtitles(uri)\n"
         "        self.pause()\n",
@@ -230,9 +276,24 @@ PATCHES = [
     ),
 ]
 
+MAIN_PATCHES = [
+    (
+        "fenêtre unique : rediriger l'action new-window vers _open_new_window",
+        '        self._create_action("new-window", lambda *_: self.activate(), ("<primary>n",))\n',
+        '        self._create_action("new-window", self._open_new_window, ("<primary>n",))\n',
+    ),
+    (
+        "fenêtre unique : réutilisation de la fenêtre dans do_activate",
+        '    def do_activate(self, gfile: Gio.File | None = None) -> None:\n'
+        '        """Create a new window, set up MPRIS."""\n'
+        '        win = Window(\n',
+        MAIN_REUSE,
+    ),
+]
 
-def pristine_from_pkg() -> str | None:
-    """Reconstruit le window.py NEUF du paquet showtime depuis le cache pacman."""
+
+def pristine_from_pkg(rel: str) -> str | None:
+    """Reconstruit un fichier NEUF du paquet showtime depuis le cache pacman."""
     try:
         out = subprocess.run(
             ["pacman", "-Ql", "showtime"],
@@ -250,8 +311,7 @@ def pristine_from_pkg() -> str | None:
         if not pkg_path or not pathlib.Path(pkg_path).exists():
             return None
         data = subprocess.run(
-            ["tar", "--zstd", "-xOf", pkg_path,
-             "usr/lib/python3.14/site-packages/showtime/widgets/window.py"],
+            ["tar", "--zstd", "-xOf", pkg_path, rel],
             capture_output=True,
         )
         if data.returncode != 0 or not data.stdout:
@@ -266,31 +326,18 @@ def is_fully_patched(text: str) -> bool:
         "def _try_auto_subtitles" in text
         and "def _seek_by_percent" in text
         and '"delete-file"' in text
+        and "self._pipeline_connection.connect(self.pipeline)" in text
     )
 
 
-def main() -> int:
-    target = pathlib.Path(TARGET)
-    if not target.exists():
-        print("Cible introuvable :", TARGET)
-        return 1
+def is_main_fully_patched(text: str) -> bool:
+    return "def _open_new_window" in text and "existing.play_video(gfile)" in text
 
-    current = target.read_text()
-    if is_fully_patched(current):
-        print("Déjà tout appliqué (clavier + SRT) : rien à faire.")
-        return 0
 
-    # Base : version NEUVE du paquet si disponible (fiabilité sur maj), sinon
-    # le fichier installé (on applique alors les ancrages directement dessus).
-    base = pristine_from_pkg() or current
-    if not is_fully_patched(current):
-        # On conserve l'original une seule fois AVANT tout patch.
-        if not pathlib.Path(BACKUP).exists():
-            shutil.copyfile(target, BACKUP)
-            print("Sauvegarde de l'original ->", BACKUP)
-
+def apply_patches(base: str, patches) -> str | None:
+    """Applique la liste (nom, old, new). None si un ancrage échoue."""
     text = base
-    for name, old, new in PATCHES:
+    for name, old, new in patches:
         if name == "import os" and "import os\n" in text:
             continue
         if new in text:
@@ -301,13 +348,61 @@ def main() -> int:
                 "l'ancrage attendu. Version trop différente ? Aucun fichier "
                 "écrit. Vérifie puis actualise ce script."
             )
-            return 1
+            return None
         text = text.replace(old, new, 1)
         print(f"  + {name}")
+    return text
 
-    target.write_text(text)
-    print("Corrections injectées. Taille :", len(current), "->", len(text), "octets")
-    return 0
+
+def main() -> int:
+    files = (
+        (
+            "window.py",
+            pathlib.Path(TARGET),
+            pathlib.Path(BACKUP),
+            PATCHES,
+            is_fully_patched,
+            "usr/lib/python3.14/site-packages/showtime/widgets/window.py",
+        ),
+        (
+            "main.py",
+            pathlib.Path(MAIN_TARGET),
+            pathlib.Path(MAIN_BACKUP),
+            MAIN_PATCHES,
+            is_main_fully_patched,
+            "usr/lib/python3.14/site-packages/showtime/main.py",
+        ),
+    )
+
+    ok = True
+    for label, target, backup, patches, is_patched, rel in files:
+        print(f"===== {label} =====")
+        if not target.exists():
+            print("Cible introuvable :", target)
+            ok = False
+            continue
+
+        current = target.read_text()
+        if is_patched(current):
+            print("Déjà tout appliqué : rien à faire.")
+            continue
+
+        # Base : version NEUVE du paquet si disponible (fiabilité sur maj),
+        # sinon le fichier installé (on applique alors les ancrages dessus).
+        base = pristine_from_pkg(rel) or current
+        if not backup.exists():
+            shutil.copyfile(target, backup)
+            print("Sauvegarde de l'original ->", backup)
+
+        text = apply_patches(base, patches)
+        if text is None:
+            ok = False
+            continue
+
+        target.write_text(text)
+        print("Corrections injectées. Taille :", len(current), "->", len(text), "octets")
+
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":
