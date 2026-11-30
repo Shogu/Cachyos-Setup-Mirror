@@ -45,7 +45,7 @@ Désinstaller l’ancien paquet puis installer le paquet local (à ajouter manue
 
 ```fish
 sudo pacman -Rns loupe
-sudo pacman -U "Ressources/Applis vibe codées en Libadwaita/01-Multimedia/Polaroid/polaroid-51.3.0-1-x86_64.pkg.tar.zst"
+sudo pacman -U "Ressources/Applis vibe codées en Libadwaita/01-Multimedia/Polaroid/polaroid-51.5.0-1-x86_64.pkg.tar.zst"
 ```
 
 La visionneuse conserve les fonctions habituelles de Loupe (zoom, navigation dans un dossier, propriétés, impression) et ajoute flèches, formes, dessin libre, texte, recadrage, rotation, retournement et annulation/rétablissement. En cliquant sur la notification d’une capture GNOME, celle-ci s’ouvre dans Polaroid. **Remplacer** écrase le fichier avec la version annotée, copie l’image dans le presse-papiers et conserve l’original sept jours dans `~/.cache/polaroid/originals/`.
