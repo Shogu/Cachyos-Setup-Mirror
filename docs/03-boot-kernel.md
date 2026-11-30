@@ -103,6 +103,12 @@ COMPRESSION_OPTIONS=(-1)
 
 `amdgpu` est chargé dans l'initramfs pour gagner ~0,6 s : amdgpu s'initialisait juste avant GDM, qui attendait que le GPU soit prêt pour s'afficher. Avec ce module, `[drm] Initialized amdgpu` passe de 3,98 s à **2,34 s** et le démarrage total d'environ 10,24 s à **9,64 s**. En contrepartie, l'initramfs passe d'environ 26 Mo à **60 Mo**.
 
+> **Note :** pendant les essais, `systemd-boot-random-seed.service` a été masqué. Ce service ne sert que à systemd-boot : Limine ne lit jamais ce fichier. Le réactiver si besoin avec :
+>
+> ```fish
+> sudo systemctl unmask systemd-boot-random-seed.service
+> ```
+
 Conserver le complément fourni par Limine dans `/etc/mkinitcpio.conf.d/10-limine-snapper-sync.conf` :
 
 ```bash
@@ -169,7 +175,7 @@ console=tty1 systemd.show_status=0 quiet udev.log_level=0 loglevel=0 consoleblan
 nowatchdog no_timer_check 8250.nr_uarts=0 initcall_blacklist=__initstub__kmod_tpm_crb__490_935_crb_acpi_driver_init6,__initstub__kmod_tpm_tis__499_430_init_tis6 clearcpuid=rdseed
 ```
 
-**Désactivation du TPM (−1,4 s) :** le pilote `tpm_crb`, compilé dans le noyau, attendait la réponse du fTPM AMD pendant ~1,24 s (période silencieuse du noyau entre `ACPI: battery` et `Disabling hwrng`). La ligne `initcall_blacklist=…` ci-dessus (qui remplace l'ancien `tpm_crb.disable=1`) bloque l'initialisation des deux pilotes TPM et réduit le délai avant l'écran de connexion (~6 s → **~3,9 s**). Les nombres (`490_935`, `499_430`) peuvent changer d'une version du noyau à l'autre.
+**Désactivation du TPM (−1,4 s) :** le pilote `tpm_crb`, compilé dans le noyau, attendait la réponse du fTPM AMD pendant ~1,24 s (période silencieuse du noyau entre `ACPI: battery` et `Disabling hwrng`). La ligne `initcall_blacklist=…` ci-dessus bloque l'initialisation des deux pilotes TPM et réduit le délai avant l'écran de connexion (~6 s → **~3,9 s**). Les nombres (`490_935`, `499_430`) peuvent changer d'une version du noyau à l'autre.
 
 La fonction fish **`tpm-check`** (voir [Ressources/Logiciels/Fish/functions/tpm-check.fish](../Ressources/Logiciels/Fish/functions/tpm-check.fish)) récupère les nouveaux noms si `/dev/tpm0` réapparaît, affiche la modification à faire, sauvegarde `/etc/default/limine`, applique le changement après confirmation et propose de lancer `sudo limine-mkinitcpio`. Le hook Pacman de la section [3.8](#38--hook-pacman--alerte-avant-la-mise-à-jour-des-paquets-sensibles) rappelle de la lancer à chaque mise à jour d'un noyau.
 
