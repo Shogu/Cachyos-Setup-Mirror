@@ -191,12 +191,6 @@ cryptomgr.notests random.trust_cpu=on efi=disable_early_pci_dma
 noresume zswap.enabled=0 nvme_core.default_ps_max_latency_us=5500
 ```
 
-**RCU et ordonnancement :**
-
-```text
-rcutree.enable_rcu_lazy=1 rcu_nocbs=0-7
-```
-
 **Autres réglages :**
 
 ```text
