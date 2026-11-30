@@ -45,7 +45,7 @@ Désinstaller l’ancien paquet puis installer le paquet local (à ajouter manue
 
 ```fish
 sudo pacman -Rns loupe
-sudo pacman -U "Ressources/Applis vibe codées en Libadwaita/01-Multimedia/Polaroid/polaroid-51.1.0-1-x86_64.pkg.tar.zst"
+sudo pacman -U "Ressources/Applis vibe codées en Libadwaita/01-Multimedia/Polaroid/polaroid-51.3.0-1-x86_64.pkg.tar.zst"
 ```
 
 La visionneuse conserve les fonctions habituelles de Loupe (zoom, navigation dans un dossier, propriétés, impression) et ajoute flèches, formes, dessin libre, texte, recadrage, rotation, retournement et annulation/rétablissement. En cliquant sur la notification d’une capture GNOME, celle-ci s’ouvre dans Polaroid. **Remplacer** écrase le fichier avec la version annotée, copie l’image dans le presse-papiers et conserve l’original sept jours dans `~/.cache/polaroid/originals/`.
@@ -134,7 +134,7 @@ Depuis la racine du dépôt, installer les paquets maison fournis ci-dessus :
 sudo pacman -U \
   "Ressources/Applis vibe codées en Libadwaita/02-Bureautique-et-redaction/Grimoire/grimoire-ogu-0.3.0-1-x86_64.pkg.tar.zst" \
   "Ressources/Applis vibe codées en Libadwaita/02-Bureautique-et-redaction/Maquette/maquette-1.1.1-1-any.pkg.tar.zst" \
-  "Ressources/Applis vibe codées en Libadwaita/03-Fichiers-et-telechargements/Fret/fret-0.2.0-1-any.pkg.tar.zst" \
+  "Ressources/Applis vibe codées en Libadwaita/03-Fichiers-et-telechargements/Fret/fret-0.2.0-38-any.pkg.tar.zst" \
   "Ressources/Applis vibe codées en Libadwaita/01-Multimedia/Decibel/decibel-49.6.1-1-any.pkg.tar.zst" \
   "Ressources/Applis vibe codées en Libadwaita/05-Systeme-et-utilitaires/systemd-gui/systemd-gui-0.4.0-5-any.pkg.tar.zst" \
   "Ressources/Applis vibe codées en Libadwaita/05-Systeme-et-utilitaires/Fisherman/fisherman-0.3.1-6-any.pkg.tar.zst" \
