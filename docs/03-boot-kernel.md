@@ -94,14 +94,14 @@ sudoedit /etc/mkinitcpio.conf
 Modifier les rubriques correspondantes :
 
 ```bash
-MODULES=(btrfs amdgpu)
-HOOKS=(systemd autodetect microcode modconf block)
+MODULES=(btrfs)
+HOOKS=(systemd autodetect microcode modconf kms block)
 COMPRESSION="lz4"
 COMPRESSION_OPTIONS=(-1)
 # MODULES_DECOMPRESS="no"
 ```
 
-`amdgpu` est chargé dans l'initramfs pour gagner ~0,6 s : amdgpu s'initialisait juste avant GDM, qui attendait que le GPU soit prêt pour s'afficher. Avec ce module, `[drm] Initialized amdgpu` passe de 3,98 s à **2,34 s** et le démarrage total d'environ 10,24 s à **9,64 s**. En contrepartie, l'initramfs passe d'environ 26 Mo à **60 Mo**.
+`amdgpu` est embarqué dans l'initramfs **via le hook standard `kms`** (et plus dans `MODULES`) pour gagner ~0,6 s : le GPU s'initialisait juste avant GDM, qui attendait qu'il soit prêt pour s'afficher. Avec ce hook, `[drm] Initialized amdgpu` passe de 3,98 s à **2,34 s** et le démarrage total d'environ 10,24 s à **9,64 s**. En contrepartie, l'initramfs passe d'environ 26 Mo à **60 Mo**.
 
 > **Note :** pendant les essais, `systemd-boot-random-seed.service` a été masqué. Ce service ne sert que à systemd-boot : Limine ne lit jamais ce fichier. Le réactiver si besoin avec :
 >
