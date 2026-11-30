@@ -52,12 +52,14 @@ Carrousel utilise l'interface web officielle dans une vue WebKitGTK et l'habille
 - La dernière liste lue est mémorisée : la barre latérale est complète dès le lancement suivant.
 - **Recherche** dans la barre d'en-tête, qui lance la recherche intelligente de Google Photos (sujets, lieux, dates, texte dans les images).
 - **Session persistante** : on reste connecté d'un lancement à l'autre. « Se déconnecter… » efface cookies et données du site, après confirmation.
-- **Barre de sélection native pour Google** : quand des photos sont sélectionnées sur Google Photos, la barre de sélection de Google est masquée et remplacée en bas par une barre Adwaita (barre du bas d'`Adw.ToolbarView`) : nombre de photos, Télécharger dans Images, puis les actions de Google (Partager, Ajouter à…, Supprimer, Plus d'options…). « Commander » et l'impression sont écartés.
+- **Barre de sélection native pour Google** : quand des photos sont sélectionnées sur Google Photos, la barre de sélection de Google est masquée et remplacée en bas par une barre Adwaita (barre du bas d'`Adw.ToolbarView`) : nombre de photos, Télécharger les originaux dans Images (un fichier par photo, sans archive .zip ; un seul message à la fin), puis les actions de Google (Partager, Ajouter à…, Supprimer, Plus d'options…). « Commander » et l'impression sont écartés.
 - **Clic droit sur la page** : « Modifier une copie dans Polaroid », « Télécharger l'original dans Images » sur une image, « Ouvrir le lien dans le navigateur » sur un lien ; les entrées « Ouvrir dans une nouvelle fenêtre » et les téléchargements bruts de WebKit sont retirés.
 - **Barre d'outils native sur une photo ouverte en grand** : la barre d'outils de Google est remplacée en bas par une barre Adwaita : Modifier une copie dans Polaroid, Télécharger l'original dans Images, puis les actions de Google (Partager, Zoom, Infos, Favori, Supprimer). L'étoile Favori est pleine ou vide selon l'état réel de la photo. Les boutons généraux de Google (Aide, Applications, Compte, Autres options, Créer), « Plus d'options » et « Modifier » n'y figurent pas : l'éditeur de Google Photos ne fonctionne pas dans WebKitGTK (« Problème lors de l'édition de la photo »), Polaroid le remplace. Le bouton Retour de Google reste en place.
 - **Modifier une photo Google dans Polaroid** : quand une photo est ouverte, le bouton Polaroid (<kbd>Ctrl</kbd>+<kbd>E</kbd>) télécharge son original dans un dossier temporaire (`$XDG_RUNTIME_DIR/carrousel-polaroid`, vidé à la fermeture de session) et l'ouvre dans Polaroid. Rien n'arrive dans Images : pour garder la retouche, déplacer le fichier (bouton « Afficher » du message) ou le glisser sur Google Photos.
 - **Téléchargements** vers `~/Images`, sans jamais écraser un fichier existant (`photo (2).jpg`…), avec un message et un bouton « Ouvrir » à la fin.
 - **Envoi de photos** par glisser-déposer sur la fenêtre, ou par le bouton « Importer » de Google Photos, qui ouvre le sélecteur de fichiers GNOME.
+- **Mot de passe Google mémorisé** (optionnel) : après une saisie sur une page de connexion Google, Carrousel propose de mémoriser le mot de passe dans le trousseau GNOME (libsecret, chiffré, jamais en clair sur le disque). Il est ensuite saisi et validé tout seul quand Google le redemande, par exemple à chaque ouverture du dossier verrouillé. La validation en deux étapes reste demandée par Google. Si Google refuse le mot de passe mémorisé, Carrousel ne réessaie pas et propose de le mettre à jour après la nouvelle saisie. « Se déconnecter… » l'oublie aussi ; Préférences > Compte permet de l'oublier ou de ne plus être sollicité.
+- **Mode confidentialité** : bouton œil barré dans la barre du haut (<kbd>Ctrl</kbd>+<kbd>H</kbd>) qui floute toutes les images (photos Google, grilles locales et des supports externes, visionneuse) tant qu'il est actif ; les noms et boutons restent lisibles. Désactivé à chaque lancement.
 - **Pas de localisation** : les demandes de position de la page Google sont refusées, et le service de localisation de GNOME (GeoClue) n'est jamais sollicité.
 - **Liens externes** ouverts dans le navigateur par défaut ; les pages Google (connexion, compte) restent dans Carrousel.
 - **Interface adaptative** : la barre latérale se replie sous 640 px de large.
@@ -75,6 +77,7 @@ Carrousel utilise l'interface web officielle dans une vue WebKitGTK et l'habille
 | Rechercher | <kbd>Ctrl</kbd>+<kbd>F</kbd>, <kbd>Ctrl</kbd>+<kbd>L</kbd> |
 | Afficher / masquer la barre latérale | <kbd>F9</kbd> |
 | Préférences | <kbd>Ctrl</kbd>+<kbd>,</kbd> |
+| Mode confidentialité (flouter les images) | <kbd>Ctrl</kbd>+<kbd>H</kbd> |
 | Mettre à la corbeille / copier (photos locales sélectionnées) | <kbd>Suppr</kbd> / <kbd>Ctrl</kbd>+<kbd>C</kbd> |
 | Modifier dans Polaroid (photo locale, ou copie temporaire d'une photo Google ouverte) | <kbd>Ctrl</kbd>+<kbd>E</kbd> |
 | Tout sélectionner / désélectionner (photos locales) | <kbd>Ctrl</kbd>+<kbd>A</kbd> / <kbd>Échap</kbd> |
@@ -87,7 +90,7 @@ Carrousel utilise l'interface web officielle dans une vue WebKitGTK et l'habille
 ### Paquet précompilé
 
 ```sh
-sudo pacman -U carrousel-1.7.0-1-any.pkg.tar.zst
+sudo pacman -U carrousel-1.9.2-1-any.pkg.tar.zst
 ```
 
 ### Depuis les sources
@@ -105,6 +108,7 @@ makepkg -si
 | `python` | langage de l'application |
 | `python-gobject` | liaisons GObject (PyGObject) |
 | `python-pillow` | dates EXIF et miniatures des photos locales |
+| `libsecret` | mot de passe Google dans le trousseau GNOME |
 | `gtk4` | boîte à outils graphique |
 | `libadwaita` | composants GNOME (≥ 1.5) |
 | `webkitgtk-6.0` | moteur web |
@@ -119,14 +123,14 @@ Les hooks pacman de `glib2`, `gtk-update-icon-cache` et `desktop-file-utils` com
 
 ### Dossier verrouillé
 
-Sur le web, le dossier verrouillé n'affiche que les éléments **sauvegardés**. Il faut activer « Sauvegarder le dossier verrouillé » dans l'appli Google Photos du téléphone. Google redemande la connexion (avec la validation en deux étapes) à chaque ouverture.
+Sur le web, le dossier verrouillé n'affiche que les éléments **sauvegardés**. Il faut activer « Sauvegarder le dossier verrouillé » dans l'appli Google Photos du téléphone. Google redemande le mot de passe (et la validation en deux étapes) à chaque ouverture : c'est une protection de Google qu'aucune appli ne peut lever, mais avec le mot de passe mémorisé, Carrousel le saisit et le valide tout seul.
 
 ### Menu ☰ de Carrousel
 
 - **Ouvrir dans le navigateur** : la page actuelle dans le navigateur par défaut.
 - **Ouvrir le dossier Images** : le dossier des téléchargements.
 - **Masquer les menus de Google** : active ou désactive le masquage du menu latéral et des boutons de Google (la page se recharge).
-- **Préférences** : entrées de la barre latérale, filtres du vrac et dossiers masqués.
+- **Préférences** : entrées de la barre latérale, mot de passe Google mémorisé, filtres du vrac et dossiers masqués.
 - **Zoom avant / arrière / Taille normale**.
 - **Se déconnecter…** : efface toutes les données de Google Photos stockées par Carrousel.
 - **À propos de Carrousel**.
@@ -143,6 +147,7 @@ Réglages GSettings (schéma `io.gitlab.shogu.Carrousel`) :
 | `excluded-folders` | liste | `[]` | dossiers de photos locales masqués (avec leurs sous-dossiers) |
 | `skip-code-repos` | booléen | `true` | ignorer les images des dépôts Git dans le vrac |
 | `skip-small-images` | booléen | `true` | ignorer les petites images dans le vrac |
+| `offer-password-save` | booléen | `true` | proposer de mémoriser le mot de passe Google après une saisie |
 | `zoom-level` | réel | `1.0` | zoom de la page (0,5 à 2,0) |
 | `window-width` | entier | `1200` | largeur de la fenêtre |
 | `window-height` | entier | `800` | hauteur de la fenêtre |
@@ -182,6 +187,9 @@ Vérifier qu'elle n'est pas dans un dossier caché, un dépôt Git ou un dossier
 **« Problème lors de l'édition de la photo »**
 L'éditeur intégré de Google Photos repose sur des fonctions graphiques du navigateur que WebKitGTK ne fournit pas comme Google l'attend ; il échoue dans Carrousel. Utiliser le bouton Polaroid, qui ouvre une copie de l'original.
 
+**Le bouton Télécharger ne fait rien**
+Sur une photo ouverte, Carrousel cherche l'original de l'image affichée ; à défaut, il clique sur le bouton Télécharger de Google. Sur une sélection, il repère les photos cochées dans la grille ; à défaut, il se rabat sur le téléchargement de Google (archive .zip). Si rien ne démarre au bout de quelques secondes, un message le signale : réessayer quand la page a fini de charger.
+
 **Un téléchargement n'apparaît pas**
 Vérifier le dossier `~/Images` et l'existence du répertoire XDG des images (`xdg-user-dir PICTURES`).
 
@@ -204,7 +212,10 @@ carrousel/
         ├── browser.py            vue WebKit, règles de navigation, téléchargements
         ├── sections.py           entrées Google de la barre latérale, icônes, URL
         ├── google_bridge.js      lecture du menu et des boutons de Google, masquage
+        ├── accounts_bridge.js    saisie automatique du mot de passe sur accounts.google.com
+        ├── secrets.py            mot de passe dans le trousseau GNOME (libsecret)
         ├── original_photo.js     adresse de l'original de la photo Google affichée
+        ├── selected_originals.js adresses des originaux des photos Google sélectionnées
         ├── library.py            recherche des photos locales, index, filtres, déplacements
         ├── thumbnails.py         miniatures (cache freedesktop, Pillow)
         ├── localview.py          grille des photos locales, sélection, glisser-déposer
@@ -234,6 +245,10 @@ Le magasin rond d'un projecteur de diapositives, dont une diapo sortie montre un
 
 ## Historique
 
+- **1.9.2** : Télécharger refait : original trouvé aussi dans les images de fond, repli sur le bouton de Google ; sélection téléchargée photo par photo (plus de .zip), message unique à la fin ; alerte si rien ne démarre.
+- **1.9.1** : un seul bouton Télécharger dans les barres de la photo et de la sélection Google (celui de Google est retiré, celui de Carrousel télécharge l'original dans Images).
+- **1.9.0** : mode confidentialité (bouton et <kbd>Ctrl</kbd>+<kbd>H</kbd>) qui floute toutes les images.
+- **1.8.0** : mot de passe Google mémorisé dans le trousseau GNOME, saisi et validé automatiquement (dossier verrouillé) ; page Compte dans les préférences.
 - **1.7.0** : supports externes (clés USB, cartes SD, disques) dans la barre latérale, avec éjection ; copie vers le dossier personnel au lieu du déplacement.
 - **1.6.3** : « Captures d'écran et enregistrements » raccourci en « Captures d'écran » dans la barre latérale (nom complet en info-bulle).
 - **1.6.2** : « Plus d'options » et « Modifier » (éditeur Google, incompatible avec WebKitGTK) retirés de la barre de la photo.
