@@ -4,11 +4,11 @@
 
 <h1 align="center">Carrousel</h1>
 
-<p align="center">Google Photos dans une vraie fenêtre GNOME (GTK4 / libadwaita)</p>
+<p align="center">Google Photos et vos photos locales dans une vraie fenêtre GNOME (GTK4 / libadwaita)</p>
 
 ---
 
-Carrousel enveloppe [photos.google.com](https://photos.google.com) dans une application GTK4/libadwaita : barre latérale native, recherche dans la barre d'en-tête, téléchargements vers `~/Images`, session conservée, raccourcis clavier. L'idée vient de [Verso](https://github.com/jakobhviid/verso), le client GNOME d'Immich, adaptée à Google Photos.
+Carrousel enveloppe [photos.google.com](https://photos.google.com) dans une application GTK4/libadwaita (barre latérale native, recherche dans la barre d'en-tête, téléchargements vers `~/Images`, session conservée) et y ajoute une bibliothèque des photos du disque : toutes les photos au même endroit. L'idée vient de [Verso](https://github.com/jakobhviid/verso), le client GNOME d'Immich, adaptée à Google Photos.
 
 > Projet personnel, non affilié à Google. Usage strictement personnel.
 
@@ -20,8 +20,33 @@ Carrousel utilise l'interface web officielle dans une vue WebKitGTK et l'habille
 
 ## Fonctionnalités
 
-- **Barre latérale native** : Photos, Explorer, Albums, Partages, Archives, Dossier verrouillé, Corbeille. L'entrée active suit la page affichée, y compris dans un album ou sur une photo.
-- **Menu latéral de Google masqué** pour éviter le doublon (option désactivable).
+### Photos locales
+
+- **Images** : toutes les photos du dossier Images et de ses sous-dossiers, en grille de miniatures classée par mois (date de prise de vue EXIF, à défaut date du fichier).
+- **Vrac** : les photos éparpillées ailleurs dans le dossier personnel (Téléchargements, Documents…), regroupées par dossier. Les dossiers cachés ne sont jamais parcourus, ni `node_modules`, `__pycache__`, `build`, `dist`, `target`, `venv`, `site-packages`.
+- **Filtres du vrac** : images des dépôts de code (dossiers Git) et petites images (moins de 300 px de côté ou de 30 Ko) ignorées par défaut, pour écarter icônes et captures de projets.
+- **Dossiers masquables** dans les préférences : un interrupteur par dossier de premier niveau (Dropbox, Documents…), avec ses sous-dossiers directs repliés dessous.
+- **Miniatures** partagées avec Fichiers (cache `~/.cache/thumbnails/large`, norme freedesktop), créées en arrière-plan ; la grille s'adapte à la largeur de la fenêtre.
+- **Sélection** : clic, <kbd>Ctrl</kbd>+clic pour en ajouter, <kbd>Ctrl</kbd>+<kbd>A</kbd> pour tout, <kbd>Échap</kbd> pour désélectionner.
+- **Visionneuse intégrée** (double-clic sur une photo) : photo en grand ajustée à la fenêtre, double-clic pour passer en taille réelle et revenir ; photo précédente/suivante avec les flèches à l'écran ou <kbd>←</kbd> <kbd>→</kbd>, <kbd>Début</kbd> <kbd>Fin</kbd> ; nom, date de prise de vue et position (3 / 18) en bas ; <kbd>Échap</kbd> ou Précédent pour revenir à la grille. Clic droit et bouton Polaroid disponibles ; une photo retouchée est rechargée automatiquement.
+- **Modifier dans Polaroid** : bouton dans la barre du haut (<kbd>Ctrl</kbd>+<kbd>E</kbd>) et clic droit sur une photo, pour les photos sélectionnées. Une fois la retouche enregistrée, la miniature se met à jour toute seule. Le clic droit propose aussi « Ouvrir » et « Afficher dans Fichiers ». Le bouton n'apparaît que si Polaroid (`org.gnome.Polaroid`) est installé.
+- **Glisser-déposer** :
+  - sur **Images** dans la barre latérale : déplace les photos dans Images ou le sous-dossier choisi ;
+  - sur le titre d'un dossier dans **Vrac** : déplace les photos dans ce dossier ;
+  - sur la page Google Photos : envoie les photos sur Google (copie) ;
+  - vers Fichiers ou une autre application.
+- **Annuler** : chaque déplacement peut être annulé depuis le message qui s'affiche. Un nom déjà pris devient `photo (2).jpg`, jamais d'écrasement.
+- **Mise à jour automatique** : la bibliothèque est relue à chaque lancement (à la première ouverture d'Images ou de Vrac), puis surveillée en direct. Les dossiers qui contiennent des photos, toute l'arborescence d'Images, Téléchargements et la racine du dossier personnel sont surveillés : une photo ajoutée, supprimée, renommée ou déplacée apparaît (ou disparaît) au bout d'une ou deux secondes, sans rien faire. Seul le dossier concerné est relu.
+- **Actualiser** (<kbd>Ctrl</kbd>+<kbd>R</kbd>) relance une recherche complète, utile pour une photo arrivée dans un dossier qui n'en contenait aucune (hors Images et Téléchargements). Un index (`~/.cache/carrousel/local-index.json`) évite de relire les fichiers inchangés.
+
+### Google Photos
+
+- **Barre latérale rangée en catégories** : *Google Photos* (toutes les photos, albums, favoris, récemment ajoutées, partages), *Catégories* (documents, captures d'écran, lieux, vidéos…), *Rangement* (archive, dossier verrouillé, corbeille), et en bas Paramètres et les boutons de Google.
+- **Entrées superflues masquées** par défaut (Notifications, Boutique d'impression, Téléchargements de l'application, Aide) ; chaque entrée s'affiche ou se masque dans Préférences > Barre latérale.
+- **Entrées Google construites à partir du menu de Google** : Carrousel lit les entrées du menu latéral de Google Photos (Photos, Explorer, Partage, Albums, Utilitaires, Archive, Dossier verrouillé, Corbeille…) et les recrée avec des icônes Adwaita. Les adresses viennent de Google : elles restent justes si Google les change. L'entrée active suit la page affichée.
+- **Boutons de Google dans la barre latérale** : Créer, Aide, Paramètres, Applications Google et Compte sont regroupés en bas de la barre latérale et déclenchent les vrais boutons de Google.
+- **Menus de Google masqués** pour éviter les doublons (option désactivable). Les boutons d'origine sont rendus invisibles sans être retirés, pour que leurs menus s'ouvrent au bon endroit.
+- La dernière liste lue est mémorisée : la barre latérale est complète dès le lancement suivant.
 - **Recherche** dans la barre d'en-tête, qui lance la recherche intelligente de Google Photos (sujets, lieux, dates, texte dans les images).
 - **Session persistante** : on reste connecté d'un lancement à l'autre. « Se déconnecter… » efface cookies et données du site, après confirmation.
 - **Téléchargements** vers `~/Images`, sans jamais écraser un fichier existant (`photo (2).jpg`…), avec un message et un bouton « Ouvrir » à la fin.
@@ -37,10 +62,13 @@ Carrousel utilise l'interface web officielle dans une vue WebKitGTK et l'habille
 | Action | Raccourci |
 |---|---|
 | Précédent / Suivant | <kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>Alt</kbd>+<kbd>→</kbd> (ou boutons de la souris) |
-| Recharger | <kbd>Ctrl</kbd>+<kbd>R</kbd>, <kbd>F5</kbd> |
+| Recharger la page / actualiser les photos locales | <kbd>Ctrl</kbd>+<kbd>R</kbd>, <kbd>F5</kbd> |
 | Accueil (Photos) | <kbd>Alt</kbd>+<kbd>Début</kbd> |
 | Rechercher | <kbd>Ctrl</kbd>+<kbd>F</kbd>, <kbd>Ctrl</kbd>+<kbd>L</kbd> |
 | Afficher / masquer la barre latérale | <kbd>F9</kbd> |
+| Préférences | <kbd>Ctrl</kbd>+<kbd>,</kbd> |
+| Modifier dans Polaroid (photos locales) | <kbd>Ctrl</kbd>+<kbd>E</kbd> |
+| Tout sélectionner / désélectionner (photos locales) | <kbd>Ctrl</kbd>+<kbd>A</kbd> / <kbd>Échap</kbd> |
 | Zoom avant / arrière / normal | <kbd>Ctrl</kbd>+<kbd>+</kbd> / <kbd>Ctrl</kbd>+<kbd>-</kbd> / <kbd>Ctrl</kbd>+<kbd>0</kbd> |
 | Fermer la fenêtre | <kbd>Ctrl</kbd>+<kbd>W</kbd> |
 | Quitter | <kbd>Ctrl</kbd>+<kbd>Q</kbd> |
@@ -49,10 +77,8 @@ Carrousel utilise l'interface web officielle dans une vue WebKitGTK et l'habille
 
 ### Paquet précompilé
 
-Le paquet compilé `carrousel-1.0.2-1-any.pkg.tar.zst` sera déposé manuellement dans ce dossier. Depuis la racine du dépôt :
-
-```fish
-sudo pacman -U "Ressources/Applis vibe codées en Libadwaita/01-Multimedia/Carrousel/carrousel-1.0.2-1-any.pkg.tar.zst"
+```sh
+sudo pacman -U carrousel-1.3.0-1-any.pkg.tar.zst
 ```
 
 ### Depuis les sources
@@ -69,6 +95,7 @@ makepkg -si
 |---|---|
 | `python` | langage de l'application |
 | `python-gobject` | liaisons GObject (PyGObject) |
+| `python-pillow` | dates EXIF et miniatures des photos locales |
 | `gtk4` | boîte à outils graphique |
 | `libadwaita` | composants GNOME (≥ 1.5) |
 | `webkitgtk-6.0` | moteur web |
@@ -89,7 +116,8 @@ Sur le web, le dossier verrouillé n'affiche que les éléments **sauvegardés**
 
 - **Ouvrir dans le navigateur** : la page actuelle dans le navigateur par défaut.
 - **Ouvrir le dossier Images** : le dossier des téléchargements.
-- **Masquer le menu de Google** : active ou désactive le masquage du menu latéral de Google (la page se recharge).
+- **Masquer les menus de Google** : active ou désactive le masquage du menu latéral et des boutons de Google (la page se recharge).
+- **Préférences** : entrées de la barre latérale, filtres du vrac et dossiers masqués.
 - **Zoom avant / arrière / Taille normale**.
 - **Se déconnecter…** : efface toutes les données de Google Photos stockées par Carrousel.
 - **À propos de Carrousel**.
@@ -100,7 +128,12 @@ Réglages GSettings (schéma `io.gitlab.shogu.Carrousel`) :
 
 | Clé | Type | Défaut | Description |
 |---|---|---|---|
-| `hide-google-menu` | booléen | `true` | masquer le menu latéral de Google Photos |
+| `hide-google-menu` | booléen | `true` | masquer le menu latéral et les boutons de Google Photos |
+| `google-sidebar` | texte (JSON) | `""` | dernières entrées et boutons lus sur Google Photos |
+| `google-items-visibility` | dictionnaire | `{}` | entrées Google affichées (`true`) ou masquées (`false`) ; absentes = réglage par défaut |
+| `excluded-folders` | liste | `[]` | dossiers de photos locales masqués (avec leurs sous-dossiers) |
+| `skip-code-repos` | booléen | `true` | ignorer les images des dépôts Git dans le vrac |
+| `skip-small-images` | booléen | `true` | ignorer les petites images dans le vrac |
 | `zoom-level` | réel | `1.0` | zoom de la page (0,5 à 2,0) |
 | `window-width` | entier | `1200` | largeur de la fenêtre |
 | `window-height` | entier | `800` | hauteur de la fenêtre |
@@ -115,28 +148,29 @@ gsettings set io.gitlab.shogu.Carrousel hide-google-menu false
 | Emplacement | Contenu |
 |---|---|
 | `~/.local/share/carrousel/` | cookies (`cookies.sqlite`) et données du site |
-| `~/.cache/carrousel/` | cache web |
+| `~/.cache/carrousel/` | cache web, index des photos locales |
+| `~/.cache/thumbnails/large/` | miniatures (partagées avec Fichiers) |
 
-Supprimer ces deux dossiers revient à une déconnexion complète.
+Supprimer `~/.local/share/carrousel/` et `~/.cache/carrousel/` revient à une déconnexion complète et à une nouvelle indexation des photos locales.
 
 ## Dépannage
 
-**Le menu de Google n'est pas masqué**
-
+**Le menu de Google n'est pas masqué ou la barre latérale ne se remplit pas**
 Google change régulièrement le code de sa page. Lancer Carrousel avec l'inspecteur web :
 
 ```sh
 CARROUSEL_INSPECTOR=1 carrousel
 ```
 
-Clic droit sur le menu de Google, puis « Inspecter l'élément ». Le script à ajuster est `src/carrousel/hide_menu.js`.
+Clic droit sur le menu de Google, puis « Inspecter l'élément ». Le script à ajuster est `src/carrousel/google_bridge.js`. Sans données de Google, Carrousel affiche une liste de secours (Photos, Explorer, Albums, Partages, Archives, Dossier verrouillé, Corbeille).
 
 **Google refuse la connexion (« navigateur non sécurisé »)**
-
 WebKitGTK est normalement accepté. Si ce n'est plus le cas, définir un identifiant de navigateur (user agent) dans `PhotosView` (`src/carrousel/browser.py`).
 
-**Un téléchargement n'apparaît pas**
+**Une photo locale manque**
+Vérifier qu'elle n'est pas dans un dossier caché, un dépôt Git ou un dossier masqué, et qu'elle n'est pas trop petite (préférences). Formats pris en charge : JPEG, PNG, WebP, TIFF, GIF, BMP (pas de HEIC). Si elle vient d'arriver dans un dossier qui ne contenait encore aucune photo (hors Images et Téléchargements), <kbd>Ctrl</kbd>+<kbd>R</kbd> pour actualiser.
 
+**Un téléchargement n'apparaît pas**
 Vérifier le dossier `~/Images` et l'existence du répertoire XDG des images (`xdg-user-dir PICTURES`).
 
 ## Structure du dépôt
@@ -156,8 +190,17 @@ carrousel/
         ├── application.py        Adw.Application, raccourcis, À propos
         ├── window.py             fenêtre, barre latérale, actions, menu
         ├── browser.py            vue WebKit, règles de navigation, téléchargements
-        ├── sections.py           sections de la barre latérale et URL
-        └── hide_menu.js          script de masquage du menu de Google
+        ├── sections.py           entrées Google de la barre latérale, icônes, URL
+        ├── google_bridge.js      lecture du menu et des boutons de Google, masquage
+        ├── library.py            recherche des photos locales, index, filtres, déplacements
+        ├── thumbnails.py         miniatures (cache freedesktop, Pillow)
+        ├── localview.py          grille des photos locales, sélection, glisser-déposer
+        ├── moves.py              choix du dossier de destination dans Images
+        ├── launchers.py          ouverture dans Polaroid, l'application par défaut, Fichiers
+        ├── viewer.py             visionneuse intégrée
+        ├── icons/                icônes propres à l'appli (bouton Polaroid)
+        ├── preferences.py        dialogue des préférences
+        └── style.css             styles de la grille et de la barre latérale
 ```
 
 Le code est installé dans `/usr/lib/carrousel/` (jamais dans `site-packages`) : une mise à jour de Python ne casse pas l'application.
@@ -175,6 +218,11 @@ Le magasin rond d'un projecteur de diapositives, dont une diapo sortie montre un
 
 ## Historique
 
+- **1.3.0** : visionneuse intégrée ; barre latérale en catégories avec entrées masquables (Notifications, Boutique d'impression, Téléchargements de l'application, Aide masquées par défaut) ; préférences des dossiers sur deux niveaux ; icône du bouton Polaroid embarquée dans l'appli (elle s'affichait cassée).
+- **1.2.1** : surveillance en direct des dossiers de photos (mise à jour automatique de Images et Vrac) ; « Modifier dans Polaroid » (bouton, <kbd>Ctrl</kbd>+<kbd>E</kbd>, clic droit) avec miniature rafraîchie après retouche ; menu contextuel Ouvrir / Afficher dans Fichiers.
+- **1.2.0** : photos locales (Images classées par mois, Vrac par dossier), préférences (filtres, dossiers masqués), déplacement par glisser-déposer avec annulation, envoi vers Google par glisser-déposer.
+- **1.1.0** : barre latérale construite à partir du menu de Google, boutons de Google (Créer, Aide, Paramètres, Applications, Compte) dans la barre latérale ; l'entrée « Lieux » fixe est retirée (chaque lieu a sa propre adresse de recherche) ; plus de faux échec de téléchargement sur une page d'erreur.
+- **1.0.3** : entrée « Lieux » dans la barre latérale.
 - **1.0.2** : masquage du menu latéral de Google Photos (option), inspecteur web via `CARROUSEL_INSPECTOR=1`.
 - **1.0.1** : entrée « Dossier verrouillé » dans la barre latérale.
 - **1.0.0** : première version.

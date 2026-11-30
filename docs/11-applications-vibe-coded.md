@@ -248,7 +248,7 @@ Le paquet Arch compilé sera ajouté manuellement dans [le dossier Polaroid](../
 
 ```fish
 sudo pacman -Rns loupe
-sudo pacman -U ./polaroid-51.1.0-1-x86_64.pkg.tar.zst
+sudo pacman -U ./polaroid-51.3.0-1-x86_64.pkg.tar.zst
 ```
 
 Lancer ensuite Polaroid depuis la grille d’applications GNOME ou avec `polaroid`.
@@ -259,14 +259,16 @@ Licence : **GPL-3.0-or-later**, comme Loupe.
 
 ### 11.40 — Carrousel — Google Photos dans une fenêtre GNOME
 
-**Carrousel 1.0.2** enveloppe [Google Photos](https://photos.google.com) dans une véritable fenêtre GTK4/libadwaita, avec WebKitGTK. Il conserve l'interface et les fonctions du service web officiel tout en apportant une barre latérale et une intégration GNOME natives. Projet personnel, non affilié à Google.
+**Carrousel 1.3.0** enveloppe [Google Photos](https://photos.google.com) dans une véritable fenêtre GTK4/libadwaita, avec WebKitGTK, et y ajoute une bibliothèque des photos locales du disque. Il conserve l'interface et les fonctions du service web officiel tout en apportant une barre latérale et une intégration GNOME natives. Projet personnel, non affilié à Google.
 
 La Library API Google Photos ne donnant plus accès à l'ensemble de la photothèque des utilisateurs depuis le 31 mars 2025, Carrousel utilise le site officiel plutôt qu'un client natif indépendant.
 
 #### Fonctions
 
-- Barre latérale native : Photos, Explorer, Albums, Partages, Archives, Dossier verrouillé et Corbeille ; la sélection suit la page affichée, y compris dans un album ou une photo.
-- Menu latéral Google masqué par défaut (option désactivable).
+- Barre latérale native en catégories : Photos, Explorer, Albums, Partages, Archives, Dossier verrouillé et Corbeille, plus les photos locales ; la sélection suit la page affichée, y compris dans un album ou une photo.
+- **Photos locales** : toutes les images du dossier Images dans une grille de miniatures classée par mois (date EXIF, sinon date du fichier), au même endroit que les photos Google.
+- **Visionneuse intégrée** pour les photos, localement et sur le web.
+- Menu latéral Google masqué par défaut (option désactivable), entrées de la barre latérale masquables.
 - Recherche Google Photos dans la barre d'en-tête, notamment par sujets, lieux, dates et texte dans les images.
 - Session persistante entre les lancements ; déconnexion avec effacement des cookies et données du site après confirmation.
 - Téléchargements dans `~/Images`, sans écraser les fichiers existants, avec proposition d'ouverture à la fin.
@@ -277,10 +279,10 @@ La Library API Google Photos ne donnant plus accès à l'ensemble de la phototh�
 
 #### Installation
 
-Le paquet Arch précompilé `carrousel-1.0.2-1-any.pkg.tar.zst` sera ajouté manuellement dans [le dossier Carrousel](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/01-Multimedia/Carrousel/). Depuis la racine du dépôt, après y avoir déposé le paquet :
+Le paquet Arch précompilé `carrousel-1.3.0-1-any.pkg.tar.zst` est fourni dans [le dossier Carrousel](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/01-Multimedia/Carrousel/). Depuis la racine du dépôt :
 
 ```fish
-sudo pacman -U "Ressources/Applis vibe codées en Libadwaita/01-Multimedia/Carrousel/carrousel-1.0.2-1-any.pkg.tar.zst"
+sudo pacman -U "Ressources/Applis vibe codées en Libadwaita/01-Multimedia/Carrousel/carrousel-1.3.0-1-any.pkg.tar.zst"
 ```
 
 Dépendances principales : `python`, `python-gobject`, `gtk4`, `libadwaita` (≥ 1.5) et `webkitgtk-6.0`. Le paquet configure le schéma GSettings et les caches d'icônes et de menus à l'installation.
@@ -550,14 +552,14 @@ Le guide complet `docs/GUIDE.md` est fourni avec les sources et couvre les fonct
 
 Gestionnaire de fichiers GTK4/libadwaita à deux panneaux, inspiré de Nautilus. Chaque panneau peut afficher un emplacement local ou une URI GVfs telle que FTP, SFTP ou SMB. Les transferts sont effectués directement entre les deux panneaux.
 
-**Paquet fourni : `fret-0.2.0-1-any.pkg.tar.zst`.**
+**Paquet fourni : `fret-0.2.0-38-any.pkg.tar.zst`.**
 
 ![Interface de Fret](../Ressources/screenshots/vibe-coded/fret.png)
 
 ### Installation
 
 ```fish
-sudo pacman -U ./fret-0.2.0-1-any.pkg.tar.zst
+sudo pacman -U ./fret-0.2.0-38-any.pkg.tar.zst
 ```
 
 
