@@ -94,12 +94,14 @@ sudoedit /etc/mkinitcpio.conf
 Modifier les rubriques correspondantes :
 
 ```bash
-MODULES=(btrfs)
+MODULES=(btrfs amdgpu)
 HOOKS=(systemd autodetect microcode modconf block)
 COMPRESSION="lz4"
 COMPRESSION_OPTIONS=(-1)
 # MODULES_DECOMPRESS="no"
 ```
+
+`amdgpu` est chargé dans l'initramfs pour gagner ~0,6 s : amdgpu s'initialisait juste avant GDM, qui attendait que le GPU soit prêt pour s'afficher. Avec ce module, `[drm] Initialized amdgpu` passe de 3,98 s à **2,34 s** et le démarrage total d'environ 10,24 s à **9,64 s**. En contrepartie, l'initramfs passe d'environ 26 Mo à **60 Mo**.
 
 Conserver le complément fourni par Limine dans `/etc/mkinitcpio.conf.d/10-limine-snapper-sync.conf` :
 
@@ -164,8 +166,12 @@ console=tty1 systemd.show_status=0 quiet udev.log_level=0 loglevel=0 consoleblan
 **Matériel et vérifications :**
 
 ```text
-nowatchdog no_timer_check 8250.nr_uarts=0 tpm_crb.disable=1 clearcpuid=rdseed
+nowatchdog no_timer_check 8250.nr_uarts=0 initcall_blacklist=__initstub__kmod_tpm_crb__490_935_crb_acpi_driver_init6,__initstub__kmod_tpm_tis__499_430_init_tis6 clearcpuid=rdseed
 ```
+
+**Désactivation du TPM (−1,4 s) :** le pilote `tpm_crb`, compilé dans le noyau, attendait la réponse du fTPM AMD pendant ~1,24 s (période silencieuse du noyau entre `ACPI: battery` et `Disabling hwrng`). La ligne `initcall_blacklist=…` ci-dessus (qui remplace l'ancien `tpm_crb.disable=1`) bloque l'initialisation des deux pilotes TPM et réduit le délai avant l'écran de connexion (~6 s → **~3,9 s**). Les nombres (`490_935`, `499_430`) peuvent changer d'une version du noyau à l'autre.
+
+La fonction fish **`tpm-check`** (voir [Ressources/Logiciels/Fish/functions/tpm-check.fish](../Ressources/Logiciels/Fish/functions/tpm-check.fish)) récupère les nouveaux noms si `/dev/tpm0` réapparaît, affiche la modification à faire, sauvegarde `/etc/default/limine`, applique le changement après confirmation et propose de lancer `sudo limine-mkinitcpio`. Le hook Pacman de la section [3.8](#38--hook-pacman--alerte-avant-la-mise-à-jour-des-paquets-sensibles) rappelle de la lancer à chaque mise à jour d'un noyau.
 
 **Sécurité et cryptographie :**
 
@@ -244,7 +250,7 @@ Le lanceur de mise à jour (Pamac) vérifie aussi `/boot` avant la mise à jour,
 
 Le paquet ZIP [`hook-alerte-pacman.zip`](../Ressources/Scripts/hook-alerte-pacman.zip) contient trois fichiers : le hook Pacman, le script d'alerte et `installer.sh`.
 
-Cette alerte est informative : lors d'une transaction de mise à jour (`Upgrade`) touchant `tuned`, les paquets correspondant à `tuned-*`, les noyaux `linux-cachyos*` ou `linux-lts*`, Pacman appelle le script avant la transaction. Celui-ci affiche un avertissement coloré, signale les paquets concernés et tente d'afficher leurs versions installée et disponible. Il ne bloque pas la mise à jour. Le hook fourni ne surveille pas Limine.
+Cette alerte est informative : lors d'une transaction de mise à jour (`Upgrade`) touchant `tuned`, les paquets correspondant à `tuned-*`, les noyaux `linux-cachyos*` ou `linux-lts*`, Pacman appelle le script avant la transaction. Celui-ci affiche un avertissement coloré, signale les paquets concernés et tente d'afficher leurs versions installée et disponible. Il ne bloque pas la mise à jour. Le hook fourni ne surveille pas Limine. Lors d'une mise à jour d'un noyau, le script **rappelle de lancer `tpm-check`** ([3.4](#34--paramètres-du-noyau)) pour vérifier que le TPM reste désactivé, dont les noms d'initcall peuvent changer.
 
 ### Installation
 

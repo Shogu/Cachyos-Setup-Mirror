@@ -259,7 +259,7 @@ Licence : **GPL-3.0-or-later**, comme Loupe.
 
 ### 11.40 — Carrousel — Google Photos dans une fenêtre GNOME
 
-**Carrousel 1.7.0** enveloppe [Google Photos](https://photos.google.com) dans une véritable fenêtre GTK4/libadwaita, avec WebKitGTK, et y ajoute une bibliothèque des photos locales du disque. Il conserve l'interface et les fonctions du service web officiel tout en apportant une barre latérale et une intégration GNOME natives. Projet personnel, non affilié à Google.
+**Carrousel 1.9.2** enveloppe [Google Photos](https://photos.google.com) dans une véritable fenêtre GTK4/libadwaita, avec WebKitGTK, et y ajoute une bibliothèque des photos locales du disque. Il conserve l'interface et les fonctions du service web officiel tout en apportant une barre latérale et une intégration GNOME natives. Projet personnel, non affilié à Google.
 
 La Library API Google Photos ne donnant plus accès à l'ensemble de la photothèque des utilisateurs depuis le 31 mars 2025, Carrousel utilise le site officiel plutôt qu'un client natif indépendant.
 
@@ -274,7 +274,8 @@ La Library API Google Photos ne donnant plus accès à l'ensemble de la phototh�
 - Menu latéral Google masqué par défaut (option désactivable), entrées de la barre latérale masquables.
 - Recherche Google Photos dans la barre d'en-tête, notamment par sujets, lieux, dates et texte dans les images.
 - Session persistante entre les lancements ; déconnexion avec effacement des cookies et données du site après confirmation.
-- Téléchargements dans `~/Images`, sans écraser les fichiers existants, avec proposition d'ouverture à la fin.
+- Ligne de stockage : **mot de passe Google mémorisé dans le trousseau GNOME** (saisi et validé automatiquement, dossier verrouillé) ; **mode confidentialité** (bouton et <kbd>Ctrl</kbd>+<kbd>H</kbd>) qui floute toutes les images.
+- Téléchargements dans `~/Images`, téléchargés **photo par photo** (plus de `.zip`), original retrouvé aussi dans les images de fond si besoin, message unique à la fin et alerte si rien ne démarre.
 - Import par glisser-déposer ou par le bouton Google Photos, qui ouvre le sélecteur GNOME.
 - Liens externes ouverts dans le navigateur par défaut ; pages Google de connexion et de compte conservées dans Carrousel.
 - Barre latérale repliable sous 640 px, zoom mémorisé, taille et état de fenêtre mémorisés.
@@ -282,10 +283,10 @@ La Library API Google Photos ne donnant plus accès à l'ensemble de la phototh�
 
 #### Installation
 
-Le paquet Arch précompilé `carrousel-1.7.0-1-any.pkg.tar.zst` est fourni dans [le dossier Carrousel](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/01-Multimedia/Carrousel/). Depuis la racine du dépôt :
+Le paquet Arch précompilé `carrousel-1.9.2-1-any.pkg.tar.zst` est fourni dans [le dossier Carrousel](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/01-Multimedia/Carrousel/). Depuis la racine du dépôt :
 
 ```fish
-sudo pacman -U "Ressources/Applis vibe codées en Libadwaita/01-Multimedia/Carrousel/carrousel-1.7.0-1-any.pkg.tar.zst"
+sudo pacman -U "Ressources/Applis vibe codées en Libadwaita/01-Multimedia/Carrousel/carrousel-1.9.2-1-any.pkg.tar.zst"
 ```
 
 Dépendances principales : `python`, `python-gobject`, `gtk4`, `libadwaita` (≥ 1.5) et `webkitgtk-6.0`. Le paquet configure le schéma GSettings et les caches d'icônes et de menus à l'installation.
