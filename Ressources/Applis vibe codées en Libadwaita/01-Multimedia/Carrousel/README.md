@@ -28,8 +28,9 @@ Carrousel utilise l'interface web officielle dans une vue WebKitGTK et l'habille
 - **Dossiers masquables** dans les préférences : un interrupteur par dossier de premier niveau (Dropbox, Documents…), avec ses sous-dossiers directs repliés dessous.
 - **Miniatures** partagées avec Fichiers (cache `~/.cache/thumbnails/large`, norme freedesktop), créées en arrière-plan ; la grille s'adapte à la largeur de la fenêtre.
 - **Sélection** : clic, <kbd>Ctrl</kbd>+clic pour en ajouter, <kbd>Ctrl</kbd>+<kbd>A</kbd> pour tout, <kbd>Échap</kbd> pour désélectionner.
+- **Barre de sélection native** (en bas, dès qu'une photo est sélectionnée) : nombre de photos, Modifier dans Polaroid, Ouvrir avec… (une seule photo, choix de l'application), Copier (à coller dans Fichiers), Déplacer vers… (choix du dossier), Mettre à la corbeille. Mêmes actions au clic droit ; <kbd>Suppr</kbd> met à la corbeille, <kbd>Ctrl</kbd>+<kbd>C</kbd> copie.
 - **Visionneuse intégrée** (double-clic sur une photo) : photo en grand ajustée à la fenêtre, double-clic pour passer en taille réelle et revenir ; photo précédente/suivante avec les flèches à l'écran ou <kbd>←</kbd> <kbd>→</kbd>, <kbd>Début</kbd> <kbd>Fin</kbd> ; nom, date de prise de vue et position (3 / 18) en bas ; <kbd>Échap</kbd> ou Précédent pour revenir à la grille. Clic droit et bouton Polaroid disponibles ; une photo retouchée est rechargée automatiquement.
-- **Modifier dans Polaroid** : bouton dans la barre du haut (<kbd>Ctrl</kbd>+<kbd>E</kbd>) et clic droit sur une photo, pour les photos sélectionnées. Une fois la retouche enregistrée, la miniature se met à jour toute seule. Le clic droit propose aussi « Ouvrir » et « Afficher dans Fichiers ». Le bouton n'apparaît que si Polaroid (`org.gnome.Polaroid`) est installé.
+- **Modifier dans Polaroid** : bouton dans la barre du haut (<kbd>Ctrl</kbd>+<kbd>E</kbd>) et clic droit sur une photo, pour les photos sélectionnées. Une fois la retouche enregistrée, la miniature se met à jour toute seule. Le clic droit propose aussi « Ouvrir » et « Afficher dans Fichiers ». Polaroid est repéré par son identifiant `org.gnome.Polaroid` ou toute application dont l'identifiant, le nom ou la commande contient « polaroid » ; s'il est introuvable, le bouton reste grisé.
 - **Glisser-déposer** :
   - sur **Images** dans la barre latérale : déplace les photos dans Images ou le sous-dossier choisi ;
   - sur le titre d'un dossier dans **Vrac** : déplace les photos dans ce dossier ;
@@ -49,8 +50,13 @@ Carrousel utilise l'interface web officielle dans une vue WebKitGTK et l'habille
 - La dernière liste lue est mémorisée : la barre latérale est complète dès le lancement suivant.
 - **Recherche** dans la barre d'en-tête, qui lance la recherche intelligente de Google Photos (sujets, lieux, dates, texte dans les images).
 - **Session persistante** : on reste connecté d'un lancement à l'autre. « Se déconnecter… » efface cookies et données du site, après confirmation.
+- **Barre de sélection native pour Google** : quand des photos sont sélectionnées sur Google Photos, la barre de sélection de Google est masquée et remplacée en bas par une barre Adwaita (barre du bas d'`Adw.ToolbarView`) : nombre de photos, Télécharger dans Images, puis les actions de Google (Partager, Ajouter à…, Supprimer, Plus d'options…). « Commander » et l'impression sont écartés.
+- **Clic droit sur la page** : « Modifier une copie dans Polaroid », « Télécharger l'original dans Images » sur une image, « Ouvrir le lien dans le navigateur » sur un lien ; les entrées « Ouvrir dans une nouvelle fenêtre » et les téléchargements bruts de WebKit sont retirés.
+- **Barre d'outils native sur une photo ouverte en grand** : la barre d'outils de Google est remplacée en bas par une barre Adwaita : Modifier une copie dans Polaroid, Télécharger l'original dans Images, puis les actions de Google (Partager, Zoom, Infos, Favori, Supprimer). L'étoile Favori est pleine ou vide selon l'état réel de la photo. Les boutons généraux de Google (Aide, Applications, Compte, Autres options, Créer), « Plus d'options » et « Modifier » n'y figurent pas : l'éditeur de Google Photos ne fonctionne pas dans WebKitGTK (« Problème lors de l'édition de la photo »), Polaroid le remplace. Le bouton Retour de Google reste en place.
+- **Modifier une photo Google dans Polaroid** : quand une photo est ouverte, le bouton Polaroid (<kbd>Ctrl</kbd>+<kbd>E</kbd>) télécharge son original dans un dossier temporaire (`$XDG_RUNTIME_DIR/carrousel-polaroid`, vidé à la fermeture de session) et l'ouvre dans Polaroid. Rien n'arrive dans Images : pour garder la retouche, déplacer le fichier (bouton « Afficher » du message) ou le glisser sur Google Photos.
 - **Téléchargements** vers `~/Images`, sans jamais écraser un fichier existant (`photo (2).jpg`…), avec un message et un bouton « Ouvrir » à la fin.
 - **Envoi de photos** par glisser-déposer sur la fenêtre, ou par le bouton « Importer » de Google Photos, qui ouvre le sélecteur de fichiers GNOME.
+- **Pas de localisation** : les demandes de position de la page Google sont refusées, et le service de localisation de GNOME (GeoClue) n'est jamais sollicité.
 - **Liens externes** ouverts dans le navigateur par défaut ; les pages Google (connexion, compte) restent dans Carrousel.
 - **Interface adaptative** : la barre latérale se replie sous 640 px de large.
 - **Zoom de page** mémorisé, taille et état de la fenêtre mémorisés.
@@ -67,7 +73,8 @@ Carrousel utilise l'interface web officielle dans une vue WebKitGTK et l'habille
 | Rechercher | <kbd>Ctrl</kbd>+<kbd>F</kbd>, <kbd>Ctrl</kbd>+<kbd>L</kbd> |
 | Afficher / masquer la barre latérale | <kbd>F9</kbd> |
 | Préférences | <kbd>Ctrl</kbd>+<kbd>,</kbd> |
-| Modifier dans Polaroid (photos locales) | <kbd>Ctrl</kbd>+<kbd>E</kbd> |
+| Mettre à la corbeille / copier (photos locales sélectionnées) | <kbd>Suppr</kbd> / <kbd>Ctrl</kbd>+<kbd>C</kbd> |
+| Modifier dans Polaroid (photo locale, ou copie temporaire d'une photo Google ouverte) | <kbd>Ctrl</kbd>+<kbd>E</kbd> |
 | Tout sélectionner / désélectionner (photos locales) | <kbd>Ctrl</kbd>+<kbd>A</kbd> / <kbd>Échap</kbd> |
 | Zoom avant / arrière / normal | <kbd>Ctrl</kbd>+<kbd>+</kbd> / <kbd>Ctrl</kbd>+<kbd>-</kbd> / <kbd>Ctrl</kbd>+<kbd>0</kbd> |
 | Fermer la fenêtre | <kbd>Ctrl</kbd>+<kbd>W</kbd> |
@@ -78,7 +85,7 @@ Carrousel utilise l'interface web officielle dans une vue WebKitGTK et l'habille
 ### Paquet précompilé
 
 ```sh
-sudo pacman -U carrousel-1.3.0-1-any.pkg.tar.zst
+sudo pacman -U carrousel-1.6.2-1-any.pkg.tar.zst
 ```
 
 ### Depuis les sources
@@ -170,6 +177,9 @@ WebKitGTK est normalement accepté. Si ce n'est plus le cas, définir un identif
 **Une photo locale manque**
 Vérifier qu'elle n'est pas dans un dossier caché, un dépôt Git ou un dossier masqué, et qu'elle n'est pas trop petite (préférences). Formats pris en charge : JPEG, PNG, WebP, TIFF, GIF, BMP (pas de HEIC). Si elle vient d'arriver dans un dossier qui ne contenait encore aucune photo (hors Images et Téléchargements), <kbd>Ctrl</kbd>+<kbd>R</kbd> pour actualiser.
 
+**« Problème lors de l'édition de la photo »**
+L'éditeur intégré de Google Photos repose sur des fonctions graphiques du navigateur que WebKitGTK ne fournit pas comme Google l'attend ; il échoue dans Carrousel. Utiliser le bouton Polaroid, qui ouvre une copie de l'original.
+
 **Un téléchargement n'apparaît pas**
 Vérifier le dossier `~/Images` et l'existence du répertoire XDG des images (`xdg-user-dir PICTURES`).
 
@@ -192,13 +202,15 @@ carrousel/
         ├── browser.py            vue WebKit, règles de navigation, téléchargements
         ├── sections.py           entrées Google de la barre latérale, icônes, URL
         ├── google_bridge.js      lecture du menu et des boutons de Google, masquage
+        ├── original_photo.js     adresse de l'original de la photo Google affichée
         ├── library.py            recherche des photos locales, index, filtres, déplacements
         ├── thumbnails.py         miniatures (cache freedesktop, Pillow)
         ├── localview.py          grille des photos locales, sélection, glisser-déposer
         ├── moves.py              choix du dossier de destination dans Images
         ├── launchers.py          ouverture dans Polaroid, l'application par défaut, Fichiers
         ├── viewer.py             visionneuse intégrée
-        ├── icons/                icônes propres à l'appli (bouton Polaroid)
+        ├── selectionbar.py       barre de sélection native (Google et photos locales)
+        ├── icons/                icônes symboliques propres à l'appli (Polaroid, Partager, Infos)
         ├── preferences.py        dialogue des préférences
         └── style.css             styles de la grille et de la barre latérale
 ```
@@ -218,6 +230,13 @@ Le magasin rond d'un projecteur de diapositives, dont une diapo sortie montre un
 
 ## Historique
 
+- **1.6.2** : « Plus d'options » et « Modifier » (éditeur Google, incompatible avec WebKitGTK) retirés de la barre de la photo.
+- **1.6.1** : barre de la photo sans les boutons généraux de Google (Aide, Applications, Compte, Autres options) ; étoile Favori pleine ou vide selon l'état de la photo, mise à jour au clic.
+- **1.6.0** : barre d'outils native sur les photos Google ouvertes en grand ; barres d'actions dans des `Adw.ToolbarView` ; icônes symboliques Partager et Infos embarquées ; les boutons d'une photo ouverte ne s'ajoutent plus à la barre latérale.
+- **1.5.1** : localisation coupée (demandes de position de Google Photos refusées, plus d'indicateur de localisation GNOME).
+- **1.5.0** : barres de sélection natives (Google et photos locales) ; copier, déplacer vers, ouvrir avec, corbeille ; clic droit de la page Google refait ; miniatures de taille fixe (une photo seule ne s'étire plus).
+- **1.4.0** : bouton Polaroid sur les photos Google (copie temporaire de l'original, ouverte dans Polaroid).
+- **1.3.1** : correction du bouton Polaroid invisible quand Polaroid n'a pas l'identifiant `org.gnome.Polaroid` (recherche élargie, bouton toujours présent dans la vue locale).
 - **1.3.0** : visionneuse intégrée ; barre latérale en catégories avec entrées masquables (Notifications, Boutique d'impression, Téléchargements de l'application, Aide masquées par défaut) ; préférences des dossiers sur deux niveaux ; icône du bouton Polaroid embarquée dans l'appli (elle s'affichait cassée).
 - **1.2.1** : surveillance en direct des dossiers de photos (mise à jour automatique de Images et Vrac) ; « Modifier dans Polaroid » (bouton, <kbd>Ctrl</kbd>+<kbd>E</kbd>, clic droit) avec miniature rafraîchie après retouche ; menu contextuel Ouvrir / Afficher dans Fichiers.
 - **1.2.0** : photos locales (Images classées par mois, Vrac par dossier), préférences (filtres, dossiers masqués), déplacement par glisser-déposer avec annulation, envoi vers Google par glisser-déposer.
