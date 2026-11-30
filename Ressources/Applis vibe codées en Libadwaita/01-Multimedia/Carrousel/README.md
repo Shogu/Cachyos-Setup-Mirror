@@ -24,6 +24,8 @@ Carrousel utilise l'interface web officielle dans une vue WebKitGTK et l'habille
 
 - **Images** : toutes les photos du dossier Images et de ses sous-dossiers, en grille de miniatures classée par mois (date de prise de vue EXIF, à défaut date du fichier).
 - **Vrac** : les photos éparpillées ailleurs dans le dossier personnel (Téléchargements, Documents…), regroupées par dossier. Les dossiers cachés ne sont jamais parcourus, ni `node_modules`, `__pycache__`, `build`, `dist`, `target`, `venv`, `site-packages`.
+- **Supports externes** : clés USB, cartes SD et disques externes (montés dans `/run/media` ou `/media`) apparaissent dans une section « Supports externes » de la barre latérale dès qu'ils sont branchés, avec un bouton Éjecter ; leurs photos sont classées par dossier, avec la même grille, visionneuse, barre de sélection et clic droit. La section disparaît quand plus aucun support n'est branché.
+- **Copie depuis un support** : glisser des photos d'un support vers Images (ou tout dossier du dossier personnel) les **copie** au lieu de les déplacer, avec « Annuler » qui supprime les copies. Entre deux dossiers d'un même support, elles sont déplacées.
 - **Filtres du vrac** : images des dépôts de code (dossiers Git) et petites images (moins de 300 px de côté ou de 30 Ko) ignorées par défaut, pour écarter icônes et captures de projets.
 - **Dossiers masquables** dans les préférences : un interrupteur par dossier de premier niveau (Dropbox, Documents…), avec ses sous-dossiers directs repliés dessous.
 - **Miniatures** partagées avec Fichiers (cache `~/.cache/thumbnails/large`, norme freedesktop), créées en arrière-plan ; la grille s'adapte à la largeur de la fenêtre.
@@ -85,7 +87,7 @@ Carrousel utilise l'interface web officielle dans une vue WebKitGTK et l'habille
 ### Paquet précompilé
 
 ```sh
-sudo pacman -U carrousel-1.6.2-1-any.pkg.tar.zst
+sudo pacman -U carrousel-1.7.0-1-any.pkg.tar.zst
 ```
 
 ### Depuis les sources
@@ -207,6 +209,8 @@ carrousel/
         ├── thumbnails.py         miniatures (cache freedesktop, Pillow)
         ├── localview.py          grille des photos locales, sélection, glisser-déposer
         ├── moves.py              choix du dossier de destination dans Images
+        ├── removable.py          photos d'un support externe
+        ├── mounts.py             section « Supports externes » (branchement, éjection)
         ├── launchers.py          ouverture dans Polaroid, l'application par défaut, Fichiers
         ├── viewer.py             visionneuse intégrée
         ├── selectionbar.py       barre de sélection native (Google et photos locales)
@@ -230,6 +234,8 @@ Le magasin rond d'un projecteur de diapositives, dont une diapo sortie montre un
 
 ## Historique
 
+- **1.7.0** : supports externes (clés USB, cartes SD, disques) dans la barre latérale, avec éjection ; copie vers le dossier personnel au lieu du déplacement.
+- **1.6.3** : « Captures d'écran et enregistrements » raccourci en « Captures d'écran » dans la barre latérale (nom complet en info-bulle).
 - **1.6.2** : « Plus d'options » et « Modifier » (éditeur Google, incompatible avec WebKitGTK) retirés de la barre de la photo.
 - **1.6.1** : barre de la photo sans les boutons généraux de Google (Aide, Applications, Compte, Autres options) ; étoile Favori pleine ou vide selon l'état de la photo, mise à jour au clic.
 - **1.6.0** : barre d'outils native sur les photos Google ouvertes en grand ; barres d'actions dans des `Adw.ToolbarView` ; icônes symboliques Partager et Infos embarquées ; les boutons d'une photo ouverte ne s'ajoutent plus à la barre latérale.
