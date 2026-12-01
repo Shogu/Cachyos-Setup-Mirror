@@ -579,15 +579,6 @@ blacklist serial8250
 blacklist 8250_pci
 
 # ==============================
-# TPM
-# ==============================
-blacklist tpm
-blacklist tpm_tis
-blacklist tpm_crb
-blacklist tpm_tis_core
-blacklist tpm_vtpm_proxy
-
-# ==============================
 # NPU AMD
 # ==============================
 blacklist amdxdna
