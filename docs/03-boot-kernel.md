@@ -134,7 +134,7 @@ sudoedit /etc/default/limine
 Compléter la ligne existante (qui contient déjà `root=UUID=…` écrit à l'installation) avec :
 
 ```ini
-KERNEL_CMDLINE[default]+="module_blacklist=thunderbolt init_on_alloc=0 page_alloc.shuffle=0 drm_kms_helper.poll=0 systemd.tpm2_wait=false cryptomgr.notests efi=disable_early_pci_dma nowatchdog no_timer_check noresume zswap.enabled=0 systemd.show_status=0 quiet 8250.nr_uarts=0 amd_iommu=off vt.global_cursor_default=0 consoleblank=0 udev.log_level=0 loglevel=0 systemd.watchdog_sec=0 rootflags=subvol=/@,noatime,commit=60,noacl,compress=zstd:1"
+KERNEL_CMDLINE[default]+="init_on_alloc=0 page_alloc.shuffle=0 drm_kms_helper.poll=0 systemd.tpm2_wait=false cryptomgr.notests efi=disable_early_pci_dma nowatchdog no_timer_check noresume zswap.enabled=0 systemd.show_status=0 quiet 8250.nr_uarts=0 amd_iommu=off vt.global_cursor_default=0 consoleblank=0 udev.log_level=0 loglevel=0 systemd.watchdog_sec=0 rootflags=subvol=/@,noatime,commit=60,noacl,compress=zstd:1"
 ```
 
 **Puis gérer les options de la racine dès l'initramfs.** Si utilisation de l'option `rootflags` comme flag kernel, alors masquage de `systemd-remount-fs.service` et commentaire de la ligne `/` dans `/etc/fstab`. Ajouter `rw` pour monter la racine directement en lecture-écriture, sinon elle reste en lecture seule une fois le service masqué.
@@ -196,6 +196,8 @@ noresume zswap.enabled=0 nvme_core.default_ps_max_latency_us=5500
 ```text
 amd_iommu=off
 ```
+
+`amd_iommu=off` désactive l'IOMMU AMD. Il est **nécessaire à la veille profonde (suspend-to-RAM) sur ce portable** : faute d'option de protection DMA dans le BIOS, laisser l'IOMMU actif empêche l'entrée en veille profonde. `module_blacklist=thunderbolt` a été retiré des paramètres.
 
 ## 3.5 — Limiter l'activation automatique des TTY
 
