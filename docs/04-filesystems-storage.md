@@ -47,10 +47,10 @@ sudo chattr -R +C /home/ogu/Musique /home/ogu/Vidéos /home/ogu/Téléchargement
 findmnt --list --notruncate -o TARGET,SOURCE,FSTYPE,OPTIONS
 ```
 
-**Trim :** le nom de la partition contenant la racine est `nvme0n1` (NVMe, non rotatif). Le montage applique l'option `discard=async` : le trim Btrfs s'exécute en continu, sans pause, ce qui rend le trim ponctuel hebdomadaire redondant. Désactiver et arrêter le timer `fstrim.timer` :
+**Trim :** le nom de la partition contenant la racine est `nvme0n1` (NVMe, non rotatif). Le montage applique l'option `discard=async` : le trim Btrfs s'exécute en continu, sans pause, ce qui rend le trim ponctuel hebdomadaire redondant. Masquer et arrêter le timer `fstrim.timer` pour l'empêcher d'être activé même indirectement :
 
 ```fish
-sudo systemctl disable --now fstrim.timer
+sudo systemctl mask --now fstrim.timer
 ```
 
 Si l'option de gestion de la racine uniquement par `rootflags` est retenue, voir [les paramètres du noyau](03-boot-kernel.md#34--paramètres-du-noyau) avant de commenter la ligne `/`, puis masquage de la vérification de la racine Btrfs :

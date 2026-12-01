@@ -78,6 +78,12 @@ Le daemon peut être actif pendant une opération Pamac : cela ne signifie pas q
 
 L'extension GNOME `pamac-updates@manjaro.org` est fournie par le paquet, mais reste désactivée si elle n'est pas présente dans la liste `org.gnome.shell enabled-extensions`. Ses fichiers ne doivent pas être supprimés manuellement puisqu'ils appartiennent au paquet.
 
+**Désactivation du tray Pamac :** Pamac installe des fichiers d'autostart pour son applet dans les dossiers systemd/XDG. Les supprimer empêche le tray de se relancer au démarrage de session :
+
+```fish
+sudo rm -f /etc/xdg/autostart/pamac-tray.desktop /etc/xdg/autostart/pamac-tray-budgie.desktop
+```
+
 **Retrait de Flathub et Flatpak :** après l'installation de Pamac, supprimer le dépôt distant Flathub puis le paquet Flatpak si l'on ne souhaite pas le conserver :
 
 ```fish
