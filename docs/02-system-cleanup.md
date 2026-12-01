@@ -464,8 +464,14 @@ systemctl --user mask org.gnome.SettingsDaemon.A11ySettings.service
 systemctl --user mask org.gnome.SettingsDaemon.PrintNotifications.service
 systemctl --user mask org.gnome.SettingsDaemon.Wacom.service
 systemctl --user mask org.gnome.SettingsDaemon.Smartcard.service
-systemctl --user mask gsd-wwan.service
+systemctl --user mask org.gnome.SettingsDaemon.Wwan.service
+systemctl --user mask org.gnome.SettingsDaemon.Sharing.service
+systemctl --user mask org.gnome.SettingsDaemon.UsbProtection.service
 ```
+
+- `org.gnome.SettingsDaemon.Wwan.service` (ex-`gsd-wwan.service`, renommé par GNOME ; l'ancien nom ne masque plus rien) : gestion des modems 4G/5G intégrés. Ce portable n'en a pas.
+- `org.gnome.SettingsDaemon.Sharing.service` : active/coupe le partage de fichiers, de médias et le bureau à distance selon le réseau. `gnome-user-share`, `rygel` et `gnome-remote-desktop` ont été retirés (section 2.2).
+- `org.gnome.SettingsDaemon.UsbProtection.service` : protection USB sur écran verrouillé. Ne fonctionne qu'avec USBGuard, qui n'est pas installé.
 
 **XSettings (Xwayland)** : première étape pour que Xwayland puisse se fermer quand aucune application X11 ne tourne. Seule, elle ne suffit pas : la seconde étape (script `fermer-xwayland`) et la contrepartie sont décrites dans [7.5](07-gnome-ui.md#75--fonctions-expérimentales-de-mutter-et-xwayland-au-repos) :
 
