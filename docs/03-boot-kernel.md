@@ -197,7 +197,7 @@ noresume zswap.enabled=0 nvme_core.default_ps_max_latency_us=5500
 amd_iommu=off
 ```
 
-`amd_iommu=off` désactive l'IOMMU AMD. Il est **nécessaire à la veille profonde (suspend-to-RAM) sur ce portable** : faute d'option de protection DMA dans le BIOS, laisser l'IOMMU actif empêche l'entrée en veille profonde. `module_blacklist=thunderbolt` a été retiré des paramètres.
+`amd_iommu=off` désactive l'IOMMU AMD. Il est **nécessaire à la veille profonde (suspend-to-RAM) sur ce portable** : faute d'option de protection DMA dans le BIOS, laisser l'IOMMU actif empêche l'entrée en veille profonde.
 
 ## 3.5 — Limiter l'activation automatique des TTY
 
