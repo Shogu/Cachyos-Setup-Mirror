@@ -41,11 +41,12 @@ function tpm-check --description "Vérifie que le TPM reste désactivé après u
 
     set -l nouvelle "initcall_blacklist="(string join , $liste)
     echo
-    echo "Noms à ajouter :"
-    printf '  + %s\n' $ajouts
+    set_color --bold; echo "Noms à ajouter :"; set_color normal
+    for n in $ajouts
+        set_color green; echo "  + $n"; set_color normal
+    end
     echo
-    echo "Ligne actuelle  : $ligne"
-    echo "Nouvelle ligne  : $nouvelle"
+    echo "Déjà présents : "(math (count $liste) - (count $ajouts))" nom(s), conservés."
     echo
 
     read -l -P "Modifier $conf (une sauvegarde sera faite) ? [o/N] " rep
@@ -54,19 +55,40 @@ function tpm-check --description "Vérifie que le TPM reste désactivé après u
         return 1
     end
 
-    # 5. Sauvegarde puis remplacement
+    # 5. Sauvegarde puis remplacement (on ne garde que la sauvegarde la plus récente)
+    set -l anciennes $conf.bak-*
     set -l sauvegarde $conf.bak-(date +%F-%H%M%S)
     sudo cp -a $conf $sauvegarde; or return 1
+    if test (count $anciennes) -gt 0
+        sudo rm -f -- $anciennes
+        echo "✓ Ancienne(s) sauvegarde(s) supprimée(s) : "(string join ', ' (path basename $anciennes))
+    end
     sudo sed -i "s|$ligne|$nouvelle|" $conf; or return 1
     echo "✓ Sauvegarde : $sauvegarde"
-    echo "✓ Vérification :"
-    grep -o 'initcall_blacklist=[^ "]*' $conf
+    if string match -q -- "*$nouvelle*" (cat $conf)
+        echo "✓ $conf modifié ("(count $liste)" noms dans initcall_blacklist)"
+    else
+        set_color red; echo "✗ La modification n'apparaît pas dans $conf : vérifier à la main."; set_color normal
+        return 1
+    end
 
     # 6. Reconstruction Limine (avec confirmation)
     echo
     read -l -P "Lancer « sudo limine-mkinitcpio » maintenant ? [o/N] " rep2
     if string match -qi 'o*' -- $rep2
-        sudo limine-mkinitcpio; or return 1
+        set -l journal (mktemp /tmp/tpm-check-limine.XXXXXX)
+        echo "Reconstruction des initramfs et de limine.conf…"
+        if sudo limine-mkinitcpio >$journal 2>&1
+            for noyau in (string match -r 'Building initramfs for (\S+)' < $journal | string match -v 'Building*')
+                echo "✓ $noyau : initramfs et entrée Limine à jour"
+            end
+            rm -f $journal
+        else
+            set_color red; echo "✗ limine-mkinitcpio a échoué. Journal complet :"; set_color normal
+            cat $journal
+            echo "(conservé dans $journal)"
+            return 1
+        end
         echo
         echo "✓ Terminé. Redémarre, puis relance « tpm-check » pour confirmer."
     else

@@ -169,8 +169,12 @@ Voir [11.22 — Extension Manager](11-applications-vibe-coded.md#1122--extension
 
 ### 10.1.4 — Messagerie : Mail
 
-**Mail (`mail-postcard`) 1.13.0-13** est le client de messagerie retenu pour ce setup, compilé avec **Claude** depuis les sources de [Postcard](https://github.com/gxanshu/postcard). Cette version ferme correctement les réponses HTTP **404** et utilise `Gdk.MemoryTexture` à la place de l'ancienne méthode `new_for_pixbuf` pour créer les textures d'images. Il ne s’agit pas d’une application créée de zéro par vibe coding : la base upstream est conservée, avec quelques ajouts : 
+**Mail (`mail-postcard`) 1.13.0-16** est le client de messagerie retenu pour ce setup, compilé avec **Claude** depuis les sources de [Postcard](https://github.com/gxanshu/postcard). Il ne s’agit pas d’une application créée de zéro par vibe coding : la base upstream est conservée, avec quelques ajouts : 
 
+- **Vue conversation** : les échanges d’un fil sont regroupés et lus comme une discussion continue.
+- **Sélection de mails** : sélection multiple pour déplacer ou supprimer plusieurs messages d’un coup.
+- **Affichage accéléré** : chargement plus rapide de la liste des messages.
+- **Pièces jointes en haut de chaque message** : les PJ sont affichées dès le haut du message, sans avoir à faire défiler.
 - **Recherche et affichage des pièces jointes**.
 - **Aperçu des pièces jointes à droite** : PDF, images, texte et documents Word/LibreOffice.
 - **Vue à trois volets**, avec sélection multiple et menu au clic droit.
@@ -185,7 +189,7 @@ Ces ajouts ont été réalisés avec **Claude**.
 sudo pacman -Syu --needed poppler-glib
 ```
 
-Le paquet Arch compilé avec Claude est à ajouter manuellement dans [le dossier Mail](../Ressources/Logiciels/Mail/). Le paquet Arch de référence est `mail-postcard-1.13.0-13` (nom exact de l’archive à vérifier dans le dossier Mail).
+Le paquet Arch compilé avec Claude est à ajouter manuellement dans [le dossier Mail](../Ressources/Logiciels/Mail/). Le paquet Arch de référence est `mail-postcard-ogu-1.13.0-16` (nom exact de l’archive à vérifier dans le dossier Mail).
 
 Depuis le dossier contenant le paquet, installer le fichier correspondant puis lancer Mail :
 

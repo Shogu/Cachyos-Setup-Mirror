@@ -2,7 +2,7 @@
 
 **Synapse** est une interface GTK4/libadwaita pour [claude.ai](https://claude.ai), appli sœur de **Perceptron**. Elle ouvre claude.ai dans une vue **WebKitGTK 6.0**, au sein d’une fenêtre GNOME native. Comme Perceptron, l’appli se connecte au service Web officiel ; les modèles, les conversations et les sessions restent gérés par le site.
 
-Version fournie : `1.2.4-2` (paquet et sources `synapse-1.2.4-2-sources.tar.gz`).
+Version fournie : `1.2.5-1` (paquet et sources `synapse-ogu-1.2.5-sources.tar.gz`). Le paquet Arch porte le nom **`synapse-ogu`** pour éviter toute confusion avec le lanceur sémantique `synapse` présent dans les dépôts Arch.
 
 ## Dépendances
 
@@ -33,5 +33,5 @@ Lancer ensuite Synapse depuis la grille d’applications GNOME.
 Pour désinstaller :
 
 ```fish
-sudo pacman -Rns synapse
+sudo pacman -Rns synapse-ogu
 ```

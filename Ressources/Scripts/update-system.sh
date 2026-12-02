@@ -461,8 +461,8 @@ __detail (string join ' et ' $what)' mis à jour.'
 if not test -d /usr/lib/modules/$running_kernel
     echo
     __status '⚠' $ORANGE 'Redémarrage nécessaire'
-    __detail 'Le noyau a été mis à jour : redémarre pour l’utiliser.'
-    __notify normal 'Mise à jour terminée. Redémarre pour utiliser le nouveau noyau.'
+    __detail 'Le noyau a été mis à jour : redémarrer pour l’utiliser.'
+    __notify normal 'Mise à jour terminée. Redémarrer pour utiliser le nouveau noyau.'
 else
     __notify low 'Mise à jour terminée.'
 end

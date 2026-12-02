@@ -34,6 +34,7 @@ Les procédures détaillées restent dans leur rubrique pour éviter de mainteni
 - [Ressources Nautilus](../Ressources/Logiciels/Nautilus/README.md) : vérifier les extensions, actions contextuelles et outils après une mise à jour majeure de Nautilus. Pour l'effet pellicule, si la ressource `filmholes` ou l'extraction du PNG change, vérifier le script et retester `install` / `restore` ([procédure](09-nautilus-workflow.md#97--supprimer-leffet-pellicule-des-vignettes-vidéo)).
 - [Reconstruction de l'initramfs](03-boot-kernel.md#33--réduire-linitramfs) avec `limine-mkinitcpio` après changement des hooks, modules ou paramètres de démarrage.
 - [Restauration des snapshots](04-filesystems-storage.md#42--configurer-et-restaurer-les-snapshots-limine) avec l'outil adapté à Limine.
+- [Notification « Reboot recommended! »](03-boot-kernel.md#310--hook-cachyos--désactiver-la-notification-reboot-recommended) : vérifier que les deux règles `NoExtract` sont toujours dans `/etc/pacman.conf` après une mise à jour de `cachyos-hooks`.
 
 ## 14.3 — Dépannage iwd
 
