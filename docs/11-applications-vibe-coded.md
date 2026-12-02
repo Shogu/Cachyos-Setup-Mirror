@@ -152,6 +152,7 @@ Le [README de Valise](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/03
 
 - [11.28 — Vidange](#1128--vidange)
 - [11.33 — Perceptron — interface GNOME pour OpenCode](#1133--perceptron--interface-gnome-pour-opencode)
+- [11.41 — Synapse — interface GNOME pour claude.ai](#1141--synapse--interface-gnome-pour-claudeai)
 - [11.15 — dconf-editor GTK4](#1115--dconf-editor-gtk4)
 - [11.8 — Fisherman](#118--fisherman)
 - [11.9 — Pacto](#119--pacto)
@@ -703,6 +704,8 @@ Le sous-dossier `Backup icones` contient également le kit `icones-dossiers-kit_
 
 **Dépendances système :** `python`, `python-gobject`, `gtk4`, `libadwaita` et `webkitgtk-6.0`. Le binaire `opencode` est indispensable, mais doit être installé séparément.
 
+**Nouveautés 1.9.4-2** — Les animations de la page (spinner « occupé », transitions) sont figées quand la fenêtre est cachée (réduite, autre espace de travail, entièrement recouverte) et reprennent au retour : WebKit et GNOME Shell ne redessinent plus d'images invisibles. Le PKGBUILD compile les `.pyc` (`python -m compileall`).
+
 Le dossier [Perceptron](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/05-Systeme-et-utilitaires/Perceptron/) conserve l’archive de la variante WebKit. Le paquet Arch compilé est ajouté séparément ; lorsqu’il est présent dans le dossier, installer l’unique paquet correspondant :
 
 ```fish
@@ -736,6 +739,31 @@ Pour les dépendances, l’installation, l’extension compagnon et les notes de
 
 ```fish
 sudo pacman -Rns perceptron
+```
+
+### 11.41 — Synapse — interface GNOME pour claude.ai
+
+**Synapse 1.2.4-2** est une interface GTK4/libadwaita pour [claude.ai](https://claude.ai), appli sœur de **Perceptron**. Elle ouvre claude.ai dans une vue **WebKitGTK 6.0**, au sein d’une fenêtre GNOME native. Comme Perceptron, l’appli se connecte au service Web officiel ; les modèles, les conversations et les sessions restent gérés par le site.
+
+**Dépendances système :** `python`, `python-gobject`, `gtk4`, `libadwaita` et `webkitgtk-6.0`, ainsi que `libsoup3`.
+
+Le dossier [Synapse](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/05-Systeme-et-utilitaires/Synapse/) conserve l’archive de cette variante WebKit. Le paquet Arch compilé est ajouté séparément ; lorsqu’il est présent dans le dossier, installer l’unique paquet correspondant :
+
+```fish
+set paquets_synapse (find "Ressources/Applis vibe codées en Libadwaita/05-Systeme-et-utilitaires/Synapse" -maxdepth 1 -type f -name 'synapse*.pkg.tar.zst')
+if test (count $paquets_synapse) -eq 1
+    sudo pacman -U "$paquets_synapse[1]"
+else
+    echo 'Vérifier que le dossier Synapse contient exactement un paquet synapse*.pkg.tar.zst.'
+end
+```
+
+Lancer ensuite Synapse depuis la grille d’applications GNOME. Pour les dépendances et l’installation, voir le [README de Synapse](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/05-Systeme-et-utilitaires/Synapse/README.md).
+
+**Désinstallation :**
+
+```fish
+sudo pacman -Rns synapse
 ```
 
 ### 11.28 — Vidange
@@ -1104,6 +1132,8 @@ Session Keeper restaure les applications et leurs fenêtres, mais pas leur conte
 - **Éclairage nocturne** : interrupteur marche/arrêt et réglage de la température de couleur.
 
 Chaque fonction peut être désactivée indépendamment. Voir le [README de Quick Settings](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Quick%20Settings/README.md) pour le détail des tuiles et réglages.
+
+**Nouveautés v25** — Tuile Dropbox : état interrogé toutes les 3 s pendant une synchronisation ou panneau ouvert, toutes les 30 s sinon (au lieu de 3 s en permanence) ; relecture immédiate à l'ouverture du panneau.
 
 ---
 
