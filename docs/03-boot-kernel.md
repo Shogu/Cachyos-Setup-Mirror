@@ -2,7 +2,7 @@
 
 [Accueil](../README.md) · [Précédent](02-system-cleanup.md) · [Suivant](04-filesystems-storage.md)
 
-> **Dans ce chapitre :** choix Plymouth ou logo firmware, réglage du menu Limine, réduction de l'initramfs, paramètres du noyau et protection du montage de `/boot`.
+> **Dans ce chapitre :** choix Plymouth ou logo firmware, réglage du menu Limine, réduction de l'initramfs, paramètres du noyau, protection du montage de `/boot` et désactivation de la notification de redémarrage.
 
 - [3.1 Retirer Plymouth](#31--retirer-plymouth)
 - [3.2 Régler le menu Limine](#32--régler-le-menu-limine)
@@ -13,6 +13,7 @@
 - [3.7 Hook Pacman — protéger les transactions noyau si `/boot` n'est pas monté](#37--hook-pacman--protéger-les-transactions-noyau-si-boot-nest-pas-monté)
 - [3.8 Hook Pacman — alerte avant la mise à jour des paquets sensibles](#38--hook-pacman--alerte-avant-la-mise-à-jour-des-paquets-sensibles)
 - [3.9 TTY de secours et langue temporaire](#39--tty-de-secours-et-langue-temporaire)
+- [3.10 Hook CachyOS — désactiver la notification « Reboot recommended! »](#310--hook-cachyos--désactiver-la-notification-reboot-recommended)
 
 ## 3.1 — Retirer Plymouth ou le logo firmware
 
@@ -302,6 +303,44 @@ locale -a
 ```
 
 Si `fr_FR.UTF-8` n'apparaît pas dans la liste, ces variables ne suffiront pas : la locale doit être disponible dans le système concerné. Dans un chroot, cela concerne le système du chroot lui-même. Ne pas confondre ce réglage temporaire avec la configuration permanente de `/etc/locale.conf`.
+
+## 3.10 — Hook CachyOS : désactiver la notification « Reboot recommended! »
+
+Après la mise à jour d'un noyau ou d'autres paquets sensibles, le paquet `cachyos-hooks` envoie la notification « **CachyOS Update — Reboot recommended!** » avec le message « Reboot is recommended due to the upgrade of core system package(s). ». Sur cette installation, elle fait doublon avec la notification en français du script [`update-system.sh`](12-shell-terminal.md#123--pamac-et-le-lanceur-de-mise-à-jour) : la désactiver n'enlève aucune information.
+
+Le hook est fourni par `cachyos-hooks` (taille négligeable, aucun démon) :
+
+- `/usr/share/libalpm/hooks/cachyos-reboot-required.hook` — se déclenche en fin de transaction (`Upgrade`) pour les paquets listés : noyaux (`linux-cachyos*`, `linux-lts`…), microcode, `linux-firmware`, pilotes `nvidia*`, `mesa`, `systemd*`, `wayland`, `mkinitcpio*`…
+- `/usr/share/libalpm/scripts/cachyos-reboot-required` — évite les redémarrages inutiles : il ne notifie que si la cible mise à jour est réellement en cours d'utilisation (noyau actif, pilote correspondant, système de fichiers monté), puis affiche le message sur le terminal et envoie la notification de bureau.
+
+Le reste de `cachyos-hooks` est conservé : identification CachyOS de `/etc/os-release` et de `lsb-release`, régénération de l'initramfs (`update-initramfs`). Seule la notification de redémarrage est supprimée.
+
+### Supprimer le hook déjà installé
+
+```bash
+sudo rm /usr/share/libalpm/hooks/cachyos-reboot-required.hook /usr/share/libalpm/scripts/cachyos-reboot-required
+```
+
+### Empêcher son retour
+
+Sans précaution, `cachyos-hooks` réinstallerait ces deux fichiers à sa prochaine mise à jour. Les exclure avec `NoExtract` dans la section `[options]` de `/etc/pacman.conf` (en conservant les règles existantes) :
+
+```ini
+NoExtract = usr/share/libalpm/hooks/cachyos-reboot-required.hook
+NoExtract = usr/share/libalpm/scripts/cachyos-reboot-required
+```
+
+### Vérification
+
+```fish
+grep -c cachyos-reboot-required /etc/pacman.conf
+```
+
+Doit afficher `2`, et `ls /usr/share/libalpm/hooks/cachyos-reboot-required.hook` ne doit rien trouver. Si des fichiers réapparaissent après une mise à jour de `cachyos-hooks`, c'est qu'une règle `NoExtract` manque : re-supprimer les fichiers et vérifier `/etc/pacman.conf`.
+
+### Revenir en arrière
+
+Retirer les deux lignes `NoExtract` de `/etc/pacman.conf` : les fichiers sont restaurés automatiquement à la prochaine mise à jour de `cachyos-hooks`.
 
 ---
 

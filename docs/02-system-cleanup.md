@@ -694,31 +694,15 @@ echo '* hard core 0' | sudo tee -a /etc/security/limits.conf
 
 ## 2.8 — Nettoyer les traductions et les fichiers de configuration
 
-Le nettoyage concerne les traductions sous `/usr/share/locale` et aussi un tri de `~/.local/share`, `~/.config` et `/etc.
+Le nettoyage concerne les traductions sous `/usr/share/locale` et aussi un tri de `~/.local/share`, `~/.config` et `/etc`.
 
 ### Conserver les traductions françaises et anglaises
 
-Les fichiers placés sous `/usr/share/locale` appartiennent aux paquets installés. Une suppression manuelle n'est donc pas permanente : ils sont recréés lors des mises à jour.
+Les fichiers placés sous `/usr/share/locale` appartiennent aux paquets installés. Une suppression manuelle n'est donc **pas permanente** : ils sont recréés lors des mises à jour.
 
-Pacman permet d'empêcher leur réinstallation avec la directive `NoExtract`.
+Pacman permet d'empêcher leur réinstallation avec la directive `NoExtract` — c'est elle qui rend le nettoyage **durable**. On garde environ `fr` + `en` (~2 Mo) et on supprime ~300–500 Mo de langues inutiles.
 
-### Sauvegarder les locales actuelles
-
-```bash
-mkdir -p "$HOME/Sauvegardes"
-
-sudo tar -C /usr/share \
-  -caf "$HOME/Sauvegardes/locales-avant-nettoyage.tar.zst" \
-  locale
-```
-
-Vérifier la sauvegarde :
-
-```bash
-tar -tf "$HOME/Sauvegardes/locales-avant-nettoyage.tar.zst" | head
-```
-
-### Configurer pacman
+### Configurer pacman (à faire en premier)
 
 Éditer :
 
@@ -784,17 +768,33 @@ locale
 localectl status
 ```
 
-### Restaurer en cas de problème
+### Procédure fraîche (réinstallation du système)
+
+Sur une install neuve, après l'étape « Configurer pacman » ci-dessus :
 
 ```bash
-sudo tar -C /usr/share \
-  -xaf "$HOME/Sauvegardes/locales-avant-nettoyage.tar.zst"
+# 1. générer fr + en
+sudo sed -i 's/^#\(fr_FR.UTF-8 UTF-8\)/\1/; s/^#\(en_US.UTF-8 UTF-8\)/\1/' /etc/locale.gen
+sudo locale-gen
+
+# 2. supprimer toutes les locales sauf en*, fr*
+sudo find /usr/share/locale \
+  -mindepth 1 -maxdepth 1 -type d \
+  ! -name 'fr*' ! -name 'en*' \
+  -exec rm -rf -- {} +
+
+# 3. forcer la langue française
+sudo localectl set-locale LANG=fr_FR.UTF-8
 ```
 
-Pour autoriser de nouveau toutes les traductions, supprimer les lignes `NoExtract` ajoutées à `/etc/pacman.conf`, puis réinstaller le paquet concerné :
+Grâce au bloc `NoExtract`, les locales ne sont **pas** réinstaurées au prochain `pacman -Syu` : la suppression tient durablement.
+
+### Restaurer en cas de problème
+
+Pour autoriser de nouveau toutes les traductions, supprimer les lignes `NoExtract` ajoutées à `/etc/pacman.conf`, puis réinstaller les paquets concernés :
 
 ```bash
-sudo pacman -S nom-du-paquet
+sudo pacman -S --needed $(pacman -Qoq /usr/share/locale)
 ```
 
 

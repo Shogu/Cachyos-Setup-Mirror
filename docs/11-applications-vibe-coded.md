@@ -743,7 +743,7 @@ sudo pacman -Rns perceptron
 
 ### 11.41 — Synapse — interface GNOME pour claude.ai
 
-**Synapse 1.2.4-2** est une interface GTK4/libadwaita pour [claude.ai](https://claude.ai), appli sœur de **Perceptron**. Elle ouvre claude.ai dans une vue **WebKitGTK 6.0**, au sein d’une fenêtre GNOME native. Comme Perceptron, l’appli se connecte au service Web officiel ; les modèles, les conversations et les sessions restent gérés par le site.
+**Synapse-ogu 1.2.5-1** est une interface GTK4/libadwaita pour [claude.ai](https://claude.ai), appli sœur de **Perceptron**. Elle ouvre claude.ai dans une vue **WebKitGTK 6.0**, au sein d’une fenêtre GNOME native. Comme Perceptron, l’appli se connecte au service Web officiel ; les modèles, les conversations et les sessions restent gérés par le site. Le paquet Arch porte le nom **`synapse-ogu`** pour éviter toute confusion avec le lanceur sémantique `synapse` présent dans les dépôts Arch.
 
 **Dépendances système :** `python`, `python-gobject`, `gtk4`, `libadwaita` et `webkitgtk-6.0`, ainsi que `libsoup3`.
 
@@ -763,7 +763,7 @@ Lancer ensuite Synapse depuis la grille d’applications GNOME. Pour les dépend
 **Désinstallation :**
 
 ```fish
-sudo pacman -Rns synapse
+sudo pacman -Rns synapse-ogu
 ```
 
 ### 11.28 — Vidange
@@ -816,7 +816,9 @@ Le build GTK4 est ensuite compilé et installé depuis les sources upstream offi
 
 Gestionnaire graphique minimaliste des fichiers de configuration de Fish, notamment `config.fish` et les fonctions Fish.
 
-**Paquet fourni : `fisherman-0.3.1-6-any.pkg.tar.zst`.**
+**Paquet fourni : `fisherman-0.3.1-6-any.pkg.tar.zst`** (sources correspondantes : `fisherman-0.3.1-8-sources.tar.gz`).
+
+En **0.3.1-8**, Fisherman ajoute l’**import automatique des fonctions** : quand un fichier à l’extension `*.fish` est importé, la fonction correspondante est installée automatiquement dans le répertoire des fonctions Fish et devient immédiatement disponible.
 
 ### Installation
 
@@ -1132,8 +1134,6 @@ Session Keeper restaure les applications et leurs fenêtres, mais pas leur conte
 - **Éclairage nocturne** : interrupteur marche/arrêt et réglage de la température de couleur.
 
 Chaque fonction peut être désactivée indépendamment. Voir le [README de Quick Settings](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Quick%20Settings/README.md) pour le détail des tuiles et réglages.
-
-**Nouveautés v25** — Tuile Dropbox : état interrogé toutes les 3 s pendant une synchronisation ou panneau ouvert, toutes les 30 s sinon (au lieu de 3 s en permanence) ; relecture immédiate à l'ouverture du panneau.
 
 ---
 
