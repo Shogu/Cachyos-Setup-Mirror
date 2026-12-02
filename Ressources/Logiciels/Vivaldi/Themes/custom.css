@@ -1,17 +1,108 @@
 
-/* Supprime le bouton Maximiser, jugé incohérent dans ce thème. */
+/* ============================================================================
+   custom.css — Thème Vivaldi façon GNOME
+   Fichier importé par l'UI Customizer de Vivaldi (Réglages > Apparence).
+   Chaque règle est commentée : ce qu'elle cible, ce qu'elle fait, pourquoi.
+   ============================================================================ */
+
+/* ----------------------------------------------------------------------------
+   Boutons de fenêtre
+   ---------------------------------------------------------------------------- */
+
+/* Supprime le bouton Maximiser, jugé incohérent dans ce thème.
+   - Cible : tous les boutons de contrôle de fenêtre dont la classe indique
+     « window-maximize » (le bouton central de la barre de titre).
+   - Effet : display:none le retire du flux d'affichage ; le bouton n'est ni
+     visible ni cliquable, et les boutons restants (Réduire, Fermer) se
+     repositionnent sans trou.
+   - Rappel : le placement du pointeur sur le bouton Fermer (ou réduction +
+     fermeture au survol) suffit, le bouton Maximiser devient redondant. */
 button.window-maximize {
   display: none !important;
 }
 
-/* Police de type Adwaita côté navigateur. */
+/* ----------------------------------------------------------------------------
+   Typographie
+   ---------------------------------------------------------------------------- */
+
+/* Police de type Adwaita côté navigateur.
+   - Cible : la racine #browser sous Linux uniquement, donc l'ensemble de
+     l'interface Vivaldi (barres, menus, page de réglages…) mais pas le
+     contenu des sites web.
+   - Effet : utilise la famille système par défaut (« sans-serif » résolue par
+     le système == Adwaita Sans sur GNOME), avec system-ui en repli pour les
+     distributions sans Arial première.
+   - Pourquoi : uniformise la graisse/le rendu du navigateur avec le reste de
+     l'environnement GNOME. */
 #browser.linux {
   font-family: sans-serif, system-ui;
 }
 
-/* Supprime le bouton de marque-page dans la barre d'URL. */
+/* ----------------------------------------------------------------------------
+   Barre d'URL
+   ---------------------------------------------------------------------------- */
+
+/* Supprime le bouton de marque-page dans la barre d'URL.
+   - Cible : trois variantes de classes utilisées par Vivaldi pour l'étoile
+     de marque-page — .BookmarkButton (interface générale), .url-bar-button
+     .bookmark-button et .button.bookmark-button (variantes de la barre
+     d'adresse selon les versions de l'UI).
+   - Trois sélecteurs = robustesse : même si Vivaldi change de nom de classe
+     d'une version à l'autre, au moins un des sélecteurs matche.
+   - Effet : l'étoile disparaît de la barre d'URL ; l'ajout de marque-page se
+     fait alors par le menu (icône étoile dans le panneau de gauche ou
+     raccourci Ctrl+D).
+   - Pourquoi : l'étoile pollue visuellement la barre d'adresse épurée du
+     thème GNOME. */
 .BookmarkButton,
 .url-bar-button.bookmark-button,
 .button.bookmark-button {
   display: none !important;
+}
+
+/* ----------------------------------------------------------------------------
+   Onglets façon GNOME
+   ---------------------------------------------------------------------------- */
+
+/* Tous les onglets façon GNOME : arrondis aux quatre coins.
+   - Cible : chaque onglet de la barre d'onglets (.tab).
+   - Effet : applique un rayon de bordure sur les QUATRE coins de l'onglet ;
+     la valeur --radius vient du thème (Variable CSS du Thème Vivaldi) et vaut
+     6 px si elle n'est pas définie (repli). !important écrase les rayons
+     partiels que pose le CSS natif (en général uniquement les coins
+     supérieurs, pour « coller » l'onglet actif à la barre d'adresse).
+   - Pourquoi : les onglets arrondis des quatre côtés reproduisent le
+     « pilule » libadwaita/GNOME au lieu du look Chromium classique. */
+.tab {
+  border-radius: var(--radius, 6px) !important;
+}
+
+/* Raccords qui collent l'onglet actif à la barre d'adresse.
+   - Cible : les pseudo-éléments ::before et ::after de l'onglet actif
+     (.tab.active).
+   - Effet : les masque (display:none). Dans le CSS par défaut, ces
+     pseudos-éléments sont deux petits triangles/trapèzes « raccord » qui
+     relient visuellement l'onglet actif au trait de la barre d'adresse
+     (effet de continuité Chromium).
+   - Pourquoi : avec le rayon aux 4 coins de la règle précédente, ces
+     raccords deviendraient de minuscules débords dépassant de l'arrondi ;
+     on les supprime pour garder le pilule propre, détaché de la barre
+     d'adresse comme dans GNOME. */
+.tab.active::before,
+.tab.active::after {
+  display: none !important;
+}
+
+/* Onglets de pile pas plus hauts que ceux de la barre principale.
+   - Cible : #tabs-subcontainer, le conteneur des onglets secondaires
+     « empilés » sous un onglet parent (gestion en piles de Vivaldi) ;
+     uniquement les .tab dans ce conteneur.
+   - Effet : force leur hauteur à 28 px, identique à la hauteur des onglets
+     de la barre principale.
+   - Pourquoi : par défaut Vivaldi rend les onglets de pile plus grands
+     (avec espace pour le titre + la miniature), ce qui casse la hauteur
+     uniforme « effet GNOME » ; cette règle aligne tout le monde sur la
+     même taille compacte. */
+#tabs-subcontainer .tab {
+  height: 28px !important;
 }
