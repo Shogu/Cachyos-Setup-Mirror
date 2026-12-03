@@ -2,7 +2,7 @@
 
 **Perceptron** est une interface GTK4/libadwaita pour [OpenCode](https://opencode.ai). L’application démarre `opencode serve`, effectue l’appairage avec `opencode pair`, puis affiche l’interface web d’OpenCode dans une vue **WebKitGTK 6.0**. OpenCode doit être installé séparément et accessible dans le `PATH` : Perceptron fournit une fenêtre GNOME native, tandis que les modèles, les conversations et les sessions restent gérés par OpenCode.
 
-Version fournie : `1.9.4-2` (paquet et sources `perceptron-1.9.4-2-sources.tar.gz`).
+Version fournie : `1.9.4-6` (paquet et sources `perceptron-1.9.4-6-sources.tar.gz`).
 
 ## Nouveautés de la 1.9.4-2
 
