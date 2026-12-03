@@ -1,8 +1,8 @@
 # Copyous — fork GNOME 51
 
-**Version du fork : v16.** Cette version corrige une erreur au chargement : le signal `focus-out` était écouté sur `IBusManager`, alors que cet objet ne fournit pas ce signal. Le branchement fautif est corrigé.
+**Version du fork : v19.**
 
-Archive attendue pour cette version : copyous-multiclipboard_shogu-v16.zip.
+Archives fournies pour cette version : `copyous-multiclipboard@shogu-v19.zip` (extension) et `copyous-multiclipboard-sources-mc19.tar.gz` (sources).
 
 Ce fork apporte un correctif de transition GNOME 51, un mode **Cumul** du multi-copiage et un sélecteur multi-presse-papiers.
 
@@ -24,7 +24,7 @@ Le raccourci **Super+V** est entièrement configurable dans les préférences et
 - Supprime la ligne d’aide inférieure du sélecteur et son séparateur.
 - N’affiche le pied de fenêtre (compteur, Annuler, Coller) que lorsqu’au moins un élément est sélectionné.
 
-Ces points restent à valider en session GNOME réelle ; voir le [plan de tests](../../../../docs/tests-extensions.md).
+Ces points restent à valider en session GNOME réelle.
 
 ## Installation
 

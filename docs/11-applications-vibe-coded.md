@@ -397,6 +397,8 @@ Voir le [README de Chihito](../Ressources/Applis%20vibe%20codées%20en%20Libadwa
 
 **SPECTACLE** est un lecteur YouTube qui permet de lire les contenus **avec ou sans vidéo**. Il comprend également une fonction nommée **Rideau** (son seul) et un filtre **Vidéos / Albums** pour lire les albums officiels en continu, ainsi que des **radios sans fin** réapprovisionnées depuis le dernier titre joué.
 
+**Version fournie : `0.6.1`** (paquet `spectacle-ogu-0.6.1-1-any.pkg.tar.zst`, sources `spectacle-ogu-0.6.1-sources.tar.gz`). Cette version apporte des **améliorations de fluidité de lecture** et un **saut plus réactif dans la vidéo**.
+
 Le paquet et les éventuelles sources seront ajoutés manuellement dans [le dossier SPECTACLE](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/01-Multimedia/SPECTACLE/). Les dépendances et la procédure d’installation seront précisées lorsque le README technique sera disponible.
 
 Voir le [README de SPECTACLE](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/01-Multimedia/SPECTACLE/README.md).
@@ -743,7 +745,7 @@ sudo pacman -Rns perceptron
 
 ### 11.41 — Synapse — interface GNOME pour claude.ai
 
-**Synapse-ogu 1.2.5-1** est une interface GTK4/libadwaita pour [claude.ai](https://claude.ai), appli sœur de **Perceptron**. Elle ouvre claude.ai dans une vue **WebKitGTK 6.0**, au sein d’une fenêtre GNOME native. Comme Perceptron, l’appli se connecte au service Web officiel ; les modèles, les conversations et les sessions restent gérés par le site. Le paquet Arch porte le nom **`synapse-ogu`** pour éviter toute confusion avec le lanceur sémantique `synapse` présent dans les dépôts Arch.
+**Synapse-ogu 1.2.9-5** est une interface GTK4/libadwaita pour [claude.ai](https://claude.ai), appli sœur de **Perceptron**. Elle ouvre claude.ai dans une vue **WebKitGTK 6.0**, au sein d’une fenêtre GNOME native. Comme Perceptron, l’appli se connecte au service Web officiel ; les modèles, les conversations et les sessions restent gérés par le site. Le paquet Arch porte le nom **`synapse-ogu`** pour éviter toute confusion avec le lanceur sémantique `synapse` présent dans les dépôts Arch.
 
 **Dépendances système :** `python`, `python-gobject`, `gtk4`, `libadwaita` et `webkitgtk-6.0`, ainsi que `libsoup3`.
 

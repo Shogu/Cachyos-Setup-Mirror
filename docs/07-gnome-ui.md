@@ -60,6 +60,32 @@ Le script utilise `sudo` pour les opérations système. Il ne faut le lancer qu'
 sudo pacman -S gnome-shell
 ```
 
+### Logo du GNOME Control Center
+
+Personnaliser l'icône CachyOS utilisée par le GNOME Control Center (`/usr/share/icons/cachyos.svg`) en la remplaçant par le logo coloré du dépôt :
+
+Le logo personnalisé est fourni dans le sous-dossier du dépôt (à la racine du repo) :
+
+```text
+Ressources/Icons & background/Logo GNOME CONTROL CENTER (à coller dans usr share icons)/cachyos.svg
+```
+
+Il suffit de le copier vers la cible :
+
+```fish
+cp "/home/ogu/Gitlab/CACHYOS-Setup/Ressources/Icons & background/Logo GNOME CONTROL CENTER (à coller dans usr share icons)/cachyos.svg" /usr/share/icons/cachyos.svg
+```
+
+Le fichier d'origine appartient au paquet **`cachyos-settings`** : toute mise à jour de ce paquet le restaure en version par défaut (ce n'est **pas** le hook `cachyos-branding` de `cachyos-hooks`, qui ne touche qu'`os-release`, `lsb-release` et `issue`).
+
+Pour rendre le remplacement **passif** (résister aux mises à jour), l'ajouter à `NoUpgrade` dans `/etc/pacman.conf` :
+
+```text
+NoUpgrade   = usr/share/icons/cachyos.svg
+```
+
+À la prochaine mise à jour, pacman conservera alors le logo personnalisé et enverra la version du paquet dans un `.pacnew`.
+
 ## 7.4 — Importer et activer le profil couleur de l'écran
 
 Importer depuis le repo le profil **ICM/ICC de l'écran** dans **Paramètres GNOME → Couleur**, l'associer à l'écran intégré puis l'activer comme profil utilisé.

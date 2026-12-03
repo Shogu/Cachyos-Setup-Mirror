@@ -15,7 +15,7 @@ Au clic, Spectacle démarre (ou reçoit l'URL dans sa fenêtre déjà ouverte, m
 2. **Charger l'extension non empaquetée** et choisir le dossier extrait (le laisser en place).
 3. Au premier envoi, cocher **« toujours autoriser »** pour `spectacle://`.
 
-L'archive [vivaldi-send-to-spectacle-1.0.0.zip](vivaldi-send-to-spectacle-1.0.0.zip) est conservée dans ce dossier. Décompresser l'archive, puis charger le dossier extrait.
+L'archive [envoyer-vers-spectacle-1.3.1.zip](envoyer-vers-spectacle-1.3.1.zip) est conservée dans ce dossier. Décompresser l'archive, puis charger le dossier extrait.
 
 Nécessite **Spectacle 0.6.1** ou plus récent (gestion des liens `spectacle://`).
 

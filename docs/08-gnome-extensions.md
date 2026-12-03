@@ -100,11 +100,11 @@ Extension GNOME Shell maison qui remplace **Focus & Boutons** et **Battery Time 
 - **Dropbox** : état du client, dossier synchronisé, derniers fichiers et liens de partage, pause/reprise (par arrêt et relancement du client Linux) ;
 - **Éclairage nocturne** : interrupteur marche/arrêt et réglage de la température de couleur.
 
-Quick Settings v12 ajoute les tuiles Clé USB et Minuteur, la santé de la batterie et le débit réseau dans Ressources, les bulles OSD configurables, l’ordre des tuiles tierces et le réglage de l’icône du clavier. La tuile Charge batterie est remplacée par une commande de limitation à 80 % dans le menu Énergie lorsque le matériel le permet. Voir le [plan de tests](tests-extensions.md) et le [README de Quick Settings](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Quick%20Settings/README.md).
+Quick Settings v12 ajoute les tuiles Clé USB et Minuteur, la santé de la batterie et le débit réseau dans Ressources, les bulles OSD configurables, l’ordre des tuiles tierces et le réglage de l’icône du clavier. La tuile Charge batterie est remplacée par une commande de limitation à 80 % dans le menu Énergie lorsque le matériel le permet. Voir le [README de Quick Settings](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Quick%20Settings/README.md).
 
 ## 8.8 — Widget Topbar
 
-**Widget Topbar 2.3** remplace **Topbar Center Widget**. Elle regroupe les notes de Grimoire, le lecteur Semitone, les notifications et le calendrier. La version 2.3 harmonise le rendu des cartes, les tailles typographiques et l’en-tête Notifications ; le thème clair du Shell est également pris en compte. Voir le [README](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Widget%20Topbar/README.md) et le [plan de tests](tests-extensions.md).
+**Widget Topbar 2.3** remplace **Topbar Center Widget**. Elle regroupe les notes de Grimoire, le lecteur Semitone, les notifications et le calendrier. La version 2.3 harmonise le rendu des cartes, les tailles typographiques et l’en-tête Notifications ; le thème clair du Shell est également pris en compte. Voir le [README](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Widget%20Topbar/README.md).
 
 ## 8.9 — Power Total
 
@@ -121,7 +121,7 @@ gnome-extensions enable power-total@ogu
 gnome-extensions prefs power-total@ogu
 ~~~
 
-La validation en session GNOME réelle reste à effectuer ; voir le [plan de tests](tests-extensions.md).
+La validation en session GNOME réelle reste à effectuer.
 
 ## 8.10 — UI Management
 
