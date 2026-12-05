@@ -1,6 +1,6 @@
-# Dactylo 0.11.0
+# Dactylo 0.21.1
 
-Traitement de texte GNOME léger, écrit en Rust avec GTK4/libadwaita et basé sur **letters-core**, le moteur de documents de [gtk-office-suite](https://github.com/tuna-os/gtk-office-suite) (GPL-3.0). Dactylo vise les cours, sujets et documents élèves, avec une interface native GNOME plutôt qu’une suite bureautique complète. Ce README regroupe les fonctions de la version 0.8.0 et les ajouts des versions 0.8.1 à 0.11.0.
+Traitement de texte GNOME léger, écrit en Rust avec GTK4/libadwaita et basé sur **letters-core**, le moteur de documents de [gtk-office-suite](https://github.com/tuna-os/gtk-office-suite) (GPL-3.0). Dactylo vise les cours, sujets et documents élèves, avec une interface native GNOME plutôt qu’une suite bureautique complète. Ce README regroupe les fonctions de la version 0.8.0 et les ajouts des versions 0.8.1 à 0.11.0. Le paquet fourni est en **0.21.1** : les versions 0.11.1 à 0.21.1 figurent dans les métadonnées de l’application (dates seulement, sans notes de version) et leurs nouveautés ne sont pas encore détaillées ici.
 
 ## Formats
 
@@ -76,7 +76,7 @@ Quatre modèles DOCX sont fournis :
 3. **Bac blanc Français** ;
 4. **Bac blanc Histoire-Géographie**, avec page de garde, tableau des parties, dossiers documentaires, questions, annexes NOM/Prénom, frise à compléter, cadre d’anonymat et pied de page à trois zones.
 
-Il est possible d’enregistrer un document comme modèle, d’importer un modèle et de choisir le modèle de démarrage dans les préférences. Le dossier de données de l’ancien paquet est `~/.local/share/samizdat/modeles` ; le chemin de données du build Dactylo devra être confirmé après reconstruction.
+Il est possible d’enregistrer un document comme modèle, d’importer un modèle et de choisir le modèle de démarrage dans les préférences. Les modèles sont rangés dans `~/.local/share/dactylo/modeles` (l’ancien paquet Samizdat utilisait `~/.local/share/samizdat/modeles`).
 
 Les quatre modèles préétablis sont regroupés dans l’archive `Modèles de cours en docx (Dactylo).tar.xz`, disponible sous `Ressources/Applis vibe codées en Libadwaita/02-Bureautique-et-redaction/Dactylo/Modeles/` :
 - `Cours.docx`
@@ -161,13 +161,19 @@ Les préférences (`Ctrl+,`) règlent la police/taille, le modèle de démarrage
 
 Les dépendances OCR à conserver dans le paquet Dactylo sont `tesseract` et `tesseract-data-fra`.
 
-**État du paquet :** le seul binaire actuellement conservé est l’ancien build Samizdat, `samizdat-0.11.3-1-x86_64.pkg.tar.zst`. Il n’a pas été reconstruit ni renommé en interne pour Dactylo. Ne pas le présenter comme un paquet Dactylo ; ajouter un nouveau paquet après reconstruction réelle.
+**Paquet fourni :** `dactylo-0.21.1-1-x86_64.pkg.tar.zst` (app id `io.gitlab.shogu.Dactylo`, commande `dactylo`). Il remplace l’ancien paquet `samizdat` (`provides`/`replaces`). Polices Luciole et OpenDyslexic embarquées. Sources jointes : `dactylo-0.21.1-sources.tar.gz`.
 
-Pour compiler depuis les sources sur Arch :
+Depuis ce dossier :
+
+```fish
+sudo pacman -U ./dactylo-0.21.1-1-x86_64.pkg.tar.zst
+```
+
+Dépendances déclarées : gtk4, libadwaita, poppler-glib, libavif, curl, hunspell, hunspell-fr, tesseract, tesseract-data-fra ; `abiword` en option (ouverture .doc/.rtf).
+
+Pour compiler depuis l’archive de sources (aucun `PKGBUILD` n’est joint) :
 
 ```sh
-makepkg -si
-# ou, depuis les sources :
 cargo build --release
 xvfb-run cargo test -p dactylo
 ```

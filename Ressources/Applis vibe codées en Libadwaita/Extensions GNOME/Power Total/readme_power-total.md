@@ -1,6 +1,6 @@
 # Power Total
 
-Version **0.3.0** — extension GNOME Shell **50**. UUID : `power-total@ogu`.
+Version **0.3.0** — extension GNOME Shell **50 et 51**. UUID : `power-total@ogu`.
 
 Power Total réunit [Auto Power Profile](https://github.com/dmy3k/auto-power-profile) et [Power Switching Manager](https://github.com/joseruibarros/power-switching-manager), qu’elle remplace dans ce setup.
 
@@ -19,7 +19,7 @@ Le tableau **Secteur et batterie** configure indépendamment le mode d’énergi
 Depuis la racine du dépôt, installer l’archive :
 
 ```fish
-gnome-extensions install --force "Ressources/Applis vibe codées en Libadwaita/Extensions GNOME/Power Total/Power-Total.zip"
+gnome-extensions install --force "Ressources/Applis vibe codées en Libadwaita/Extensions GNOME/Power Total/Power_Total-0.3.0.zip"
 ```
 
 Se déconnecter puis se reconnecter à GNOME. Désactiver les deux anciennes extensions avant d’activer Power Total :

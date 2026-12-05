@@ -64,6 +64,8 @@ sudo pacman -S gnome-shell
 
 Personnaliser l'icône CachyOS utilisée par le GNOME Control Center (`/usr/share/icons/cachyos.svg`) en la remplaçant par le logo coloré du dépôt :
 
+> **Logo refait aux couleurs Adwaita** : le logo du dépôt a été redessiné avec la palette bleue Adwaita (accent `#3584e4` principal, variantes `#1c71d8`, `#1a5fb4`, `#62a0ea`), en aplats sans dégradé, pour s'harmoniser avec les toggles et tuiles du Quick Settings GNOME.
+
 Le logo personnalisé est fourni dans le sous-dossier du dépôt (à la racine du repo) :
 
 ```text

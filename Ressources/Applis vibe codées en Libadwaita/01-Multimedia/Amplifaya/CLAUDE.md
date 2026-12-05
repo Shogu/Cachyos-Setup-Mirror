@@ -40,4 +40,4 @@ journalctl --user -b --no-pager | grep -i amplifaya
 
 Ne pas utiliser `systemctl --user status amplifaya.service` pour diagnostiquer la version 0.5.x : le service n’existe plus. La détection de la prise jack physique reste à vérifier en session réelle ; le test précédent utilisait un casque USB simulé.
 
-Le dépôt contient encore le paquet 0.4.0. Le paquet 0.5.1 doit être ajouté manuellement au dossier Amplifaya, sans renommer l’ancienne archive.
+Le dossier ne contient plus que `amplifaya-full-0.5.1-1-x86_64.pkg.tar.zst` (x86_64 : greffon LADSPA compilé `usr/lib/ladspa/amplifaya.so`, plus `amplifayactl`, `amplifaya-gui`, preset `ClearPenguin.conf`, script WirePlumber `amplifaya-casque.lua`). App id `io.github.shogu.Amplifaya`. Le readme cite aussi un paquet `amplifaya-0.5.1-1` (moteur seul) qui n’est pas présent ici. Aucune source du greffon n’est jointe.

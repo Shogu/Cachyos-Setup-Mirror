@@ -114,6 +114,22 @@ Le hook Pacman qui protège également les mises à jour lancées en dehors de c
 
 Les paquets AUR sont gérés par Pamac : `pamac upgrade --aur` met à jour l'AUR après `pacman -Syu` pour les dépôts officiels. L'alias Fish `upgrade` enchaîne les deux.
 
+### Réglages Pamac
+
+Réglages appliqués dans les préférences de Pamac (fichier `/etc/pamac.conf`) :
+
+- `EnableAUR` — accès aux paquets de l'AUR.
+- `CheckAURUpdates` — surveiller les mises à jour AUR.
+- `EnableDowngrade` — autoriser les rétrogradations de paquets.
+- `RemoveUnrequiredDeps` — retirer aussi les dépendances devenues inutiles.
+- `SimpleInstall` — ne pas chercher de mise à jour avant une installation.
+- `RefreshPeriod = 0` — désactiver la vérification périodique d'actualités.
+- `BuildDirectory = /var/tmp` — compiler l'AUR dans `/var/tmp`.
+- `KeepNumPackages = 1` — garder une seule version par paquet dans le cache.
+- `MaxParallelDownloads = 10` — télécharger jusqu'à 10 paquets en parallèle.
+
+À chaque mise à jour du paquet Pamac, un fichier `/etc/pamac.conf.pacnew` est créé avec les valeurs par défaut ; ne pas le fusionner (le fichier en place est volontairement personnalisé).
+
 ---
 
 [Accueil](../README.md) · [Précédent](11-applications-vibe-coded.md) · [Suivant](13-vivaldi.md)

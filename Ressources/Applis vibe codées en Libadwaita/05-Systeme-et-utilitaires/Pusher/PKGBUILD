@@ -1,7 +1,7 @@
 # Maintainer: Ogu
 pkgname=pusher-ogu
 pkgver=1.8.3
-pkgrel=3
+pkgrel=4
 pkgdesc='Gestionnaire GTK4/libadwaita du dépôt GitLab CACHYOS-Setup'
 arch=('any')
 url='https://gitlab.com/Shogu/CACHYOS-Setup'

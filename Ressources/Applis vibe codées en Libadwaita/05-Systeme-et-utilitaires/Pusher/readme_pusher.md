@@ -9,7 +9,7 @@ Le nom du paquet Arch est **pusher-ogu** pour éviter la collision avec le paque
 Depuis ce dossier :
 
 ```fish
-sudo pacman -U ./pusher-ogu-1.8.3-3-any.pkg.tar.zst
+sudo pacman -U ./pusher-ogu-1.8.3-4-any.pkg.tar.zst
 ```
 
 ## Changelog
@@ -50,10 +50,10 @@ Depuis ce dossier :
 makepkg -f
 ```
 
-Le paquet obtenu est `pusher-ogu-1.8.3-3-any.pkg.tar.zst`. Pour l’installer :
+Le paquet obtenu est `pusher-ogu-1.8.3-4-any.pkg.tar.zst`. Pour l’installer :
 
 ```fish
-sudo pacman -U ./pusher-ogu-1.8.3-3-any.pkg.tar.zst
+sudo pacman -U ./pusher-ogu-1.8.3-4-any.pkg.tar.zst
 ```
 
 Dépendances d’exécution : `python`, `python-gobject`, `gtk4`, `libadwaita`, `libsecret`, `git` et `openssh`.

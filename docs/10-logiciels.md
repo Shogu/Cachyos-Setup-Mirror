@@ -132,15 +132,15 @@ Depuis la racine du dépôt, installer les paquets maison fournis ci-dessus :
 
 ```fish
 sudo pacman -U \
-  "Ressources/Applis vibe codées en Libadwaita/02-Bureautique-et-redaction/Grimoire/grimoire-ogu-0.3.0-1-x86_64.pkg.tar.zst" \
+  "Ressources/Applis vibe codées en Libadwaita/02-Bureautique-et-redaction/Grimoire/grimoire-ogu-0.3.0-4-x86_64.pkg.tar.zst" \
   "Ressources/Applis vibe codées en Libadwaita/02-Bureautique-et-redaction/Maquette/maquette-1.1.1-1-any.pkg.tar.zst" \
   "Ressources/Applis vibe codées en Libadwaita/03-Fichiers-et-telechargements/Fret/fret-0.2.0-38-any.pkg.tar.zst" \
   "Ressources/Applis vibe codées en Libadwaita/01-Multimedia/Decibel/decibel-49.6.1-1-any.pkg.tar.zst" \
-  "Ressources/Applis vibe codées en Libadwaita/05-Systeme-et-utilitaires/systemd-gui/systemd-gui-0.4.0-5-any.pkg.tar.zst" \
+  "Ressources/Applis vibe codées en Libadwaita/05-Systeme-et-utilitaires/systemd-gui/systemd-gui-0.4.0-12-any.pkg.tar.zst" \
   "Ressources/Applis vibe codées en Libadwaita/05-Systeme-et-utilitaires/Fisherman/fisherman-0.3.1-6-any.pkg.tar.zst" \
   "Ressources/Applis vibe codées en Libadwaita/05-Systeme-et-utilitaires/Pacto/pacto-1.0.0-8-any.pkg.tar.zst" \
-  "Ressources/Applis vibe codées en Libadwaita/05-Systeme-et-utilitaires/Radar/radar-1.4.0-2-any.pkg.tar.zst" \
-  "Ressources/Applis vibe codées en Libadwaita/05-Systeme-et-utilitaires/Pusher/pusher-1.8.3-1-any.pkg.tar.zst" \
+  "Ressources/Applis vibe codées en Libadwaita/05-Systeme-et-utilitaires/Radar/radar-1.6.0-1-any.pkg.tar.zst" \
+  "Ressources/Applis vibe codées en Libadwaita/05-Systeme-et-utilitaires/Pusher/pusher-ogu-1.8.3-4-any.pkg.tar.zst" \
   "Ressources/Applis vibe codées en Libadwaita/05-Systeme-et-utilitaires/Sismographe/sismographe-1.0.0-6-any.pkg.tar.zst" \
   "Ressources/Applis vibe codées en Libadwaita/01-Multimedia/Disquaire/disquaire-1.7.3-3-any.pkg.tar.zst"
 ```
@@ -149,12 +149,12 @@ Pour **Semitone**, installer séparément le paquet Arch compilé avec Claude, a
 
 ### 10.1.3 — Extension Manager
 
-Le setup utilise le paquet local **extension-manager-ogu 0.6.5.ogu2-1** pour disposer du classement par catégories et de l’icône personnalisée. Il remplace le paquet `extension-manager` des dépôts.
+Le setup utilise le paquet local **extension-manager-ogu 0.7.0.ogu2-1** pour disposer du classement par catégories et de l’icône personnalisée. Il remplace le paquet `extension-manager` des dépôts.
 
 Depuis la racine du dépôt :
 
 ```fish
-sudo pacman -U "Ressources/Applis vibe codées en Libadwaita/04-Bureau-et-personnalisation/Extension Manager/extension-manager-ogu-0.6.5.ogu2-1-x86_64.pkg.tar.zst"
+sudo pacman -U "Ressources/Applis vibe codées en Libadwaita/04-Bureau-et-personnalisation/Extension Manager/extension-manager-ogu-0.7.0.ogu2-1-x86_64.pkg.tar.zst"
 ```
 
 Si la version des dépôts `extension-manager` est installée, accepter son remplacement proposé par pacman. Le paquet local s’appelle `extension-manager-ogu`, fournit `extension-manager` et entre en conflit avec la version des dépôts.

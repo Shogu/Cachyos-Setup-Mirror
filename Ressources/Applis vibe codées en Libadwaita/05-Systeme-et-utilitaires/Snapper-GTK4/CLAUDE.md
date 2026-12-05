@@ -4,9 +4,11 @@ Frontend GTK4/libadwaita pour **Snapper + Limine** (`limine-snapper-sync`) : lis
 
 ## Technique
 
-- **Python / PyGObject**, fichier unique `usr/bin/snapper-gtk4` (~1760 lignes). APP_ID `io.github.Shogu.SnapperGtk4`. Paquet `any`, actuel `1.4.0-5`.
+- **Python / PyGObject**. Paquet `any`, actuel **`1.4.0-7`**. APP_ID `io.github.Shogu.SnapperGtk4`.
+- Code : `usr/lib/snapper-gtk4/snapper-gtk4` (~1760 lignes, toute l'UI) ; `usr/bin/snapper-gtk4` n'est qu'un lanceur `sh` (`exec /usr/lib/snapper-gtk4/snapper-gtk4`).
 - Toutes les actions privilégiées passent par `usr/lib/snapper-gtk4/snapper-gtk4-helper` (Python, root) via `pkexec`, action polkit `io.github.Shogu.SnapperGtk4.policy`.
+- `sources.zip` : arbre installé à plat (`sources/usr/…`), sans PKGBUILD.
 - La restauration n'est pas réimplémentée : elle s'appuie sur les outils Snapper/Limine.
 - Dépendances : snapper, limine-snapper-sync, polkit, util-linux.
-- Pas de readme dans ce dossier ; la doc est `docs/11-applications-vibe-coded.md` §11.14 (créer un `readme_snapper-gtk4.md` si on documente une évolution).
+- Doc : `README.md` du dossier + `docs/11-applications-vibe-coded.md` §11.14.
 - Données sensibles (restauration du système) : toute action destructive doit garder une confirmation `Adw.AlertDialog` en `DESTRUCTIVE`.

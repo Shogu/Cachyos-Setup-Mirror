@@ -1,18 +1,18 @@
 # Applis vibe codées en Libadwaita — consignes communes
 
-Chaque sous-dossier = un projet. Lire aussi le `CLAUDE.md` du sous-dossier concerné.
+Chaque sous-dossier = un projet. Lire aussi le `CLAUDE.md` du sous-dossier concerné quand il existe (certains projets récents — Carrousel, Chihiro, Disquaire, Polaroid, Semitone, SPECTACLE, Alexandrie, Casier, Livrets, Maquette, Quai, Valise, Iconostase, Perceptron, Synapse, Copyous, Quick Settings, Widget Topbar — n'ont que leur `README.md` ; Livrets n'a ni readme ni `CLAUDE.md`, seulement `livret-1.2.0-1-any.pkg.tar.zst` + archive de sources et `screens/`).
 
 ## Nature de ce dossier
 
-- Ce dossier contient des **livrables**, pas des arbres de sources : paquets `*.pkg.tar.zst`, ZIP d'extensions, AppImage, et un `readme_<app>.md` (ou `README.md`).
-- Aucun `PKGBUILD`, `meson.build` ni test n'est versionné ici. Les sources « vivantes » ne sont pas sur le disque.
-- Pour les projets Python/GJS, le code lisible est **dans le paquet** : `bsdtar -tf <pkg>` pour lister, `bsdtar -xOf <pkg> <chemin>` pour lire. Extraire dans le scratchpad, jamais dans ce dossier.
-- Pour modifier une app : extraire → éditer → reconstruire un paquet (PKGBUILD minimal `arch=any` pour Python) → incrémenter `pkgrel` (ou `pkgver`) → remplacer l'ancien `.pkg.tar.zst` → mettre à jour le readme.
+- Ce dossier contient des **livrables** : paquets `*.pkg.tar.zst`, ZIP d'extensions, AppImage, APK (Quai), un `readme_<app>.md` (ou `README.md`) et `screens/`.
+- Beaucoup de projets joignent désormais une **archive de sources** à côté du paquet (`<app>-<version>-sources.tar.gz`, `sources.zip`, `<app>.zip`…), et quelques-uns un `PKGBUILD` à plat (Pusher, Chihiro, SPECTACLE). Ces archives ne sont **pas toujours complètes ni à jour** par rapport au paquet : comparer avec le contenu du paquet avant de s'en servir comme base.
+- Le code qui fait foi reste celui **du paquet** : `bsdtar -tf <pkg>` pour lister, `bsdtar -xOf <pkg> <chemin>` pour lire. Extraire (paquets comme archives de sources) dans le scratchpad, jamais dans ce dossier.
+- Pour modifier une app : extraire → éditer → reconstruire un paquet (PKGBUILD minimal `arch=any` pour Python) → incrémenter `pkgrel` (ou `pkgver`) → remplacer l'ancien `.pkg.tar.zst` **et l'archive de sources jointe** (même version) → mettre à jour le readme.
 
 ## Cible
 
 - Machine : CachyOS, ASUS Zenbook 14 OLED, session GNOME Wayland.
-- Pile installée (oct. 2026) : **GNOME Shell 51**, libadwaita 1.10, GTK 4.24, Nautilus 51, GJS 1.90, Python 3.14, PyGObject 3.58, GLib 2.90. Cible déclarée des projets : **GNOME 50/51**. Vérifier avec `pacman -Q gnome-shell libadwaita gtk4`.
+- Pile installée (déc. 2026) : **GNOME Shell 51.2**, libadwaita 1.10.0, GTK 4.24.2, Nautilus 51.2, GJS 1.90.2, Python 3.14, PyGObject 3.58, GLib 2.90. Cible déclarée des projets : **GNOME 50/51**. Vérifier avec `pacman -Q gnome-shell libadwaita gtk4`.
 - **100 % GTK/libadwaita, aucune dépendance Qt.** Widgets Adw natifs (`Adw.ToolbarView`, `Adw.AlertDialog`, `Adw.PreferencesGroup`, `Adw.*Row`, `Adw.ToastOverlay`…), icônes symboliques du thème, pas de couleurs codées en dur (utiliser les variables CSS libadwaita, accent bleu système). Éviter les API dépréciées (`Adw.MessageDialog` → `Adw.AlertDialog`).
 - Opérations root : helper dédié dans `/usr/lib/<app>/` appelé via `pkexec` + action polkit ; jamais l'app entière en root. Commandes via `subprocess.run([...])` sans shell.
 

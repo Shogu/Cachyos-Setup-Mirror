@@ -375,12 +375,12 @@ La procédure ci-dessus fonctionne dès qu’un unique paquet `semitone*.pkg.tar
 
 **Chihito** est une application d’ambiance de travail dans l’esprit de **Lofi Girl**, destinée à accompagner les sessions de concentration. Son paquet intègre une extension GNOME Shell qui ajoute une bascule de lancement dans les réglages rapides.
 
-**Paquet fourni :** `chihiro-0.7.0-2-any.pkg.tar.zst` (fourni dans [le dossier Chihiro](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/01-Multimedia/Chihiro/)).
+**Paquet fourni :** `chihiro-0.8.4-2-any.pkg.tar.zst` (fourni dans [le dossier Chihiro](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/01-Multimedia/Chihiro/)).
 
 Depuis ce dossier, installer le paquet :
 
 ```fish
-sudo pacman -U ./chihiro-0.7.0-2-any.pkg.tar.zst
+sudo pacman -U ./chihiro-0.8.4-2-any.pkg.tar.zst
 ```
 
 Sous Wayland, **se déconnecter puis se reconnecter** : GNOME Shell ne découvre les nouvelles extensions qu’à l’ouverture de session. Activer ensuite l’extension intégrée :
@@ -413,14 +413,14 @@ Voir le [README de SPECTACLE](../Ressources/Applis%20vibe%20codées%20en%20Libad
 
 La version 0.3.0 ajoute les actions sur les notes (renommer, dupliquer, déplacer, afficher dans Fichiers, épingler dans le widget, créer un rendez-vous et supprimer avec annulation pendant 5 secondes), le renommage des dossiers épinglés et l’accès aux notes depuis la recherche GNOME. Les notes épinglées sont également consultables dans le menu de l’horloge GNOME avec [Widget Topbar](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Widget%20Topbar/) : catégories, recherche, tâches, couleurs, rendez-vous et corbeille, avec le raccourci `Super+Alt+N`. L’icône violette est fournie à toutes les tailles, dock compris.
 
-**Paquet fourni : `grimoire-ogu-0.3.0-1-x86_64.pkg.tar.zst`.**
+**Paquet fourni : `grimoire-ogu-0.3.0-4-x86_64.pkg.tar.zst`.**
 
 Pour le widget de notes dans le menu de l'horloge, installer également **Widget Topbar**. Voir les README dédiés de [Grimoire](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/02-Bureautique-et-redaction/Grimoire/readme_grimoire.md) et de [Widget Topbar](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Widget%20Topbar/).
 
 ### Installation
 
 ```fish
-sudo pacman -U ./grimoire-ogu-0.3.0-1-x86_64.pkg.tar.zst
+sudo pacman -U ./grimoire-ogu-0.3.0-4-x86_64.pkg.tar.zst
 grimoire
 ```
 
@@ -438,19 +438,21 @@ sudo pacman -Rns grimoire-ogu
 
 **Grille** est une visionneuse simple de fichiers tableurs, codée avec **Claude**.
 
-**Paquet : `grille-0.1.0-1-x86_64.pkg.tar.zst`.** Le paquet n’est pas encore présent dans le dépôt ; il est à ajouter manuellement dans [le dossier Grille](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Grille/).
+Application **Rust** GTK4/libadwaita en lecture seule : classeurs **XLSX, XLS, XLSB, ODS** et fichiers **CSV**, affichage feuille par feuille, valeur et formule de la cellule cliquée, export du classeur en **PDF** (d’après les métadonnées du paquet). App id `io.gitlab.shogu.Grille`, commande `grille`.
+
+**Paquet fourni : `grille-0.2.0-1-x86_64.pkg.tar.zst`** (dans [le dossier Grille](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/02-Bureautique-et-redaction/Grille/)). Sources non jointes.
 
 Depuis le dossier contenant le paquet :
 
 ```fish
-sudo pacman -U ./grille-0.1.0-1-x86_64.pkg.tar.zst
+sudo pacman -U ./grille-0.2.0-1-x86_64.pkg.tar.zst
 ```
 
-Les formats pris en charge et la commande de lancement restent à vérifier avec le paquet installé.
+Paquet inspecté ; fonctionnement non vérifié en session GNOME réelle.
 
 ### 11.38 — Casier
 
-**Casier 1.3.0** est une application GTK4/libadwaita en Python destinée à récupérer, identifier, corriger et archiver les devoirs déposés par les élèves. Les élèves envoient leur fichier depuis un lien Dropbox File Request, sans compte Dropbox. Casier rapproche les fichiers des élèves, affiche les rendus, retards et copies manquantes, puis associe chaque copie à une note et une appréciation.
+**Casier 1.4.0** est une application GTK4/libadwaita en Python destinée à récupérer, identifier, corriger et archiver les devoirs déposés par les élèves. Les élèves envoient leur fichier depuis un lien Dropbox File Request, sans compte Dropbox. Casier rapproche les fichiers des élèves, affiche les rendus, retards et copies manquantes, puis associe chaque copie à une note et une appréciation.
 
 #### Fonctions
 
@@ -464,10 +466,10 @@ Les formats pris en charge et la commande de lancement restent à vérifier avec
 
 #### Installation
 
-Le paquet Arch casier-1.3.0-1-any.pkg.tar.zst et l’archive de sources casier-1.3.0-sources.tar.gz sont les livrables de cette version. Les placer dans le dossier Casier, puis installer le paquet depuis ce dossier :
+Le paquet Arch casier-1.4.0-1-any.pkg.tar.zst et l’archive de sources casier-1.4.0-sources.tar.gz sont les livrables de cette version. Ils sont fournis dans le dossier Casier ; installer le paquet depuis ce dossier :
 
 ~~~fish
-sudo pacman -U ./casier-1.3.0-1-any.pkg.tar.zst
+sudo pacman -U ./casier-1.4.0-1-any.pkg.tar.zst
 ~~~
 
 Dépendances automatiques : python-gobject, python-cairo, python-qrcode, gtk4, libadwaita, poppler-glib, libsoup3 et libsecret. Facultatifs : gst-plugins-good pour l’aperçu vidéo/audio et libheif pour les photos HEIC.
@@ -492,7 +494,7 @@ Pour le guide complet, voir le README de Casier dans le dossier de l’applicati
 
 ### 11.24 — Dactylo
 
-**Dactylo 0.11.0** est un traitement de texte GNOME en Rust, GTK4/libadwaita, basé sur `letters-core` de gtk-office-suite. Il prend en charge DOCX, ODT, Markdown, texte brut, HTML et la lecture/export PDF. Les nouveautés documentées depuis 0.8.0 comprennent un aperçu paginé en direct, l’OCR français (images et PDF scannés), une règle graduée, des commandes de paragraphe plus compactes, la correction orthographique globale, un mode concentration amélioré et des corrections de sélection, de défilement et de copie sur clé USB.
+**Dactylo** (paquet **0.21.1**) est un traitement de texte GNOME en Rust, GTK4/libadwaita, basé sur `letters-core` de gtk-office-suite. Il prend en charge DOCX, ODT, Markdown, texte brut, HTML et la lecture/export PDF. Les nouveautés des versions 0.11.1 à 0.21.1 ne sont pas encore détaillées ; celles documentées depuis 0.8.0 comprennent un aperçu paginé en direct, l’OCR français (images et PDF scannés), une règle graduée, des commandes de paragraphe plus compactes, la correction orthographique globale, un mode concentration amélioré et des corrections de sélection, de défilement et de copie sur clé USB.
 
 ### Nouveautés 0.8.1 à 0.11.0
 
@@ -516,7 +518,11 @@ L’archive se trouve dans `Ressources/Applis vibe codées en Libadwaita/02-Bure
 
 ### Installation
 
-Le seul paquet présent dans le dossier est encore l’ancien build Samizdat : `samizdat-0.11.3-1-x86_64.pkg.tar.zst`. Il n’a pas été reconstruit sous le nom Dactylo et ne doit pas être présenté comme un paquet Dactylo. Une nouvelle archive devra être ajoutée après reconstruction réelle, avec les dépendances OCR `tesseract` et `tesseract-data-fra`.
+**Paquet fourni : `dactylo-0.21.1-1-x86_64.pkg.tar.zst`** (remplace l’ancien paquet `samizdat`), avec ses sources `dactylo-0.21.1-sources.tar.gz`. Les dépendances OCR `tesseract` et `tesseract-data-fra` sont déclarées.
+
+```fish
+sudo pacman -U "Ressources/Applis vibe codées en Libadwaita/02-Bureautique-et-redaction/Dactylo/dactylo-0.21.1-1-x86_64.pkg.tar.zst"
+```
 
 
 ### 11.30 — Alexandrie
@@ -612,7 +618,7 @@ Une réservation d'adresse IP dans la box facilite les connexions répétées. L
 
 Frontend GTK4/libadwaita minimaliste pour JDownloader 2. Il permet de récupérer des liens, sélectionner les fichiers utiles, les ajouter à la file de téléchargement et suivre les téléchargements. L'AppImage embarque son propre Java et JDownloader. Une extension complémentaire pour Vivaldi envoie les URL au logiciel via le protocole `grabber://`.
 
-**AppImage fournie : `Grabber.AppImage`.** Le runtime est le runtime officiel AppImage **type 2**, compatible **FUSE 3**. Cette mise à jour du runtime ne modifie pas le code de Grabber. Les sources de référence sont désormais dans `sources/jd_adwaita` ; les anciens dossiers `sources/` et `Grabber-sources/` étaient périmés.
+**AppImage fournie : `Grabber-0_10_48-x86_64.AppImage`** (version **0.10.48**). Le runtime est le runtime officiel AppImage **type 2**, compatible **FUSE 3**. Les sources Python (package `jd_adwaita/` seul) sont dans `Grabber-0.10.48-sources.zip`.
 
 ![Interface de Grabber](../Ressources/screenshots/vibe-coded/grabber.png)
 
@@ -621,11 +627,11 @@ Frontend GTK4/libadwaita minimaliste pour JDownloader 2. Il permet de récupére
 Rendre l'AppImage exécutable, puis installer le lanceur GNOME et l'association de protocole :
 
 ```fish
-chmod +x ./Grabber.AppImage
-./Grabber.AppImage --install-desktop
+chmod +x ./Grabber-0_10_48-x86_64.AppImage
+./Grabber-0_10_48-x86_64.AppImage --install-desktop
 ```
 
-L'option `--install-desktop` doit être exécutée une fois depuis l'emplacement définitif de l'AppImage, et de nouveau si celle-ci est déplacée. Elle installe le lanceur utilisateur et permet notamment à l'extension Vivaldi de transmettre les URL à Grabber via `grabber://`. Pour un lancement manuel normal, utiliser ensuite `./Grabber.AppImage`.
+L'option `--install-desktop` doit être exécutée une fois depuis l'emplacement définitif de l'AppImage, et de nouveau si celle-ci est déplacée. Elle installe le lanceur utilisateur et permet notamment à l'extension Vivaldi de transmettre les URL à Grabber via `grabber://`. Pour un lancement manuel normal, utiliser ensuite `./Grabber-0_10_48-x86_64.AppImage`.
 
 Les données persistantes de JDownloader sont conservées dans `~/.local/share/jd-adwaita/jdownloader`.
 
@@ -646,7 +652,7 @@ Penser à régler son icone avec Menu!
 
 ### 11.21 — Extension Manager
 
-Fork de l’application **Extension Manager** de Matt Jakeman, enrichi avec l’aide du Vibe Coding. Interface native **GTK4/libadwaita**, paquet Arch **x86_64** `extension-manager-ogu`, version **0.6.5.ogu2-1**.
+Fork de l’application **Extension Manager** de Matt Jakeman, enrichi avec l’aide du Vibe Coding. Interface native **GTK4/libadwaita**, paquet Arch **x86_64** `extension-manager-ogu`, version **0.7.0.ogu2-1**.
 
 ### Fonctions
 
@@ -654,14 +660,16 @@ Fork de l’application **Extension Manager** de Matt Jakeman, enrichi avec l’
 - changement de catégorie par le menu de chaque extension, avec mémorisation et retour au classement automatique ;
 - extensions système conservées dans un groupe séparé ;
 - icône personnalisée Ogu ;
-- panneau **Parcourir** et recherche repris de l’application originelle, sans filtre supplémentaire GNOME N+1/N−1.
+- panneau **Parcourir** et recherche repris de l’application originelle, sans filtre supplémentaire GNOME N+1/N−1 ;
+- interrupteur **Vérifier la compatibilité avec GNOME**, badge **Non déclarée pour GNOME 51**, bannière de réactivation après un plantage du Shell ;
+- **Installer depuis un fichier…** (ZIP) et catégories repliables.
 
 ### Installation
 
 Depuis la racine du dépôt :
 
 ```fish
-sudo pacman -U "Ressources/Applis vibe codées en Libadwaita/04-Bureau-et-personnalisation/Extension Manager/extension-manager-ogu-0.6.5.ogu2-1-x86_64.pkg.tar.zst"
+sudo pacman -U "Ressources/Applis vibe codées en Libadwaita/04-Bureau-et-personnalisation/Extension Manager/extension-manager-ogu-0.7.0.ogu2-1-x86_64.pkg.tar.zst"
 ```
 
 Si la version des dépôts `extension-manager` est installée, accepter son remplacement proposé par pacman. Le paquet local s’appelle `extension-manager-ogu`, fournit `extension-manager` et entre en conflit avec la version des dépôts.
@@ -680,7 +688,7 @@ sudo pacman -R extension-manager-ogu
 
 Voir aussi [le classement dans le chapitre Extensions GNOME](08-gnome-extensions.md#811--classer-les-extensions-avec-extension-manager).
 
-Archive, métadonnées, exécutable, lanceur et icônes contrôlés. **Lancement et recherche en session GNOME réelle non testés lors de cette intégration.** Le paquet joint est conservé à l’identique ; aucun paquet de sources supplémentaire n’est ajouté.
+Archive, métadonnées, exécutable, lanceur et icônes contrôlés. **Lancement et recherche en session GNOME réelle non testés lors de cette intégration.** Le paquet joint est conservé à l’identique ; les sources complètes sont dans `Extension Manager.zip`.
 
 ---
 
@@ -866,20 +874,20 @@ sudo pacman -Rns pacto
 
 Application GTK4/libadwaita minimaliste destinée à la gestion graphique du dépôt GitLab personnel. Elle regroupe les opérations courantes autour du dépôt local et de son envoi vers le dépôt distant.
 
-**Paquet fourni : `pusher-1.8.3-1-any.pkg.tar.zst`.** Cette version détecte les entrées non fusionnées de l’index avec `git ls-files -u`, même lorsque `MERGE_HEAD` est absent, et bloque les opérations tant que le conflit n’est pas résolu. Voir le [README de Pusher](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/05-Systeme-et-utilitaires/Pusher/readme_pusher.md).
+**Paquet fourni : `pusher-ogu-1.8.3-4-any.pkg.tar.zst`** (paquet `pusher-ogu`, commande `pusher`). Cette version détecte les entrées non fusionnées de l’index avec `git ls-files -u`, même lorsque `MERGE_HEAD` est absent, et bloque les opérations tant que le conflit n’est pas résolu. Voir le [README de Pusher](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/05-Systeme-et-utilitaires/Pusher/readme_pusher.md).
 
 ![Interface de Pusher](../Ressources/screenshots/vibe-coded/pusher.png)
 
 ### Installation
 
 ```fish
-sudo pacman -U "Ressources/Applis vibe codées en Libadwaita/05-Systeme-et-utilitaires/Pusher/pusher-1.8.3-1-any.pkg.tar.zst"
+sudo pacman -U "Ressources/Applis vibe codées en Libadwaita/05-Systeme-et-utilitaires/Pusher/pusher-ogu-1.8.3-4-any.pkg.tar.zst"
 ```
 
 ### Désinstallation
 
 ```fish
-sudo pacman -Rns pusher
+sudo pacman -Rns pusher-ogu
 ```
 
 ---
@@ -914,14 +922,14 @@ sudo pacman -Rns radar
 
 Frontend GTK4/libadwaita pour l'administration graphique des services systemd. L'application utilise `systemctl` et `journalctl` comme sources de vérité et permet notamment de rechercher les services, consulter leur état, leur unité et leur journal, et effectuer les actions courantes.
 
-**Paquet fourni : `systemd-gui-0.4.0-5-any.pkg.tar.zst`.**
+**Paquet fourni : `systemd-gui-0.4.0-12-any.pkg.tar.zst`.**
 
 ![Interface de systemd](../Ressources/screenshots/vibe-coded/systemd.png)
 
 ### Installation
 
 ```fish
-sudo pacman -U ./systemd-gui-0.4.0-5-any.pkg.tar.zst
+sudo pacman -U ./systemd-gui-0.4.0-12-any.pkg.tar.zst
 ```
 
 L'application ne doit pas être lancée avec `sudo`.
@@ -1149,13 +1157,14 @@ Le dossier [Widget Topbar](../Ressources/Applis%20vibe%20codées%20en%20Libadwai
 
 ### 11.19 — Power Total
 
-Extension GNOME Shell **50** fusionnant **Auto Power Profile** et **Power Switching Manager**. Version **0.1.1**, archive **Power-Total.zip**, UUID `power-total@ogu`. Catégorie dans Extension Manager Ogu : **Système et énergie**.
+Extension GNOME Shell **50 et 51** fusionnant **Auto Power Profile** et **Power Switching Manager**. Version **0.3.0**, archive **Power_Total-0.3.0.zip**, UUID `power-total@ogu`. Catégorie dans Extension Manager Ogu : **Système et énergie**.
 
 ### Fonctions
 
-- profils d’alimentation sur secteur/batterie et profils par application ;
+- modes d’énergie sur secteur/batterie (tableau **Secteur et batterie**) ; profils par application retirés en 0.3.0 ;
 - mémorisation optionnelle des changements manuels, économie à batterie faible et protection expérimentale contre un chargeur insuffisant ;
 - luminosité de l’écran, thème clair/sombre et rétroéclairage du clavier selon l’alimentation ;
+- animations GNOME coupées en mode Économie, état courant et santé de la batterie ;
 - préférences Libadwaita en français, modules indépendants et import des anciens réglages.
 
 Par défaut, seul le changement de profil est activé : **Performance sur secteur**, **Équilibré sur batterie**. Aucun daemon supplémentaire n’est installé. Le service énergétique existant applique les profils ; les autres fonctions dépendent des capacités de GNOME et du matériel.
@@ -1165,7 +1174,7 @@ Par défaut, seul le changement de profil est activé : **Performance sur secteu
 Depuis la racine du dépôt, installer l’archive :
 
 ```fish
-gnome-extensions install --force "Ressources/Applis vibe codées en Libadwaita/Extensions GNOME/Power Total/Power-Total.zip"
+gnome-extensions install --force "Ressources/Applis vibe codées en Libadwaita/Extensions GNOME/Power Total/Power_Total-0.3.0.zip"
 ```
 
 Se déconnecter puis se reconnecter à GNOME. Désactiver les deux anciennes extensions avant d’activer Power Total :
@@ -1188,7 +1197,7 @@ gnome-extensions uninstall power-total@ogu
 
 Pour les réglages énergétiques système, voir aussi [coordination des profils avec TuneD/SCX](05-performance-tuning.md#51--coordonner-tuned-les-profils-énergétiques-et-scx).
 
-Syntaxe, schémas et tests avec services simulés contrôlés ; **fonctionnement en session GNOME réelle restant à vérifier**. Le ZIP inclut les sources et les licences d’origine.
+Syntaxe et schémas contrôlés ; **fonctionnement en session GNOME réelle restant à vérifier**. Le ZIP 0.3.0 n’embarque plus les tests.
 
 ---
 
@@ -1196,7 +1205,7 @@ Syntaxe, schémas et tests avec services simulés contrôlés ; **fonctionnement
 
 Extension GNOME Shell maison regroupant les fonctions du setup auparavant réparties entre **Just Perfection**, **AutoActivities**, **Hot Edge** et **Quick Close Overview**.
 
-Nom final : **UI Management**. Catégorie Extension Manager : **Bureau et fenêtres**. La description utilisée pour la reconnaissance de catégorie contient **« Gestion du bureau et des fenêtres »**. La version de travail produite est **UI Management 1**, ciblée pour **GNOME Shell 49, 50 et 51**.
+Nom final : **UI Management**. Catégorie Extension Manager : **Bureau et fenêtres**. La description utilisée pour la reconnaissance de catégorie contient **« Gestion du bureau et des fenêtres »**. Version actuelle : **UI Management 3**, ciblée pour **GNOME Shell 49, 50 et 51**.
 
 ### Organisation des préférences
 
@@ -1217,7 +1226,7 @@ Ne plus installer séparément dans ce setup :
 
 Le but est de réduire le nombre d’extensions et les points de maintenance tout en gardant les fonctions choisies. **UI Management ne remplace pas Focus & Boutons, Power Total, Session Keeper ni **, qui restent des extensions spécialisées séparées.
 
-L’archive produite lors du développement est nommée **`UI-Management-1.zip`**. L’UUID exact n’a pas été consigné dans la documentation de référence ; il n’est donc pas inventé ici.
+Archive : **`UI-Management-3.zip`**, UUID `ui-management@ogu`.
 
 
 

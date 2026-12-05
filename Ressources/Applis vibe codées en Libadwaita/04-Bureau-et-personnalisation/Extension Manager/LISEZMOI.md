@@ -1,4 +1,4 @@
-# Extension Manager — fork Ogu 0.7.0.ogu1
+# Extension Manager — fork Ogu 0.7.0 (ogu1, puis ogu2)
 
 Extension Manager 0.7.0 d'origine, avec le classement par catégorie de ogu3.
 
@@ -27,7 +27,7 @@ Extension Manager 0.7.0 d'origine, avec le classement par catégorie de ogu3.
 ## Installation
 
 ```fish
-sudo pacman -U extension-manager-ogu-0.7.0.ogu1-1-x86_64.pkg.tar.zst
+sudo pacman -U extension-manager-ogu-0.7.0.ogu2-1-x86_64.pkg.tar.zst
 ```
 
 Fermer l'ancienne fenêtre avant de relancer.

@@ -1,6 +1,6 @@
 # Casier
 
-**Casier 1.3.0** est une application GTK4/libadwaita en Python pour récupérer, identifier, corriger et archiver les devoirs remis par les élèves.
+**Casier 1.4.0** est une application GTK4/libadwaita en Python pour récupérer, identifier, corriger et archiver les devoirs remis par les élèves.
 
 Les élèves déposent leurs fichiers depuis un lien Dropbox File Request, sans compte Dropbox. Casier rapproche les fichiers des élèves, affiche les rendus, retards et copies manquantes, puis associe chaque copie à une note et une appréciation.
 
@@ -8,15 +8,15 @@ Les élèves déposent leurs fichiers depuis un lien Dropbox File Request, sans 
 
 Les archives binaires ont été fournies avec cette mise à jour, mais ne sont pas encore versionnées dans le dépôt ; elles restent à déposer dans ce dossier avant d’utiliser la commande d’installation ci-dessous.
 
-- casier-1.3.0-1-any.pkg.tar.zst — paquet Arch.
-- casier-1.3.0-sources.tar.gz — sources Python, tests, métadonnées desktop et ressources.
+- casier-1.4.0-1-any.pkg.tar.zst — paquet Arch.
+- casier-1.4.0-sources.tar.gz — sources Python, tests, métadonnées desktop et ressources.
 
 ## Installation
 
 Depuis ce dossier :
 
 ~~~fish
-sudo pacman -U ./casier-1.3.0-1-any.pkg.tar.zst
+sudo pacman -U ./casier-1.4.0-1-any.pkg.tar.zst
 ~~~
 
 Dépendances automatiques : python-gobject, python-cairo, python-qrcode, gtk4, libadwaita, poppler-glib, libsoup3 et libsecret. Facultatifs : gst-plugins-good pour l’aperçu vidéo/audio et libheif pour les photos HEIC.

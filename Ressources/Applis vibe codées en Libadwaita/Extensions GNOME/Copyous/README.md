@@ -32,10 +32,10 @@ La dépendance requise est `libgda6`. Depuis la racine du dépôt :
 
 ```fish
 sudo pacman -S --needed libgda6
-gnome-extensions install --force "Ressources/Applis vibe codées en Libadwaita/Extensions GNOME/Copyous/copyous-gnome51.zip"
-gnome-extensions enable copyous@boerdereinar.dev
+gnome-extensions install --force "Ressources/Applis vibe codées en Libadwaita/Extensions GNOME/Copyous/copyous-multiclipboard@shogu-v19.zip"
+gnome-extensions enable copyous-multiclipboard@shogu
 ```
 
-La copie préparée pour le dépôt ajoute `"51"` à `shell-version` dans `metadata.json`. Cette correction de métadonnées ne constitue pas un test fonctionnel : le comportement doit être vérifié dans une session GNOME 51.
+Le `metadata.json` déclare `shell-version` 48 à 51 (UUID `copyous-multiclipboard@shogu`, distinct de l’extension amont `copyous@boerdereinar.dev`). Cette déclaration ne constitue pas un test fonctionnel : le comportement doit être vérifié dans une session GNOME 51.
 
 **Version précédente documentée :** 2.0.1-mc.11 · **Correctif :** v14

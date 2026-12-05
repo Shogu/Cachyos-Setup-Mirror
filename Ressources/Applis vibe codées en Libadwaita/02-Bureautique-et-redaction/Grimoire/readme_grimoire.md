@@ -4,7 +4,7 @@
 
 ## Version fournie
 
-Le paquet actuellement fourni dans le dépôt est `grimoire-ogu-0.3.0-1-x86_64.pkg.tar.zst`. Les mentions 0.1.x et 0.2.x plus bas correspondent à l’historique des évolutions et ne désignent pas le paquet actuel.
+Le paquet actuellement fourni dans le dépôt est `grimoire-ogu-0.3.0-4-x86_64.pkg.tar.zst`. Les mentions 0.1.x et 0.2.x plus bas correspondent à l’historique des évolutions et ne désignent pas le paquet actuel.
 
 Le dépôt documente **Grimoire 0.3.0**, fourni sous forme du paquet `grimoire-ogu-0.3.0-4-x86_64.pkg.tar.zst`. Les mentions 0.1.x et 0.2.x plus bas correspondent à l'historique des évolutions et ne désignent pas le paquet actuel. La révision `-4` part de la révision `-3` de `~/Projets` (celle installée sur la machine au 4 novembre) et lui ajoute les fonctions détaillées ci-dessous ; le `-1` du dépôt gitlab était antérieur à `-3` et ne doit pas être réinstallé.
 
@@ -33,7 +33,7 @@ Téléchargez le paquet dans Téléchargements puis exécutez :
 
 ```fish
 cd ~/Téléchargements
-sudo pacman -U ./grimoire-ogu-0.3.0-1-x86_64.pkg.tar.zst
+sudo pacman -U ./grimoire-ogu-0.3.0-4-x86_64.pkg.tar.zst
 grimoire
 ```
 

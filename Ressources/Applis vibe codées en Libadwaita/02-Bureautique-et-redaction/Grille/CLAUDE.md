@@ -4,6 +4,6 @@ Visionneuse simple de fichiers tableurs, codée avec Claude.
 
 ## État
 
-- Seul `README.md` est présent. Le paquet attendu `grille-0.1.0-1-x86_64.pkg.tar.zst` est **à déposer manuellement par Ogu** ; ne pas l'inventer ni créer de faux paquet.
-- Formats pris en charge, langage, app id et commande de lancement : **inconnus** tant que le paquet n'est pas là. Le paquet étant `x86_64`, il est probablement compilé (pas du Python pur).
-- Quand le paquet arrive : l'inspecter (`bsdtar -xOf <pkg> .PKGINFO`, `bsdtar -tf <pkg>`), puis compléter ce fichier, `README.md` et `docs/11-applications-vibe-coded.md` §11.24 avec les informations réelles.
+- Paquet présent : `grille-0.2.0-1-x86_64.pkg.tar.zst`. Binaire **Rust** (gtk4-rs 0.11 / gio-rs 0.22), un seul exécutable `usr/bin/grille`. App id `io.gitlab.shogu.Grille`, URL https://gitlab.com/shogu/grille. Dépendances : gtk4, libadwaita, glib2, pango, cairo.
+- Aucune source jointe : le code n'est pas lisible ici (binaire compilé). Ne pas inventer de fonctionnalités ; le metainfo se lit avec `bsdtar -xOf <pkg> usr/share/metainfo/io.gitlab.shogu.Grille.metainfo.xml`.
+- Formats annoncés par le metainfo du paquet : XLSX, XLS, XLSB, ODS, CSV, en lecture seule, avec export PDF. `README.md` et `docs/11` §11.23 sont alignés sur le paquet 0.2.0 (non testé en session réelle).

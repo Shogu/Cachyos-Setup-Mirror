@@ -167,7 +167,7 @@ Les URL copiées sont écrites une par ligne dans le presse-papiers. L’envoi �
 2. Depuis l’emplacement définitif de l’AppImage Grabber, exécuter une fois :
 
    ```fish
-   ./Grabber.AppImage --install-desktop
+   ./Grabber-0_10_48-x86_64.AppImage --install-desktop
    ```
 
    Adapter le nom si l’AppImage porte un autre nom. Refaire cette étape uniquement si son chemin change.

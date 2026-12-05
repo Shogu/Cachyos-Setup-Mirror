@@ -36,9 +36,16 @@ Les blocs **Auto Activities**, **Hot Edge** et **Quick Close in Overview** reste
 
 ## Archive
 
-Archive produite lors du développement : `UI-Management-1.zip`.
+Archive actuelle : `UI-Management-3.zip` (version **3**, UUID `ui-management@ogu`, `shell-version` 49, 50 et 51). `UI Management.zip` a le même contenu.
 
-L’UUID exact n’a pas été retrouvé dans la documentation de référence disponible lors de la mise à jour du dépôt ; il n’est donc pas inventé dans ce README.
+Depuis la racine du dépôt :
+
+```fish
+gnome-extensions install --force "Ressources/Applis vibe codées en Libadwaita/Extensions GNOME/UI Management/UI-Management-3.zip"
+gnome-extensions enable ui-management@ogu
+```
+
+Se déconnecter puis se reconnecter à GNOME (Wayland).
 
 ## Remplacement
 

@@ -1,11 +1,11 @@
 # Always on top, always on top
 
-Une icône dans la zone d'état de la topbar : clic = `make_above()` / `unmake_above()` sur la fenêtre active (la fonction native « Toujours au premier plan » de Mutter). Inactif : icône `radio-symbolic` ; actif : icône symbolique de l'app épinglée (mapping prioritaire Ptyxis, Text Editor, Nautilus, Showtime, Grimoire, sinon `<icon>-symbolic`, sinon `application-x-executable-symbolic`). Suit la fenêtre épinglée, pas le focus.
+Une icône dans la zone d'état de la topbar : clic = `make_above()` / `unmake_above()` sur la fenêtre active (la fonction native « Toujours au premier plan » de Mutter). Icônes d'état `aot-pin-available-symbolic` / `aot-pin-unavailable-symbolic` ; fenêtre épinglée : icône symbolique de l'app (`<icon>-symbolic`, puis icône Adwaita générique pour Ptyxis, Text Editor, Nautilus, Clapper, Grimoire, sinon `application-x-executable-symbolic`). Suit la fenêtre épinglée, pas le focus. `readme_always_on_top_extension_gnome.md` détaille le comportement et l'historique (v31, v32).
 
 ## Technique
 
-- ZIP `always-on-top-always-on-top-v18-radio-checked.shell-extension.zip`. UUID `always-on-top-always-on-top@localhost`, version 18, gettext (`po/fr.po`, `locale/`).
-- Un seul `extension.js` (~8,6 Ko) + `stylesheet.css` (classe `aot-indicator`, largeur réglée via `-natural-hpadding` / `-minimum-hpadding`, pas `padding`).
-- Zéro préférence, zéro menu, zéro icône embarquée (`Gio.ThemedIcon`).
-- **`shell-version` = 45 → 50 : ne se charge pas sous GNOME 51** (système actuel). Prochaine version : ajouter `"51"` après vérification, et remplacer l'URL placeholder `CHANGE-ME` du metadata.
-- Le readme dit `UUID@localhost.shell-extension.zip` mais le fichier réel s'appelle `…-v18-radio-checked…zip`.
+- ZIP **`always-on-top-always-on-top@localhost-v32.zip`**. UUID `always-on-top-always-on-top@localhost`, version **32**, **`shell-version` 45 → 51** (se charge sous GNOME 51), gettext (`po/`, `locale/fr`).
+- Fichiers : `extension.js` (~15 Ko), `autoAbove.js` (épinglage automatique au premier `shown`), `prefs.js` + `prefs/autoAboveGroup.js` + `prefs/appPicker.js` (libadwaita), `stylesheet.css` (classe `aot-indicator`, largeur via `-natural-hpadding` / `-minimum-hpadding`, pas `padding`), icônes embarquées `icons/hicolor/scalable/actions/aot-*-symbolic.svg`.
+- Schéma `org.gnome.shell.extensions.always-on-top-always-on-top` : `shortcut-enabled` (Super+T, désactivé par défaut), `aot-toggle-shortcut`, `auto-above-apps` (ids `.desktop`, Valise par défaut).
+- Positionnement via `Main.panel._rightBox` (membre privé du Shell) : à revérifier à chaque version majeure de GNOME.
+- Fenêtres maximisées, docks, bureau, écran de démarrage : jamais épinglées automatiquement, bouton inactif.

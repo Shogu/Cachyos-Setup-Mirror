@@ -2,6 +2,12 @@
 
 Application GTK4/libadwaita en Python (PyGObject) de nettoyage système pour CachyOS / GNOME 51. ID : io.gitlab.shogu.Vidange. Interface et messages en français.
 
+## Fichiers du dossier
+
+- `vidange-1.5.1-1-any.pkg.tar.zst` : livrable actuel (code installé dans `usr/share/vidange/vidange/`, helper et hook dans `usr/lib/vidange/`, hook pacman `usr/share/libalpm/hooks/vidange-bilan.hook`, `GUIDE.md` et `README.md` dans `usr/share/doc/vidange/`).
+- `vidange-1.5.1-sources.zip` : **incomplet** — seulement `main.py`, `window.py`, `backend.py`, le helper, la politique polkit et les docs. Il manque `bilan/`, `bilan_page.py`, `lignes.py`, `taches.py`, le hook et le PKGBUILD : partir du paquet pour toute modification, et joindre une archive complète à la prochaine version.
+- Les chemins de l'architecture ci-dessous sont ceux du projet source d'origine (non présent ici en entier).
+
 ## Contraintes
 
 - GTK4/libadwaita uniquement, widgets Adw natifs ; jamais de Qt.
