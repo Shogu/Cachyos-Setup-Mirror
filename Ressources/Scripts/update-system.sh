@@ -28,6 +28,9 @@
 # 2026-11-22 : version remplaçant update-shelly.sh (Shelly désinstallé).
 # 2026-11-28 : validation avant mot de passe, pacman sans question cachée,
 #              total à télécharger, notification finale, refonte de l'affichage.
+# 2026-12-07 : cadres Adwaita, /boot vérifié seulement si noyau, recherches en parallèle (Pac-Man),
+#              paquets sensibles en tête, crochets pacman repliés, espace disque,
+#              .pacnew, durée, journal (10 derniers), verrou db.lck.
 #
 # Ptyxis est lancé avec --standalone : le processus vit aussi longtemps que sa
 # fenêtre, donc ce wrappeur attend vraiment la fin de la mise à jour avant de
@@ -36,6 +39,13 @@
 set -euo pipefail
 
 flag="${XDG_RUNTIME_DIR:-/tmp}/update-system.running"
+
+# Déjà lancé : on ne touche surtout pas au témoin de l'instance en cours.
+if [ -f "$flag" ] && kill -0 "$(cat "$flag")" 2>/dev/null; then
+    notify-send -u low -a 'Mise à jour CachyOS' 'Mise à jour CachyOS' 'Une mise à jour est déjà en cours.' || true
+    exit 0
+fi
+
 self="$(mktemp "${TMPDIR:-/tmp}/update-system.XXXXXX.fish")"
 
 cleanup() {
@@ -63,62 +73,92 @@ set -g BLUE 1c71d8
 set -g GREEN 2ec27e
 set -g ORANGE e66100
 set -g RED e01b24
+set -g PURPLE c061cb
 set -g DIM 77767b
 
+# Largeur des cadres : celle de la fenêtre, bornée.
+set -q COLUMNS; or set COLUMNS 80
+set -g __W (math "min(max($COLUMNS - 6, 60), 110)")
+
 # --- Éléments d'affichage ------------------------------------
-# Tout le texte part de la même marge (2 espaces) ; le texte secondaire
-# est décalé de 2 espaces de plus et en gris.
+# Chaque section est un cadre arrondi coloré, symbole et titre incrustés dans le
+# bord haut, une ligne vide entre les cadres.
 
-# Titre de section : « Dépôts  · 12 paquets ».
-function __section -a title detail color
-    set -e __bar
-    echo
-    printf '  '
-    set_color --bold $color
-    printf '%s' $title
-    if test -n "$detail"
-        set_color normal
-        set_color $DIM
-        printf '  ·  %s' $detail
-    end
-    set_color normal
-    echo
-    echo
-end
-
-# Ligne d'état façon bannière Adwaita : barre colorée à gauche, symbole et
-# titre en couleur ; les lignes __detail qui suivent reprennent la barre.
-function __status -a symbol color text
-    set -g __bar $color
-    printf '  '
+function __fg -a color text
     set_color $color
-    printf '▌ '
-    set_color --bold $color
-    printf '%s  %s' $symbol $text
+    printf '%s' $text
     set_color normal
-    echo
 end
 
-# Texte secondaire (gris), sous une ligne d'état ou dans une section.
-function __detail
+function __bold -a text
+    set_color --bold
+    printf '%s' $text
+    set_color normal
+end
+
+# Cadre : __card couleur titre ligne… (lignes déjà colorées si besoin).
+function __card -a color title
+    set -e argv[1..2]
+    set -l tl (string length --visible -- $title)
+    set -l inner $__W
+    test (math $tl + 3) -gt $inner; and set inner (math $tl + 3)
     for l in $argv
-        printf '  '
-        if set -q __bar
-            set_color $__bar
-            printf '▌ '
-            set_color normal
-            printf '   '
-        else
-            printf '   '
-        end
-        set_color $DIM
-        printf '%s\n' $l
-        set_color normal
+        set -l n (string length --visible -- "$l")
+        test $n -gt $inner; and set inner $n
     end
+    echo
+    set_color $color
+    printf '  ╭─ '
+    set_color --bold
+    printf '%s' $title
+    set_color normal
+    set_color $color
+    printf ' %s╮\n' (string repeat -n (math $inner - $tl - 1) '─')
+    for l in $argv
+        set -l n (string length --visible -- "$l")
+        set_color $color
+        printf '  │ '
+        set_color normal
+        printf '%s%s' $l (string repeat -n (math $inner - $n) ' ')
+        set_color $color
+        printf ' │\n'
+    end
+    set_color $color
+    printf '  ╰%s╯\n' (string repeat -n (math $inner + 2) '─')
+    set_color normal
+end
+
+# Cadre d'information : __note couleur symbole titre ligne… (lignes en gris).
+function __note -a color symbol title
+    set -e argv[1..3]
+    set -l rows
+    for l in $argv
+        set -a rows (__fg $DIM "$l")
+    end
+    __card $color "$symbol  $title" $rows
+end
+
+# Cadre ouvert pour une sortie en direct (pacman, pamac) : seul le bord gauche
+# est tracé, ligne par ligne, par le filtre.
+function __open -a color title
+    echo
+    set_color $color
+    printf '  ╭─ '
+    set_color --bold
+    printf '%s' $title
+    set_color normal
+    set_color $color
+    printf ' %s\n' (string repeat -n (math $__W - (string length --visible -- $title)) '─')
+    set_color normal
+end
+
+function __shut -a color
+    set_color $color
+    printf '  ╰%s\n' (string repeat -n (math $__W + 3) '─')
+    set_color normal
 end
 
 function __close
-    set -e __bar
     echo
     read -P (set_color $DIM)'  Appuie sur Entrée pour fermer'(set_color normal) __ignored
 end
@@ -141,9 +181,7 @@ end
 function __fail
     set -l title $argv[1]
     set -e argv[1]
-    echo
-    __status '✖' $RED $title
-    __detail $argv
+    __note $RED '✖' $title $argv
     __notify critical $title
     __close
     exit 1
@@ -177,59 +215,75 @@ function __hrsize -a bytes
     end
 end
 
-# Tableau à coins arrondis ; chaque ligne = champs séparés par « | ».
-# Colonnes : paquet (gras), versions (gris), taille (bleu), dépôt (gris).
-function __table
-    set -l headers 'Paquet' 'Version' 'Taille' 'Dépôt'
+# Lignes du tableau des dépôts ; chaque entrée = champs séparés par « | ».
+# Colonnes : paquet (gras), versions (gris), taille (bleu, à droite), dépôt (gris).
+function __table_lines
+    set -l headers '  Paquet' 'Version' 'Taille' 'Dépôt'
     set -l w (string length -- $headers)
     for r in $argv
         set -l c (string split '|' -- $r)
-        for i in 1 2 3 4
-            test (string length -- $c[$i]) -gt $w[$i]; and set w[$i] (string length -- $c[$i])
+        set -l nl (math (string length -- "$c[1]") + 2)
+        test $nl -gt $w[1]; and set w[1] $nl
+        for i in 2 3 4
+            test (string length -- "$c[$i]") -gt $w[$i]; and set w[$i] (string length -- "$c[$i]")
         end
     end
-    set -l bars
-    for i in 1 2 3 4
-        set -a bars (string repeat -n (math $w[$i] + 2) '─')
-    end
-    set_color $DIM
-    printf '  ╭%s╮\n' (string join '┬' $bars)
-    printf '  │'
-    for i in 1 2 3 4
-        set_color normal
-        set_color --bold
-        printf ' %s ' (string pad -r -w $w[$i] -- $headers[$i])
-        set_color normal
-        set_color $DIM
-        printf '│'
-    end
+    set -l h (__fg $DIM (string pad -r -w $w[1] -- $headers[1])) \
+        (__fg $DIM (string pad -r -w $w[2] -- $headers[2])) \
+        (__fg $DIM (string pad -w $w[3] -- $headers[3])) \
+        (__fg $DIM (string pad -r -w $w[4] -- $headers[4]))
+    string join '   ' $h
+    __fg $DIM (string repeat -n (math $w[1] + $w[2] + $w[3] + $w[4] + 9) '─')
     echo
-    printf '  ├%s┤\n' (string join '┼' $bars)
-    set -l colors '' $DIM $BLUE $DIM
     for r in $argv
         set -l c (string split '|' -- $r)
-        printf '  │'
-        for i in 1 2 3 4
-            set_color normal
-            # Nom en gras (couleur du texte) ; tailles alignées à droite.
-            if test $i -eq 1
-                set_color --bold
-            else
-                set_color $colors[$i]
-            end
-            if test $i -eq 3
-                printf ' %s ' (string pad -w $w[$i] -- $c[$i])
-            else
-                printf ' %s ' (string pad -r -w $w[$i] -- $c[$i])
-            end
-            set_color normal
-            set_color $DIM
-            printf '│'
+        set -l name (string pad -r -w (math $w[1] - 2) -- "$c[1]")
+        set -l ncol
+        if test "$c[5]" = '!'
+            set ncol (set_color --bold $ORANGE)"⚠ $name"(set_color normal)
+        else
+            set ncol (__bold "  $name")
         end
-        echo
+        set -l vcol $DIM
+        test "$c[6]" = M; and set vcol $ORANGE
+        set -l p $ncol \
+            (__fg $vcol (string pad -r -w $w[2] -- "$c[2]")) \
+            (__fg $BLUE (string pad -w $w[3] -- "$c[3]")) \
+            (__fg $DIM (string pad -r -w $w[4] -- "$c[4]"))
+        string join '   ' $p
     end
-    printf '  ╰%s╯\n' (string join '┴' $bars)
-    set_color normal
+end
+
+# Pac-Man (clin d'œil à ILoveCandy) qui mange les points tant qu'un des
+# processus en arrière-plan tourne. Usage : __spin_pids libellé pid…
+function __spin_pids -a label
+    set -e argv[1]
+    set -l width 14
+    set -l p 0
+    while true
+        set -l alive 0
+        for pid in $argv
+            kill -0 $pid 2>/dev/null; and set alive 1
+        end
+        test $alive -eq 0; and break
+        set -l left (string repeat -n $p '  ')
+        set -l right (string repeat -n (math $width - $p - 1) ' o')
+        set -l mouth ' C'
+        test (math $p % 2) -eq 1; and set mouth ' c'
+        printf '\r  '
+        set_color $DIM
+        printf '[%s' $left
+        set_color --bold f5c211
+        printf '%s' $mouth
+        set_color normal
+        set_color $DIM
+        printf '%s ]' $right
+        set_color normal
+        printf '  %s' $label
+        set p (math "($p + 1) % $width")
+        sleep 0.12
+    end
+    printf '\r\e[2K'
 end
 
 # --- En-tête ---------------------------------------------------
@@ -237,7 +291,7 @@ end
 echo
 printf '  '
 set_color --bold --background 3584e4 ffffff
-printf ' ↻  Mise à jour du système '
+printf ' ▲  Mise à jour du système '
 set_color normal
 echo
 set_color $DIM
@@ -249,52 +303,54 @@ command -q pacman; or __fail 'pacman est introuvable.' 'Impossible de mettre à 
 command -q pamac; or __fail 'pamac est introuvable.' 'Installe-le : sudo pacman -S pamac-aur'
 command -q checkupdates; or __fail 'checkupdates est introuvable.' 'Installe-le : sudo pacman -S pacman-contrib'
 
-# --- /boot : vérification + montage si besoin -----------------
-if not mountpoint -q /boot
-    echo
-    __status '⚠' $ORANGE '/boot n’est pas monté'
-    __detail 'Une mise à jour du noyau serait dangereuse. Tentative de montage…'
-    if not sudo mount /boot
-        if not test -d /usr/lib/modules/(uname -r)
-            __fail 'Impossible de monter /boot : mise à jour annulée.' \
-                'Les modules du noyau en cours ont disparu (noyau déjà mis à jour).' \
-                'Redémarre d’abord, puis relance la mise à jour.'
-        else
-            __fail 'Impossible de monter /boot : mise à jour annulée.' \
-                'Vérifie : journalctl -u boot.mount'
-        end
-    end
-    __status '✔' $GREEN '/boot monté'
+# --- Listage des mises à jour (sans mot de passe) -------------
+if test -e /var/lib/pacman/db.lck
+    __fail 'pacman est déjà en cours d’utilisation.' \
+        'Un autre gestionnaire de paquets tourne, ou a été interrompu.' \
+        'Si aucun ne tourne : sudo rm /var/lib/pacman/db.lck'
 end
 
-# --- Listage des mises à jour (sans mot de passe) -------------
+# Les trois recherches (dépôts, AUR, actualités Arch) tournent en parallèle :
+# l'attente est celle de la plus lente. checkupdates (pacman-contrib)
+# synchronise une copie temporaire des bases, sans sudo ; codes retour : 0 =
+# mises à jour, 2 = aucune, autre = erreur. pamac : 0 = rien, 100 = mises à
+# jour disponibles, autre = erreur.
 echo
-set_color $BLUE
-printf '  ⋯  '
-set_color normal
-printf 'Recherche des mises à jour…\n'
-
-# Dépôt standard : checkupdates (pacman-contrib) synchronise une copie
-# temporaire des bases, sans sudo. Codes retour : 0 = mises à jour,
-# 2 = aucune, autre = erreur.
+set -l cu_out (mktemp)
 set -l cu_err (mktemp)
-set -l std_upd (checkupdates 2>$cu_err)
-set -l st $status
+set -l cu_st (mktemp)
+set -l au_out (mktemp)
+set -l au_st (mktemp)
+set -l feed_out (mktemp)
+# Vrais processus (sh -c) : un bloc fish « begin … end & » ne tourne pas en
+# arrière-plan dans un script.
+sh -c 'checkupdates >"$1" 2>"$2"; echo $? >"$3"' sh $cu_out $cu_err $cu_st &
+set -l pids $last_pid
+sh -c 'pamac checkupdates --aur -q >"$1" 2>/dev/null; echo $? >"$2"' sh $au_out $au_st &
+set -a pids $last_pid
+if command -q curl
+    curl -s --max-time 10 https://archlinux.org/feeds/news/ >$feed_out &
+    set -a pids $last_pid
+end
+__spin_pids 'Recherche des mises à jour…' $pids
+
+set -l st (cat $cu_st)
+set -l std_upd (cat $cu_out)
 set -l cu_msg (cat $cu_err)
-rm -f -- $cu_err
+set -l au_code (cat $au_st)
+set -l aur_raw (cat $au_out)
+rm -f -- $cu_out $cu_err $cu_st $au_out $au_st
 if test $st -ne 0 -a $st -ne 2
+    rm -f -- $feed_out
     __fail "Impossible de lister les mises à jour des dépôts (code $st)." $cu_msg
 end
 set -l repo_names (string replace -r '^([^ ]+).*' '$1' -- $std_upd)
 set -l std_count (count $std_upd)
 
 # AUR : pamac checkupdates liste dépôt + AUR ; on retire les noms du dépôt.
-# Codes retour : 0 = rien, 100 = mises à jour disponibles, autre = erreur.
-set -l aur_raw (pamac checkupdates --aur -q 2>/dev/null)
-set -l st $status
 set -l aur_failed 0
-if test $st -ne 0 -a $st -ne 100
-    set aur_failed $st
+if test $au_code -ne 0 -a $au_code -ne 100
+    set aur_failed $au_code
     set aur_raw
 end
 set -l aur_names
@@ -312,8 +368,8 @@ test -r $seen_file; and set seen (cat $seen_file)
 
 set -l news
 set -l all_titles
-if command -q curl
-    set -l feed (curl -s --max-time 10 https://archlinux.org/feeds/news/)
+if test -s $feed_out
+    set -l feed (cat $feed_out)
     set all_titles (string match -r '<title>[^<]+</title>' -- $feed \
         | string replace -r '.*<title>(.*)</title>' '$1' \
         | string replace -a '&amp;' '&' | string replace -a '&#39;' "'" \
@@ -326,6 +382,8 @@ if command -q curl
     end
 end
 
+rm -f -- $feed_out
+
 function __mark_news_read -V state_dir -V seen_file -V all_titles
     test (count $all_titles) -gt 0; or return
     mkdir -p $state_dir
@@ -336,10 +394,9 @@ end
 # --- Rien à faire ----------------------------------------------
 if test $std_count -eq 0 -a $aur_count -eq 0
     __mark_news_read
-    echo
-    __status '✔' $GREEN 'Système à jour'
-    __detail 'Aucune mise à jour à installer.'
-    test $aur_failed -ne 0; and __detail "(AUR non vérifiée : pamac a échoué, code $aur_failed.)"
+    set -l lines 'Aucune mise à jour à installer.'
+    test $aur_failed -ne 0; and set -a lines "(AUR non vérifiée : pamac a échoué, code $aur_failed.)"
+    __note $GREEN '✔' 'Système à jour' $lines
     __notify low 'Système à jour : rien à installer.'
     __close
     exit 0
@@ -347,87 +404,222 @@ end
 
 # --- Actualités ------------------------------------------------
 if test (count $news) -gt 0
-    __section 'Actualités Arch' (__count (count $news) nouvelle) $BLUE
+    set -l rows
     for t in $news
-        printf '  •  %s\n' $t
+        set -a rows (__fg $PURPLE '•  ')"$t"
     end
-    echo
-    __detail 'Certaines demandent une intervention manuelle : lis-les avant de continuer.' \
-        'https://archlinux.org/news/'
+    set -a rows '' (__fg $DIM 'Certaines demandent une intervention manuelle : lis-les avant de continuer.') \
+        (__fg $DIM 'https://archlinux.org/news/')
+    __card $PURPLE '≡  Actualités Arch · '(__count (count $news) nouvelle) $rows
 end
 
 # --- Dépôts : tableau ------------------------------------------
+# Paquets sensibles (noyau, tuned, systemd…) en tête et marqués ⚠, le reste par
+# taille décroissante ; version majeure qui change en orange.
+set -l total_bytes 0
+set -l kernel 0
 if test $std_count -gt 0
     # Détails (taille, dépôt) lus dans la copie fraîche des bases
     # synchronisée par checkupdates, sans root, via --print-format.
     set -l cu_db (set -q TMPDIR; and string length -q -- "$TMPDIR"; and echo "$TMPDIR"; or echo /tmp)"/checkup-db-"(id -u)
     set -l info_lines
     test -d "$cu_db"; and set info_lines (pacman --dbpath "$cu_db" -S -u -p --print-format '%n|%s|%r' 2>/dev/null)
-    set -l rows
-    set -l total_bytes 0
+    set -l sensitive '^(linux|linux-(cachyos|lts|zen)[^ ]*|tuned[^ ]*|systemd[^ ]*|glibc|mesa|nvidia[^ ]*|limine[^ ]*|mkinitcpio[^ ]*|pacman|gnome-shell|mutter)$'
+    set -l items
     for l in $std_upd
         set -l f (string split ' ' -- $l)             # nom ancienne -> nouvelle
         set -l name $f[1]
+        set -l bytes 0
         set -l size ''
         set -l repo ''
         for i in $info_lines
             set -l fld (string split '|' -- $i)
             if test "$fld[1]" = "$name"
-                set size (__hrsize $fld[2])
+                set bytes $fld[2]
+                set size (__hrsize $bytes)
                 set repo $fld[3]
-                set total_bytes (math $total_bytes + $fld[2])
+                set total_bytes (math $total_bytes + $bytes)
                 break
             end
         end
-        set -a rows "$name|$f[2] → $f[4]|$size|$repo"
+        set -l key 1
+        set -l sens ''
+        if string match -qr $sensitive -- $name
+            set key 0
+            set sens '!'
+        end
+        if string match -qr '^(linux|linux-(cachyos|lts|zen)[^ ]*)$' -- $name
+            string match -qr -- '-headers$' $name; or set kernel 1
+        end
+        set -l major ''
+        set -l old_major (string replace -r '^([0-9]+:)?([0-9]+).*' '$2' -- $f[2])
+        set -l new_major (string replace -r '^([0-9]+:)?([0-9]+).*' '$2' -- $f[4])
+        test "$old_major" != "$new_major"; and set major M
+        set -a items (printf '%d|%012d|%s|%s → %s|%s|%s|%s|%s' $key $bytes $name $f[2] $f[4] "$size" "$repo" "$sens" "$major")
     end
-    __section 'Dépôts' (__count $std_count paquet)' · '(__hrsize $total_bytes)' à télécharger' $BLUE
-    __table $rows
+    set -l all (printf '%s\n' $items | sort -t '|' -k1,1n -k2,2nr | string replace -r '^[^|]*\|[^|]*\|' '')
+    set -l shown $all
+    set -l more 0
+    if test (count $all) -gt 15
+        set shown $all[1..15]
+        set more (math (count $all) - 15)
+    end
+    set -l tbl (__table_lines $shown)
+    test $more -gt 0; and set -a tbl (__fg $DIM "… et $more autres paquets")
+    set -l title '▤  Dépôts · '(__count $std_count paquet)' · '(__hrsize $total_bytes)' à télécharger'
+    test $kernel -eq 1; and set title "$title · noyau inclus"
+    __card $BLUE $title $tbl
 end
 
 # --- AUR : liste ------------------------------------------------
 if test $aur_count -gt 0
-    __section 'AUR' (__count $aur_count paquet) $ORANGE
+    set -l rows
     for n in $aur_names
-        printf '  •  %s\n' $n
+        set -a rows (__fg $ORANGE '•  ')"$n"
     end
+    __card $ORANGE '◈  AUR · '(__count $aur_count paquet) $rows
 else if test $aur_failed -ne 0
-    echo
-    __status '⚠' $ORANGE 'AUR non vérifiée'
-    __detail "pamac a échoué (code $aur_failed) : l’AUR sera ignorée cette fois."
+    __note $ORANGE '⚠' 'AUR non vérifiée' "pamac a échoué (code $aur_failed) : l’AUR sera ignorée cette fois."
+end
+
+# --- Place disponible sur / ---------------------------------------
+set -l root_free (df --output=avail -B1 / | tail -n 1 | string trim)
+if test $root_free -lt 3221225472
+    __note $ORANGE '⚠' 'Peu de place sur /' 'Moins de 3 Go libres : fais de la place avant de continuer.'
+end
+
+# --- /boot : seulement si un noyau est mis à jour -------------------
+# Le crochet pacman 00-boot-mounted bloque de toute façon la transaction si
+# /boot n'est pas monté ; ici on le monte avant, au lieu d'échouer en pleine
+# installation. Le montage demande sudo : il a lieu après la validation.
+set -l boot_to_mount 0
+if test $kernel -eq 1
+    if mountpoint -q /boot
+        set -l boot_free (df --output=avail -B1 /boot | tail -n 1 | string trim)
+        set -l lines 'Espace libre : '(__hrsize $boot_free)
+        set -l color $GREEN
+        set -l symbol '▣'
+        set -l title '/boot est monté : installation du noyau en toute sécurité'
+        if test $boot_free -lt 209715200
+            set color $ORANGE
+            set symbol '⚠'
+            set title '/boot est monté, mais presque plein'
+            set -a lines 'Moins de 200 Mo libres : fais de la place avant d’installer le noyau.'
+        end
+        if not test -f /etc/pacman.d/hooks/00-boot-mounted.hook; and not test -f /usr/share/libalpm/hooks/00-boot-mounted.hook
+            set -a lines 'Crochet 00-boot-mounted absent : aucune protection supplémentaire.'
+        end
+        __note $color $symbol $title $lines
+    else
+        set boot_to_mount 1
+        __note $ORANGE '⚠' '/boot n’est pas monté' 'Il sera monté après ta validation, avant l’installation du noyau.'
+    end
 end
 
 # --- Validation unique, AVANT tout mot de passe ---------------
+set -l parts
+test $std_count -gt 0; and set -a parts (__count $std_count paquet)' des dépôts'
+test $aur_count -gt 0; and set -a parts (__count $aur_count paquet)' AUR'
+test $std_count -gt 0; and set -a parts (__hrsize $total_bytes)' à télécharger'
+test $kernel -eq 1; and set -a parts 'noyau inclus'
 echo
-read -l -P '  Lancer la mise à jour ? [O/n] ' rep
+printf '  '
+__fg $DIM (string join ' · ' $parts)
+echo
+echo
+read -l -P (set_color --bold)'  Lancer la mise à jour ? '(set_color normal)(set_color $DIM)'[O/n] '(set_color normal) rep
 if string match -qir '^(n|non|no)$' -- $rep
-    echo
-    __status '–' $DIM 'Mise à jour annulée'
-    __detail 'Aucun mot de passe n’a été demandé.'
+    __note $DIM '–' 'Mise à jour annulée' 'Aucun mot de passe n’a été demandé.'
     __close
     exit 0
 end
 __mark_news_read
 
 set -l running_kernel (uname -r)
+set -l t0 (date +%s)
+set -l log_dir $state_dir/logs
+mkdir -p $log_dir
+set -l log_file $log_dir/(date +%Y-%m-%d_%H%M).log
+# Les 10 derniers journaux sont gardés : les plus anciens sont supprimés ici.
+for f in (find $log_dir -maxdepth 1 -name '*.log' -printf '%T@ %p\n' | sort -rn | tail -n +10 | string replace -r '^\S+ ' '')
+    rm -f -- $f
+end
+printf 'Mise à jour du %s\n\n%s\n\n' (date) (string join \n $std_upd) >$log_file
+set -l pacnew_before (count (find /etc -name '*.pacnew' 2>/dev/null))
 set -l did_std 0
 set -l did_aur 0
 
+# Mot de passe demandé ici, avant d'ouvrir le cadre d'installation.
+echo
+sudo -v; or __fail 'Mot de passe refusé : mise à jour annulée.'
+
+if test $boot_to_mount -eq 1
+    if not sudo mount /boot
+        if not test -d /usr/lib/modules/$running_kernel
+            __fail 'Impossible de monter /boot : mise à jour annulée.' \
+                'Les modules du noyau en cours ont disparu (noyau déjà mis à jour).' \
+                'Redémarre d’abord, puis relance la mise à jour.'
+        else
+            __fail 'Impossible de monter /boot : mise à jour annulée.' \
+                'Vérifie : journalctl -u boot.mount'
+        end
+    end
+    __note $GREEN '▣' '/boot monté : installation du noyau en toute sécurité' \
+        'Espace libre : '(__hrsize (df --output=avail -B1 /boot | tail -n 1 | string trim))
+end
+
 if test $std_count -gt 0
-    __section 'Installation' 'dépôts' $BLUE
+    __open $BLUE '▼  Installation · dépôts'
     # Déjà validé : --noconfirm supprime la question de pacman (invisible
     # derrière le filtre). En cas de conflit, pacman garde sa réponse par
-    # défaut et s'arrête : l'échec est signalé. Le filtre retire la liste et
-    # les tailles natives (déjà dans le tableau) et aligne le reste sur la marge.
-    sudo pacman -Syu --noconfirm --color=always | perl -ne '
+    # défaut et s'arrête : l'échec est signalé. Le filtre trace le bord gauche
+    # du cadre, retire la liste et les tailles natives (déjà dans le tableau),
+    # regroupe les crochets sous leur titre et colore erreurs et avertissements.
+    sudo pacman -Syu --noconfirm --color=always 2>&1 | tee -a $log_file | perl -ne '
+        BEGIN { $bar = "  \e[38;2;28;113;216m│\e[0m "; }
+        sub flush_hook {
+            return unless defined $desc;
+            my $text = join("", @buf);
+            if ($desc =~ /sensibles/i) {
+                print "$bar\e[2m▸\e[0m $desc\n";
+                print "$bar   $_" for @buf;
+            } elsif ($text =~ /(erreur|error|échec|fail|avertissement|warning)/i) {
+                print "$bar\e[1;31m▸ $desc ✖\e[0m\n";
+                print "$bar   $_" for @buf;
+            } else {
+                print "$bar\e[2m▸ $desc\e[0m \e[32m✔\e[0m\n";
+            }
+            undef $desc;
+            @buf = ();
+        }
+        END { flush_hook(); }
         my $plain = $_ =~ s/\e\[[0-9;]*m//gr;
         next if $plain =~ /^(Paquets|Packages)\s*\(\d+\)/;
         next if $plain =~ /^(Taille (totale|de mise)|Total (Download|Installed) Size|Net Upgrade Size)/;
         next if $plain =~ /(Procéder à l.installation|Proceed with installation)/;
         next if $plain =~ /^\s*$/;
-        print "  $_";
+        chomp $plain;
+        if ($plain =~ /^::\s*(.*?)\s*$/) {
+            flush_hook();
+            my $t = $1;
+            $hooks = ($t =~ /(crochets|hooks)/i) ? 1 : 0;
+            if ($hooks) {
+                $t = ($t =~ /post/i) ? "Crochets pacman · après l’installation" : "Crochets pacman · avant l’installation";
+            }
+            print "$bar\n" if $n++;
+            print "$bar\e[1m$t\e[0m\n";
+            next;
+        }
+        if ($hooks) {
+            if ($plain =~ /^\(\s*\d+\/\s*\d+\)\s+(.*)$/) { flush_hook(); $desc = $1; next; }
+            if (defined $desc) { push @buf, $_; next; }
+        }
+        if ($plain =~ /^(erreur|error)\s*:/i) { print "$bar\e[1;31m$plain\e[0m\n"; next; }
+        if ($plain =~ /^(avertissement|warning)\s*:/i) { print "$bar\e[1;33m$plain\e[0m\n"; next; }
+        print $bar . $_;
     '
     set -l ps $pipestatus
+    __shut $BLUE
     if test $ps[1] -ne 0
         __fail 'La mise à jour des dépôts a échoué ou a été interrompue.' \
             'La mise à jour AUR n’a pas été lancée.' \
@@ -437,8 +629,13 @@ if test $std_count -gt 0
 end
 
 if test $aur_count -gt 0
-    __section 'Installation' 'AUR' $ORANGE
-    if not pamac upgrade --aur --no-confirm
+    # Sortie de pamac laissée telle quelle (barres de progression) : le cadre
+    # n'a que ses bords haut et bas.
+    __open $ORANGE '▼  Installation · AUR'
+    pamac upgrade --aur --no-confirm
+    set -l pst $status
+    __shut $ORANGE
+    if test $pst -ne 0
         if test $did_std -eq 1
             __fail 'La mise à jour AUR a échoué ou a été interrompue.' \
                 'Les dépôts, eux, ont bien été mis à jour.'
@@ -450,18 +647,39 @@ if test $aur_count -gt 0
 end
 
 # --- Verdict final --------------------------------------------
-echo
 set -l what
 test $did_std -eq 1; and set -a what (__count $std_count paquet)' des dépôts'
 test $did_aur -eq 1; and set -a what (__count $aur_count paquet)' AUR'
-__status '✔' $GREEN 'Mise à jour terminée'
-__detail (string join ' et ' $what)' mis à jour.'
+set -l dt (math (date +%s) - $t0)
+set -l dur "$dt s"
+test $dt -ge 60; and set dur (math --scale=0 "$dt / 60")" min "(math $dt % 60)" s"
+__note $GREEN '✔' 'Mise à jour terminée' (string join ' et ' $what)' mis à jour.' \
+    "Durée : $dur · journal : "(string replace $HOME '~' $log_file)
+# Fichiers .pacnew en attente (config modifiée par un paquet, à fusionner).
+set -l pacnew (find /etc -name '*.pacnew' 2>/dev/null)
+if test (count $pacnew) -gt 0
+    set -l lines
+    set -l k 0
+    for f in $pacnew
+        set k (math $k + 1)
+        test $k -gt 6; and break
+        set -a lines (__fg $DIM $f)
+    end
+    test (count $pacnew) -gt 6; and set -a lines (__fg $DIM '… et '(math (count $pacnew) - 6)' autres')
+    set -a lines '' (__fg $DIM 'Fusionne-les avec Pacto.')
+    set -l new_count (math (count $pacnew) - $pacnew_before)
+    set -l title '⚠  Fichiers .pacnew à fusionner · '(count $pacnew)
+    if test $new_count -gt 0
+        set -l plural ''
+        test $new_count -gt 1; and set plural x
+        set title "$title ($new_count nouveau$plural)"
+    end
+    __card $ORANGE $title $lines
+end
 # Fiable quel que soit le nom du paquet noyau : si les modules du noyau
 # en cours ont disparu, il a été remplacé.
 if not test -d /usr/lib/modules/$running_kernel
-    echo
-    __status '⚠' $ORANGE 'Redémarrage nécessaire'
-    __detail 'Le noyau a été mis à jour : redémarrer pour l’utiliser.'
+    __note $RED '⚠' 'Redémarrage nécessaire' 'Le noyau a été mis à jour : redémarre pour l’utiliser.'
     __notify normal 'Mise à jour terminée. Redémarrer pour utiliser le nouveau noyau.'
 else
     __notify low 'Mise à jour terminée.'
