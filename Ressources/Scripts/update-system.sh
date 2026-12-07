@@ -28,7 +28,7 @@
 # 2026-11-22 : version remplaçant update-shelly.sh (Shelly désinstallé).
 # 2026-11-28 : validation avant mot de passe, pacman sans question cachée,
 #              total à télécharger, notification finale, refonte de l'affichage.
-# 2026-12-07 : cadres Adwaita, /boot vérifié seulement si noyau, recherches en parallèle (Pac-Man),
+# 2026-12-07 : cadres Adwaita, message /boot, recherches en parallèle (Pac-Man),
 #              paquets sensibles en tête, crochets pacman repliés, espace disque,
 #              .pacnew, durée, journal (10 derniers), verrou db.lck.
 #
@@ -594,9 +594,13 @@ if test $std_count -gt 0
         }
         END { flush_hook(); }
         my $plain = $_ =~ s/\e\[[0-9;]*m//gr;
-        next if $plain =~ /^(Paquets|Packages)\s*\(\d+\)/;
+        if ($skip) {
+            $skip = 0 if $plain =~ /^\s*$/;
+            next;
+        }
+        if ($plain =~ /^(Paquets?|Packages?)\s*\(\d+\)/) { $skip = 1; next; }
         next if $plain =~ /^(Taille (totale|de mise)|Total (Download|Installed) Size|Net Upgrade Size)/;
-        next if $plain =~ /(Procéder à l.installation|Proceed with installation)/;
+        next if $plain =~ /(Procéder à l.{1,3}installation|Proceed with installation)/;
         next if $plain =~ /^\s*$/;
         chomp $plain;
         if ($plain =~ /^::\s*(.*?)\s*$/) {
@@ -607,7 +611,7 @@ if test $std_count -gt 0
                 $t = ($t =~ /post/i) ? "Crochets pacman · après l’installation" : "Crochets pacman · avant l’installation";
             }
             print "$bar\n" if $n++;
-            print "$bar\e[1m$t\e[0m\n";
+            print "$bar\e[1;38;2;98;160;234m●  $t\e[0m\n";
             next;
         }
         if ($hooks) {
