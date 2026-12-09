@@ -11,7 +11,7 @@ Ce répertoire rassemble les composants du dépôt qui étendent ou personnalise
 
 ## Outils
 
-- **[Nautilus-tools-ogu](Outils/Nautilus-tools/)** — extension native : terminal dans le dossier, ouverture en root, terminal intégré, installation de paquets, copie de chemins, ouverture d'une session OpenCode, et personnalisation des icônes des favoris de la sidebar.
+- **[Nautilus-tools-ogu](Outils/Nautilus-tools/)** — extension native : terminal dans le dossier, ouverture en root, terminal intégré, copie de chemins, ouverture d'une session OpenCode, et personnalisation des icônes des favoris de la sidebar.
 
 ## Aperçu et miniatures
 
