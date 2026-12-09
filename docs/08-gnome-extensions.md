@@ -103,7 +103,7 @@ Extension GNOME Shell maison qui remplace **Focus & Boutons** et **Battery Time 
 - **Dropbox** : état du client, dossier synchronisé, derniers fichiers et liens de partage, pause/reprise (par arrêt et relancement du client Linux) ;
 - **Éclairage nocturne** : interrupteur marche/arrêt et réglage de la température de couleur.
 
-Quick Settings v29 ajoute les tuiles Clé USB et Minuteur, la santé de la batterie et le débit réseau dans Ressources, les bulles OSD configurables, l’ordre des tuiles tierces et le réglage de l’icône du clavier. La tuile Charge batterie est remplacée par une commande de limitation à 80 % dans le menu Énergie lorsque le matériel le permet. Voir le [README de Quick Settings](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Quick%20Settings/README.md).
+Quick Settings v30 ajoute les tuiles Clé USB et Minuteur, la santé de la batterie et le débit réseau dans Ressources, les bulles OSD configurables, l’ordre des tuiles tierces et le réglage de l’icône du clavier. La tuile Charge batterie est remplacée par une commande de limitation à 80 % dans le menu Énergie lorsque le matériel le permet. Voir le [README de Quick Settings](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Quick%20Settings/README.md).
 
 ## 8.8 — Widget Topbar
 

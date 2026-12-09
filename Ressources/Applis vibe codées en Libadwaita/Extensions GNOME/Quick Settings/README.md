@@ -1,6 +1,6 @@
 # Quick Settings
 
-**Version documentée : v29** (quick-settings@ogu), compatibilité visée GNOME 50/51.
+**Version documentée : v30** (quick-settings@ogu), compatibilité visée GNOME 50/51.
 
 Extension GNOME Shell qui regroupe les personnalisations de la barre supérieure et du panneau **Réglages rapides**. Elle reprend les fonctions de Focus & Boutons et de Battery Time Compact — Ogu.
 
