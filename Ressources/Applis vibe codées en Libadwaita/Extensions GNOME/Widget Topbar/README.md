@@ -1,6 +1,6 @@
 # Widget Topbar
 
-**Version documentée : 2.3** (widget-topbar@ogu), compatibilité visée GNOME 50/51.
+**Version documentée : 2.4.14** (widget-topbar@ogu), compatibilité visée GNOME 50/51.
 
 Extension GNOME Shell qui enrichit le **menu de l'horloge**, au centre de la barre supérieure. Elle rassemble le lecteur multimédia, les notes de Grimoire, les notifications et le calendrier.
 

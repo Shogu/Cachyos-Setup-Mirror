@@ -11,7 +11,7 @@ JDownloader 2. Elle ne cherche pas à reproduire l'interface Java ni ses
 milliers de réglages : son objectif est de trouver des liens, choisir les
 fichiers utiles, les télécharger et suivre la file.
 
-Version documentée : 0.10.48 (AppImage fournie : Grabber-0_10_48-x86_64.AppImage ; sources Python dans Grabber-0.10.48-sources.zip, package jd_adwaita seul, sans tests ni script de build).
+Version documentée : 0.11.2 (AppImage fournie : Grabber.AppImage ; sources Python dans grabber-0.11.2-sources.zip, package jd_adwaita seul, sans tests ni script de build).
 
 Ce que fait Grabber
 Interface et identité GNOME
@@ -214,8 +214,8 @@ configuration et le bouton de mise à jour natif puissent fonctionner.
 
 Lancement :
 
-chmod +x Grabber-0_10_48-x86_64.AppImage
-./Grabber-0_10_48-x86_64.AppImage
+chmod +x Grabber.AppImage
+./Grabber.AppImage
 Le fichier peut être déplacé : il n'y a pas de chemin enregistré dans le
 runtime et aucun nouveau fichier .desktop n'est généré automatiquement.
 
@@ -255,7 +255,7 @@ Exemple de fichier ~/.local/share/applications/grabber.desktop :
 [Desktop Entry]
 Name=Grabber
 Comment=Interface libadwaita minimale pour JDownloader
-Exec=/chemin/absolu/vers/Grabber-0_10_48-x86_64.AppImage
+Exec=/chemin/absolu/vers/Grabber.AppImage
 Icon=com.ogu.Grabber
 Terminal=false
 Type=Application
@@ -439,9 +439,9 @@ Nouvelle icône simplifiée : machine à pince orange avec symboles YouTube, vid
 Placer l’AppImage dans son emplacement définitif, fermer Grabber, puis exécuter une fois :
 
 ```fish
-chmod +x ./Grabber-0_10_48-x86_64.AppImage
-./Grabber-0_10_48-x86_64.AppImage --install-desktop
-./Grabber-0_10_48-x86_64.AppImage
+chmod +x ./Grabber.AppImage
+./Grabber.AppImage --install-desktop
+./Grabber.AppImage
 ```
 
 Cette commande explicite installe une icône persistante et le lanceur `com.ogu.Grabber.desktop` dans le profil utilisateur. Les anciens lanceurs Grabber sont sauvegardés puis actualisés pour conserver les favoris existants ; leurs doublons sont masqués du menu. Aucun privilège administrateur requis. Relancer la commande après avoir déplacé l’AppImage. Le démarrage normal ne crée pas de lanceur.

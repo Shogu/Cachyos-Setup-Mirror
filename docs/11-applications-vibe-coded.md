@@ -170,6 +170,9 @@ Le [README de Valise](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/03
 - [11.18 — Widget Topbar](#1118--widget-topbar)
 - [11.19 — Power Total](#1119--power-total)
 - [11.20 — UI Management](#1120--ui-management)
+- [11.42 — drag-n-tile-split](#1142--drag-n-tile-split)
+- [11.43 — Caffeine Idle Inhibitor](#1143--caffeine-idle-inhibitor)
+- [11.44 — Panel corners rounded](#1144--panel-corners-rounded)
 
 ## 01 — Multimédia
 
@@ -618,7 +621,7 @@ Une réservation d'adresse IP dans la box facilite les connexions répétées. L
 
 Frontend GTK4/libadwaita minimaliste pour JDownloader 2. Il permet de récupérer des liens, sélectionner les fichiers utiles, les ajouter à la file de téléchargement et suivre les téléchargements. L'AppImage embarque son propre Java et JDownloader. Une extension complémentaire pour Vivaldi envoie les URL au logiciel via le protocole `grabber://`.
 
-**AppImage fournie : `Grabber-0_10_48-x86_64.AppImage`** (version **0.10.48**). Le runtime est le runtime officiel AppImage **type 2**, compatible **FUSE 3**. Les sources Python (package `jd_adwaita/` seul) sont dans `Grabber-0.10.48-sources.zip`.
+**AppImage fournie : `Grabber.AppImage`** (version **0.11.2**). Le runtime est le runtime officiel AppImage **type 2**, compatible **FUSE 3**. Les sources Python (package `jd_adwaita/` seul) sont dans `grabber-0.11.2-sources.zip`.
 
 ![Interface de Grabber](../Ressources/screenshots/vibe-coded/grabber.png)
 
@@ -627,11 +630,11 @@ Frontend GTK4/libadwaita minimaliste pour JDownloader 2. Il permet de récupére
 Rendre l'AppImage exécutable, puis installer le lanceur GNOME et l'association de protocole :
 
 ```fish
-chmod +x ./Grabber-0_10_48-x86_64.AppImage
-./Grabber-0_10_48-x86_64.AppImage --install-desktop
+chmod +x ./Grabber.AppImage
+./Grabber.AppImage --install-desktop
 ```
 
-L'option `--install-desktop` doit être exécutée une fois depuis l'emplacement définitif de l'AppImage, et de nouveau si celle-ci est déplacée. Elle installe le lanceur utilisateur et permet notamment à l'extension Vivaldi de transmettre les URL à Grabber via `grabber://`. Pour un lancement manuel normal, utiliser ensuite `./Grabber-0_10_48-x86_64.AppImage`.
+L'option `--install-desktop` doit être exécutée une fois depuis l'emplacement définitif de l'AppImage, et de nouveau si celle-ci est déplacée. Elle installe le lanceur utilisateur et permet notamment à l'extension Vivaldi de transmettre les URL à Grabber via `grabber://`. Pour un lancement manuel normal, utiliser ensuite `./Grabber.AppImage`.
 
 Les données persistantes de JDownloader sont conservées dans `~/.local/share/jd-adwaita/jdownloader`.
 
@@ -1228,6 +1231,61 @@ Le but est de réduire le nombre d’extensions et les points de maintenance tou
 
 Archive : **`UI-Management-3.zip`**, UUID `ui-management@ogu`.
 
+### 11.42 — drag-n-tile-split
+
+Extension GNOME Shell maison, fork corrigé de **DragnTile** (Z-oops) pour **GNOME 50 et 51**. Dans la vue d'ensemble, glisser une fenêtre sur la moitié gauche, droite, haute ou basse d'une autre fenêtre les met côte à côte ; redimensionner l'une redimensionne l'autre, et déplacer, maximiser ou fermer l'une défait la paire.
+
+**Version : 1.1.0.** UUID : `drag-n-tile-split@localhost`. Archive fournie : `drag-n-tile-split@localhost.zip`.
+
+Fonctions principales :
+
+- **Fenêtres liées** — rappeler ou réduire une fenêtre de la paire fait de même avec l'autre ;
+- **Séparateur** — poignée entre les deux fenêtres quand la paire a le focus (réglage libre par glisser, fractions 1/2, 2/3 puis 1/3 par clic) ;
+- **Aperçu en direct** — la paire apparaît en vignette animée dans la vue d'ensemble.
+
+Le code est organisé en modules (`lib/`) : contrôleur de tiling, zones de dépôt, session d'appairage, séparateur, aperçu et utilitaires fenêtres.
+
+### Installation
+
+```fish
+gnome-extensions install --force drag-n-tile-split@localhost.zip
+```
+
+Sous Wayland, se déconnecter puis se reconnecter, puis activer l'extension. Voir le [README](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/drag-n-tile-split/README.md) pour les modules et le débogage.
+
+### 11.43 — Caffeine Idle Inhibitor
+
+Extension GNOME Shell maison, fork corrigé de **Caffeine** (eonpatapon) pour **GNOME 50 et 51**. Elle permet de désactiver l'économiseur d'écran et la mise en veille automatique. Correctifs apportés : appels D-Bus **asynchrones** (moins de blocage du Shell) et **moins d'écritures dconf**.
+
+**Version : 1.** UUID : `caffeine-idle-inhibitor@localhost`. Archive fournie : `caffeine-idle-inhibitor@localhost.zip`. Réglages accessibles via `org.gnome.shell.extensions.caffeine`.
+
+### Installation
+
+```fish
+gnome-extensions install --force caffeine-idle-inhibitor@localhost.zip
+```
+
+Sous Wayland, se déconnecter puis se reconnecter, puis activer l'extension. Voir le [README](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/caffeine-idle-inhibitor/README.md).
+
+### 11.44 — Panel corners rounded
+
+Extension GNOME Shell maison, fork corrigé de **Panel corners** (aunetx, GPL-3.0) pour **GNOME Shell 46 à 51**. Ajoute des coins arrondis noirs de 12 px sous la barre supérieure et aux angles des écrans, sans réglage.
+
+**Version : 2.** UUID : `panel-corners-rounded@ogu`. Archive fournie : `panel-corners-rounded@ogu.shell-extension.zip`.
+
+Différences par rapport à l'original :
+
+- coins créés **une seule fois** (pas de destruction/recréation à chaque changement de moniteur ou de zone de travail) ;
+- **aucune allocation hors de la scène** ;
+- **tous les signaux déconnectés** dans `disable()`.
+
+### Installation
+
+```fish
+gnome-extensions install -f panel-corners-rounded@ogu.shell-extension.zip
+```
+
+Sous Wayland, se déconnecter puis se reconnecter, puis activer l'extension. Voir le [README](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/panel-corners-rounded/README.md).
 
 
 ---
