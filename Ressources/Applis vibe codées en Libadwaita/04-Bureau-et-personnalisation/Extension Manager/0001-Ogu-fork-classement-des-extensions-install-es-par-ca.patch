@@ -163,7 +163,6 @@ index 0000000..e8d7ec5
 +    { "hotedge@jonathan.jdoda.ca",                "windows" },
 +    { "power-switching-manager@joseruibarros.com", "power" },
 +    { "auto-power-profile@dmy3k.github.io",       "power" },
-+    { "caffeine@patapon.info",                    "power" },
 +};
 +
 +typedef struct
