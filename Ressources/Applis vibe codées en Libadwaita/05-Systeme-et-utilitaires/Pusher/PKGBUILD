@@ -13,9 +13,11 @@ replaces=('pusher')
 source=('pusher-1.8.3-pusher.py' 'pusher-askpass' 'io.gitlab.shogu.Pusher.desktop'
         'io.gitlab.shogu.Pusher.svg' 'io.gitlab.shogu.Pusher-symbolic.svg'
         'gitlab-symbolic.svg')
-sha256sums=('a95368993695b34ad53abe6dad5f3eaf5dbe2ba6cc1aaacb9bf49ce677992cbb' 'SKIP' 'SKIP' 'SKIP'
-            '6360881d9b8fc55055d00b09af839b01e0256b5b5cce9171e746cb7f6d9c062f'
-            '6be84e83754a37e263aceb9de1947363ea947948a500faabb2c8e84521eb62de')
+sha256sums=('5f9fd1572dd7daf194fba6e4191f9b753e3302479e600d5b6aeb4cf87c9dd24e' 'a7bf4642b65e128adb388a400efe315980ff93bd9076c82a5e07f436f445235a'
+            '885beaa3f56305dacc751bc0318ac056970f24a2bd7007ef20ae3718b65e310b'
+            '218f70181ae5c2f451ec32f126a463e73b57e9baa7db04f617123697eca8437f'
+            '8015b252f1dd7fb021c9ba1498cf6368092eabc633b7122a8716870fc942d936'
+            'f77fe36e25a7fa9a63e3b026369d9aaf9d5020f8cdc4d75404bf886bc5630747')
 
 package() {
   install -Dm755 "$srcdir/pusher-1.8.3-pusher.py" "$pkgdir/usr/lib/pusher/pusher.py"

@@ -734,7 +734,7 @@ class Window(Adw.ApplicationWindow):
             pulled = 0
             if auto_pull and behind:
                 before = run_git(["rev-parse", "HEAD"], cwd=REPO_PATH).strip()
-                run_git(["pull", "--rebase", "--autostash"], cwd=REPO_PATH)
+                run_git(["pull", "--rebase", "--autostash", "origin", branch], cwd=REPO_PATH)
                 after = run_git(["rev-parse", "HEAD"], cwd=REPO_PATH).strip()
                 if after != before:
                     pulled = behind
@@ -1039,7 +1039,7 @@ class Window(Adw.ApplicationWindow):
                 run_git(["config", "user.name", GIT_NAME], cwd=REPO_PATH)
             run_git(["commit", "--message", message], cwd=REPO_PATH)
         try:
-            run_git(["pull", "--rebase", "--autostash"], cwd=REPO_PATH)
+            run_git(["pull", "--rebase", "--autostash", "origin", branch], cwd=REPO_PATH)
         except GitError:
             if operation_in_progress() == "rebase":
                 run_git(["rebase", "--abort"], cwd=REPO_PATH)
@@ -1082,7 +1082,7 @@ class Window(Adw.ApplicationWindow):
             raise GitError(OPERATION_MESSAGES.get(operation, "Opération Git en cours"))
         branch = current_branch()
         before = run_git(["rev-parse", "HEAD"], cwd=REPO_PATH).strip()
-        run_git(["pull", "--rebase", "--autostash"], cwd=REPO_PATH)
+        run_git(["pull", "--rebase", "--autostash", "origin", branch], cwd=REPO_PATH)
         after = run_git(["rev-parse", "HEAD"], cwd=REPO_PATH).strip()
         if before == after:
             return "Déjà à jour."

@@ -14,6 +14,10 @@ sudo pacman -U ./pusher-ogu-1.8.3-4-any.pkg.tar.zst
 
 ## Changelog
 
+### 1.8.3-4 — Pull explicite (robustesse sans upstream)
+
+Les trois `git pull` de Pusher (`do_push`, `do_pull` et la vérification auto-pull) invoquaient `git pull --rebase --autostash` sans remote ni branche explicites, ce qui échouait avec « There is no tracking information » lorsque le dépôt `~/Gitlab/CACHYOS-Setup` n'avait pas d'upstream configuré sur sa branche. Ils précisent désormais `origin <branche>` explicitement, comme le push, ce qui rend Pusher indépendant de l'upstream.
+
 ### 1.8.3-3 — Icône symbolique de l'application
 
 Pusher fournit désormais `io.gitlab.shogu.Pusher-symbolic.svg`, la version monochrome de son icône (tanuki GitLab), sur la même grille 16 px que ses autres icônes symboliques. Elle est utilisée par la barre supérieure GNOME, qui cherche `<icône de l'app>-symbolic` et retombait sinon sur l'icône générique `application-x-executable-symbolic`. Le dessin est un simple remplissage, sans masque ni contour, pour rester recolorable par le thème.
