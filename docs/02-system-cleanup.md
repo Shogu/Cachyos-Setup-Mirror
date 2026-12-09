@@ -378,6 +378,25 @@ if test (count $orphelins) -gt 0
 end
 ```
 
+### Paquets solitaires : recherche puis suppression
+
+Au-delà des orphelins, certains paquets sont des dépendances que plus rien ne requiert. Les lister sans rien supprimer (`--print`) :
+
+```
+pacman -Qdq | xargs pacman -Rsu --print
+```
+
+Les dépendances suivantes ont été vérifiées et peuvent être retirées :
+
+```
+sudo pacman -Rns ufw-extras systemd-resolvconf glib2-devel dbus-units
+```
+
+- `glib2-devel` : en-têtes de développement pour GLib — inutiles sans compilateur (`gcc` non installé).
+- `systemd-resolvconf` : fournisseur alternatif pour `resolv.conf` — `systemd-resolved` reste actif et `resolv.conf` est géré par NetworkManager.
+- `dbus-units` : méta-paquet vide (0 octet) — le paquet `dbus-broker-units` fournit le virtuel `dbus-units` requis par systemd.
+- `ufw-extras` : règles UFW pour Dropbox — `ufw` reste installé et fonctionnel.
+
 ## 2.3 — Conserver les firmwares nécessaires
 
 ```
