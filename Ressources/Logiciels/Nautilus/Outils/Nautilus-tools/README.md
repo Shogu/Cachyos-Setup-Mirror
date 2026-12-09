@@ -35,6 +35,12 @@ Nécessite Nautilus 47 ou plus récent (action `slot.open-location`).
 
 Nautilus n'expose pas d'API officielle pour modifier les lignes de sa sidebar : cette fonction parcourt donc l'arbre de widgets GTK interne. Une future version majeure peut nécessiter une adaptation.
 
+### Terminal (0.9)
+
+- **`cd` dans le terminal** : Nautilus suit et va dans le même dossier.
+- **Glisser-déposer** : un fichier déposé sur le terminal y insère son chemin, entre guillemets si besoin.
+- **Poignée du terminal** : un simple trait fin, comme ailleurs dans GNOME.
+
 Depuis la version 0.4.0, l'extension retouche aussi le menu du clic droit de Nautilus :
 
 - **Courriel…** est retiré.

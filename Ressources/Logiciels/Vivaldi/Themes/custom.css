@@ -1,9 +1,9 @@
-/* Supprime le bouton Maximiser, qui n'existe pas par défaut sur GNOME. */
+/* Supprime le bouton Maximiser, jugé incohérent dans ce thème. */
 button.window-maximize {
   display: none !important;
 }
 
-/* Police de type Adwaita. */
+/* Police de type Adwaita côté navigateur. */
 #browser.linux {
   font-family: sans-serif, system-ui;
 }
@@ -16,6 +16,13 @@ button.window-maximize {
 }
 
 
+
+
+
+
+
+
+
 /* Tous les onglets façon GNOME : arrondis aux quatre coins, sans liseré */
 .tab {
   border-radius: var(--radius, 6px) !important;
@@ -24,7 +31,7 @@ button.window-maximize {
   background-clip: padding-box !important;
 }
 
-/* « Queue » en bas de l'onglet actif masqué partout */
+/* « Queue » en bas de l'onglet actif : raccord avec la barre d'adresse, masqué partout */
 .tab.active::before,
 .tab.active::after {
   display: none !important;
@@ -48,4 +55,81 @@ button.window-maximize {
 .svg-tab-stack {
   display: none !important;
 }
+
+
+
+
+/* Boutons Réduire et Fermer façon GNOME / Nautilus : pastilles rondes, icônes Adwaita */
+button.window-minimize,
+button.window-close {
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  padding: 0 !important;
+  margin: auto 5px !important;
+  border-radius: 50% !important;
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+button.window-minimize:hover,
+button.window-close:hover {
+  background-color: rgba(255, 255, 255, 0.17) !important;
+}
+button.window-minimize:active,
+button.window-close:active {
+  background-color: rgba(255, 255, 255, 0.25) !important;
+}
+
+/* On cache les icônes fines de Vivaldi… */
+button.window-minimize svg,
+button.window-close svg {
+  display: none !important;
+}
+
+/* …et on dessine des icônes Adwaita, de la couleur du texte */
+button.window-minimize::before,
+button.window-close::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  background-color: currentColor;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+}
+button.window-minimize::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='4' y='10' width='8' height='2' rx='1'/%3E%3C/svg%3E");
+}
+button.window-close::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 4.5l7 7M11.5 4.5l-7 7' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/* Pas de fond rouge sur Fermer au survol (Vivaldi en met un) */
+button.window-close:hover {
+  color: inherit !important;
+}
+
+
+
+/* « Fermer la pile » : croix dans un carré arrondi au lieu de « >_ » */
+button[title*="Fermer la pile"] svg {
+  display: none !important;
+}
+button[title*="Fermer la pile"]::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  margin: auto;
+  background-color: currentColor;
+  -webkit-mask: no-repeat center / 16px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1.5' y='1.5' width='13' height='13' rx='3.5' fill='none' stroke='black' stroke-width='1.5'/%3E%3Cpath d='M5.5 5.5l5 5M10.5 5.5l-5 5' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+
+
+
+
+
+
+
 
