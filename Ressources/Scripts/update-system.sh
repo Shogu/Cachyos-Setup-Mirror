@@ -31,6 +31,7 @@
 # 2026-12-07 : cadres Adwaita, message /boot, recherches en parallèle (Pac-Man),
 #              paquets sensibles en tête, crochets pacman repliés, espace disque,
 #              .pacnew, durée, journal (10 derniers), verrou db.lck.
+# 2026-12-09 : tableau des dépôts complet (plus de « … et N autres paquets »).
 #
 # Ptyxis est lancé avec --standalone : le processus vit aussi longtemps que sa
 # fenêtre, donc ce wrappeur attend vraiment la fin de la mise à jour avant de
@@ -415,7 +416,7 @@ end
 
 # --- Dépôts : tableau ------------------------------------------
 # Paquets sensibles (noyau, tuned, systemd…) en tête et marqués ⚠, le reste par
-# taille décroissante ; version majeure qui change en orange.
+# taille décroissante, tous affichés ; version majeure qui change en orange.
 set -l total_bytes 0
 set -l kernel 0
 if test $std_count -gt 0
@@ -458,14 +459,7 @@ if test $std_count -gt 0
         set -a items (printf '%d|%012d|%s|%s → %s|%s|%s|%s|%s' $key $bytes $name $f[2] $f[4] "$size" "$repo" "$sens" "$major")
     end
     set -l all (printf '%s\n' $items | sort -t '|' -k1,1n -k2,2nr | string replace -r '^[^|]*\|[^|]*\|' '')
-    set -l shown $all
-    set -l more 0
-    if test (count $all) -gt 15
-        set shown $all[1..15]
-        set more (math (count $all) - 15)
-    end
-    set -l tbl (__table_lines $shown)
-    test $more -gt 0; and set -a tbl (__fg $DIM "… et $more autres paquets")
+    set -l tbl (__table_lines $all)
     set -l title '▤  Dépôts · '(__count $std_count paquet)' · '(__hrsize $total_bytes)' à télécharger'
     test $kernel -eq 1; and set title "$title · noyau inclus"
     __card $BLUE $title $tbl
