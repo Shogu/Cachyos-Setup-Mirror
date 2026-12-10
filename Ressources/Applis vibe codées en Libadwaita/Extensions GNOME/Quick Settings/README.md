@@ -1,6 +1,6 @@
 # Quick Settings
 
-**Version documentée : v30** (quick-settings@ogu), compatibilité visée GNOME 50/51.
+**Version documentée : v37** (quick-settings@ogu), compatibilité visée GNOME 50/51.
 
 Extension GNOME Shell qui regroupe les personnalisations de la barre supérieure et du panneau **Réglages rapides**. Elle reprend les fonctions de Focus & Boutons et de Battery Time Compact — Ogu.
 
@@ -74,6 +74,11 @@ orphelin (et la tuile repassée à l'état réel, sondée toutes les 30 s) que s
 aucun processus `update-system` n'est actif — une vraie transaction qui dure
 longtemps garde la tuile bleue.
 
+Depuis la v37, le script peut aussi écrire son avancement dans
+`$XDG_RUNTIME_DIR/update-system.progress` (3 lignes : fraction — ou `-` si
+inconnue — puis titre et détail) : l'anneau des transferts de la barre du haut
+le reflète alors avec l'icône du système. Voir [Anneau des transferts](#anneau-des-transferts).
+
 ### Fermer les applis
 
 Le premier clic demande confirmation (« Fermer N fenêtres ? »). Le second ferme chaque fenêtre comme si l'on cliquait sur sa croix : les applications peuvent donc demander l'enregistrement des documents non sauvegardés. Les applications à conserver se sélectionnent dans les préférences.
@@ -104,9 +109,11 @@ Dans le panneau Réglages rapides, le bouton batterie peut afficher la puissance
 
 ### Anneau des transferts
 
-Pendant une copie Fret, un téléchargement Grabber ou une synchronisation Dropbox, un anneau aux couleurs de l'accent GNOME affiche la progression en pourcentage.
+Pendant une copie Fret, un téléchargement Grabber, une synchronisation Dropbox ou une mise à jour du système, un anneau aux couleurs de l'accent GNOME affiche la progression en pourcentage.
 
 Un clic ouvre le détail du transfert par application. L'indicateur disparaît à la fin du transfert ou lorsque l'application concernée est fermée.
+
+**Progression de la mise à jour (v37)** : pendant l'exécution du script de mise à jour, l'anneau reflète l'avancement de l'installation et prend l'icône du système. Le script écrit son avancement (3 lignes : fraction, ou `-` si inconnue, puis titre et détail) dans `$XDG_RUNTIME_DIR/update-system.progress` ; l'anneau est alimenté seulement tant que le script vit. Voir [Upgrade](#upgrade).
 
 ## Préférences
 
