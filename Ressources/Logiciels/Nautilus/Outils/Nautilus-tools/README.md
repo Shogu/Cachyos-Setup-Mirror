@@ -41,6 +41,13 @@ Nautilus n'expose pas d'API officielle pour modifier les lignes de sa sidebar : 
 - **Glisser-déposer** : un fichier déposé sur le terminal y insère son chemin, entre guillemets si besoin.
 - **Poignée du terminal** : un simple trait fin, comme ailleurs dans GNOME.
 
+### Vue divisée (0.10)
+
+- **Bouton** (ou **F3**) à côté du Terminal : ajoute un second panneau Nautilus à droite (ou le ferme).
+- **Panneau actif** : celui qu'on clique. La barre d'en-tête, la recherche, les raccourcis (Alt+↑, Ctrl+A…) et le terminal le suivent.
+- **Glisser-déposer** entre les deux panneaux pour déplacer ou copier.
+- **Ctrl+W** dans le second panneau le ferme (et pas l'onglet).
+
 Depuis la version 0.4.0, l'extension retouche aussi le menu du clic droit de Nautilus :
 
 - **Courriel…** est retiré.
