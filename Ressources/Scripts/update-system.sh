@@ -32,6 +32,8 @@
 #              paquets sensibles en tête, crochets pacman repliés, espace disque,
 #              .pacnew, durée, journal (10 derniers), verrou db.lck.
 # 2026-12-09 : tableau des dépôts complet (plus de « … et N autres paquets »).
+# 2026-12-10 : avancement écrit dans $XDG_RUNTIME_DIR/update-system.progress (fraction,
+#              titre, détail) pour l'anneau des transferts de l'extension Quick Settings.
 #
 # Ptyxis est lancé avec --standalone : le processus vit aussi longtemps que sa
 # fenêtre, donc ce wrappeur attend vraiment la fin de la mise à jour avant de
@@ -40,6 +42,7 @@
 set -euo pipefail
 
 flag="${XDG_RUNTIME_DIR:-/tmp}/update-system.running"
+progress="${XDG_RUNTIME_DIR:-/tmp}/update-system.progress"
 
 # Déjà lancé : on ne touche surtout pas au témoin de l'instance en cours.
 if [ -f "$flag" ] && kill -0 "$(cat "$flag")" 2>/dev/null; then
@@ -50,7 +53,7 @@ fi
 self="$(mktemp "${TMPDIR:-/tmp}/update-system.XXXXXX.fish")"
 
 cleanup() {
-    rm -f -- "$flag" "$self" 2>/dev/null || true
+    rm -f -- "$flag" "$progress" "$progress.tmp" "$self" 2>/dev/null || true
 }
 trap cleanup EXIT
 trap 'exit 130' INT
@@ -64,9 +67,18 @@ cat > "$self" <<'FISH'
 # ---------------------------------------------------------------
 set -g self (status filename)
 set -g flag $argv[1]
+set -g progress_file (set -q XDG_RUNTIME_DIR; and echo $XDG_RUNTIME_DIR; or echo /tmp)/update-system.progress
 
 function __u_cleanup --on-event fish_exit
-    rm -f -- $flag $self 2>/dev/null
+    rm -f -- $flag $progress_file $progress_file.tmp $self 2>/dev/null
+end
+
+# Avancement pour l'anneau des transferts de Quick Settings : fraction (0-1, ou « - » si
+# inconnue), titre, détail. Écrit puis renommé d'un coup : l'extension ne lit jamais un
+# fichier à moitié écrit.
+function __progress -a fraction title detail
+    printf '%s\n%s\n%s\n' $fraction $title "$detail" >$progress_file.tmp
+    and mv -f -- $progress_file.tmp $progress_file
 end
 
 # Palette Adwaita (lisible sur fond sombre comme clair).
@@ -570,7 +582,18 @@ if test $std_count -gt 0
     # du cadre, retire la liste et les tailles natives (déjà dans le tableau),
     # regroupe les crochets sous leur titre et colore erreurs et avertissements.
     sudo pacman -Syu --noconfirm --color=always 2>&1 | tee -a $log_file | perl -ne '
-        BEGIN { $bar = "  \e[38;2;28;113;216m│\e[0m "; }
+        sub progress {
+            my ($f, $t, $d) = @_;
+            open(my $fh, ">", "$pf.tmp") or return;
+            print $fh "$f\n$t\n$d\n";
+            close $fh;
+            rename("$pf.tmp", $pf);
+        }
+        BEGIN {
+            $bar = "  \e[38;2;28;113;216m│\e[0m ";
+            $pf = ($ENV{XDG_RUNTIME_DIR} || "/tmp") . "/update-system.progress";
+            progress("-", "Préparation", "");
+        }
         sub flush_hook {
             return unless defined $desc;
             my $text = join("", @buf);
@@ -602,11 +625,21 @@ if test $std_count -gt 0
             my $t = $1;
             $hooks = ($t =~ /(crochets|hooks)/i) ? 1 : 0;
             if ($hooks) {
+                ($t =~ /post/i) ? progress("1", "Finalisation", "") : progress("-", "Préparation", "");
+            } elsif ($t =~ /(récupération|retrieving)/i) {
+                progress("-", "Téléchargement", "");
+            } elsif ($t =~ /(traitement|processing)/i) {
+                progress("0", "Installation", "");
+            }
+            if ($hooks) {
                 $t = ($t =~ /post/i) ? "Crochets pacman · après l’installation" : "Crochets pacman · avant l’installation";
             }
             print "$bar\n" if $n++;
             print "$bar\e[1;38;2;98;160;234m●  $t\e[0m\n";
             next;
+        }
+        if (!$hooks && $plain =~ /^\s*\(\s*(\d+)\s*\/\s*(\d+)\)\s+(?:mise à niveau|installation|réinstallation|suppression|rétrogradation|upgrading|installing|reinstalling|removing|downgrading)\s+(?:de\s+|of\s+)?(\S+)/i) {
+            progress(sprintf("%.4f", $1 / $2), "Installation", $3);
         }
         if ($hooks) {
             if ($plain =~ /^\(\s*\d+\/\s*\d+\)\s+(.*)$/) { flush_hook(); $desc = $1; next; }
@@ -629,6 +662,7 @@ end
 if test $aur_count -gt 0
     # Sortie de pamac laissée telle quelle (barres de progression) : le cadre
     # n'a que ses bords haut et bas.
+    __progress - 'AUR' ''
     __open $ORANGE '▼  Installation · AUR'
     pamac upgrade --aur --no-confirm
     set -l pst $status
