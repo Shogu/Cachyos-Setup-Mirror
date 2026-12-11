@@ -38,8 +38,10 @@ sudo findmnt --verify
 Et activer NoCOW avec :
 
 ```
-sudo chattr -R +C /home/ogu/Musique /home/ogu/Vidéos /home/ogu/Téléchargements ~/.cache /var/cache/pacman/pkg /var/cache/man /var/tmp /var/log/journal /var/abs ~/.local/share/Trash
+sudo chattr -R +C /home/ogu/Musique /home/ogu/Vidéos /home/ogu/Téléchargements /var/cache/pacman/pkg /var/cache/man /var/tmp /var/log/journal
 ```
+
+Note : `+C` ne s'applique qu'aux **fichiers vides et aux créations futures** — les fichiers existants déjà remplis sont ignorés silencieusement (les réécrire ou les recréer est nécessaire pour les passer en nocow ; inutile pour de la média stockée une seule fois). `nocow` et `compress` s'excluent mutuellement : un fichier `+C` n'est jamais compressé, même si la ligne de montage indique `compress=zstd:1`. On évite donc les dossiers fortement compressibles écrits une seule fois (`~/.cache` : caches Rust/Go/npm très compressibles) et ceux sans écriture en place (corbeille : simples déplacements).
 
 `daemon-reload` recharge les unités générées depuis fstab ; il ne remonte pas les partitions. Les options effectives se vérifient avec :
 
