@@ -30,19 +30,44 @@ systemctl reboot
 
 ### Associer les profils aux schedulers
 
-Modifier directement les profils installés sous `/usr/lib/tuned/profiles`. Elle est conservée ici : **les mises à jour peuvent remplacer ces modifications**. Des profils locaux sous `/etc/tuned` constitueraient une meilleure option.
+Ne pas éditer les profils installés sous `/usr/lib/tuned/profiles` : `tuned-cachy` les réécrit à chaque mise à jour (et livre notamment `cachyos-common` avec `elevator=kyber`, voir [5.5](#55--sélectionner-adios-avec-udev-et-tuned)). Utiliser des **copies locales** sous `/etc/tuned/profiles`, qui priment sur `/usr/lib` et survivent aux mises à jour.
 
-Ouvrir les profils, en vérifiant d'abord leurs noms sur la version installée :
+**Mapping retenu** (le mode GNOME choisit le profil TuneD via tuned-ppd, le plugin `[scx]` choisit le scheduler et son mode) :
+
+| Mode GNOME | Profil TuneD | Scheduler | Flag réel appliqué |
+|---|---|---|---|
+| Économie d'énergie | `cachyos-powersave` | `scx_lavd`, `mode=powersave` | `scx_lavd --powersave` |
+| Équilibré | `cachyos-desktop` (secteur) et `cachyos-balanced-battery` (batterie) | `scx_bpfland`, `mode=auto` | `scx_bpfland` (auto) |
+| Performances | `cachyos-gaming` | `scx_lavd`, `mode=gaming` | `scx_lavd --performance` |
+
+Créer les copies locales complètes (le `cachyos-common` compris, nécessaire pour ADIOS) :
 
 ```fish
-ls /usr/lib/tuned/profiles
-sudoedit /usr/lib/tuned/profiles/cachyos-gaming/tuned.conf
-sudoedit /usr/lib/tuned/profiles/cachyos-desktop/tuned.conf
-sudoedit /usr/lib/tuned/profiles/cachyos-balanced-battery/tuned.conf
-sudoedit /usr/lib/tuned/profiles/cachyos-powersave/tuned.conf
+sudo mkdir -p /etc/tuned/profiles
+for p in cachyos-gaming cachyos-desktop cachyos-balanced-battery cachyos-powersave cachyos-common
+    sudo cp -r /usr/lib/tuned/profiles/$p /etc/tuned/profiles/
+end
 ```
 
-Dans **cachyos-gaming**, ajouter ou décommenter :
+Régler ensuite la section `[scx]` de chaque copie locale :
+
+- **Économie d'énergie** — `cachyos-powersave` : `scx_lavd` en mode `powersave`
+
+```ini
+[scx]
+scheduler=scx_lavd
+mode=powersave
+```
+
+- **Équilibré** — `cachyos-desktop` et `cachyos-balanced-battery` : `scx_bpfland` en mode `auto`
+
+```ini
+[scx]
+scheduler=scx_bpfland
+mode=auto
+```
+
+- **Performances** — `cachyos-gaming` : `scx_lavd` en mode `gaming` (c'est aussi le mode `--performance` de lavd)
 
 ```ini
 [scx]
@@ -50,36 +75,18 @@ scheduler=scx_lavd
 mode=gaming
 ```
 
-Dans **cachyos-desktop** :
 
-```ini
-[scx]
-scheduler=scx_pandemonium
-# mode=auto
-```
-
-Dans **cachyos-balanced-battery** :
-
-```ini
-[scx]
-scheduler=scx_pandemonium
-# mode=auto
-```
-
-Dans **cachyos-powersave** :
-
-```ini
-[scx]
-scheduler=scx_cosmos
-mode=powersave
-```
-
-
-Changer de profil avec le bouton GNOME, puis vérifier :
+Changer de profil avec le bouton GNOME (ou `powerprofilesctl set <mode>`), puis vérifier :
 
 ```fish
 scxctl get
 ```
+
+Résultats attendus selon le mode GNOME :
+
+- **Économie d'énergie** : `running Lavd in PowerSave mode` (`scx_lavd --powersave`)
+- **Équilibré** : `running Bpfland in Auto mode` (`scx_bpfland`, mode auto)
+- **Performances** : `running Lavd in Gaming mode` (`scx_lavd --performance`)
 
 Ou utiliser la fonction personnelle du fichier Fish :
 
@@ -103,10 +110,10 @@ L’objectif ici est de conserver le profil d’économie d’énergie, mais de 
 
 ## 1. Modifier le profil TuneD
 
-Ouvrir :
+Ouvrir la copie locale (voir plus haut : la copie a été créée depuis la version déjà éditée, `boost=1` y est donc déjà présent ; après restauration du paquet, la valeur vierge est `boost=0`) :
 
 ```fish
-sudo nano /usr/lib/tuned/profiles/cachyos-powersave/tuned.conf
+sudo nano /etc/tuned/profiles/cachyos-powersave/tuned.conf
 ```
 
 Dans la section :
@@ -186,12 +193,10 @@ policy1 boost=1 max=3506494 amd_max=3506494 epp=power
 
 ## 4. Vérification rapide après une mise à jour
 
-Une mise à jour du paquet TuneD/CachyOS peut écraser cette modification dans `/usr/lib`.
-
-Pour vérifier rapidement :
+Une mise à jour du paquet TuneD/CachyOS peut écraser les profils dans `/usr/lib` ; la copie locale, elle, survit. Pour vérifier rapidement que le boost est conservé (copie locale) :
 
 ```fish
-grep -n '^boost=' /usr/lib/tuned/profiles/cachyos-powersave/tuned.conf
+grep -n '^boost=' /etc/tuned/profiles/cachyos-powersave/tuned.conf
 ```
 
 La valeur attendue est :
@@ -199,6 +204,8 @@ La valeur attendue est :
 ```text
 boost=1
 ```
+
+(`/usr/lib` contient la valeur vierge `boost=0`, sans effet : la copie locale de `/etc/tuned/profiles` prime.)
 
 ## 5.3 — Ananicy-cpp : contournement du plantage du paquet officiel
 
@@ -334,19 +341,20 @@ sudo udevadm control --reload-rules
 sudo udevadm trigger
 ```
 
-TuneD peut rétablir Kyber après l'application de la règle udev. Il faut donc également aligner son profil :
+TuneD peut rétablir Kyber après l'application de la règle udev : le paquet `tuned-cachy` livre `cachyos-common` avec `elevator=kyber` dans `[disk-nvme]`, et réécrit `/usr/lib/tuned/profiles` à chaque mise à jour. L'alignement durable passe par la copie locale (créée dans [5.1](#51--coordonner-tuned-les-profils-énergétiques-et-scx)), qui prime sur `/usr/lib` :
 
 ```fish
-sudoedit /usr/lib/tuned/profiles/cachyos-common/tuned.conf
+sudoedit /etc/tuned/profiles/cachyos-common/tuned.conf
 ```
 
-Dans la section disque concernée, régler :
+Dans la section disque NVMe, régler :
 
 ```ini
+[disk-nvme]
 elevator=adios
 ```
 
-!! Vérifier le réglage après une mise à jour de TuneD.
+La copie locale survit aux mises à jour de TuneD ; `/usr/lib/tuned/profiles` est laissé à l'état vierge du paquet et n'est plus édité. Sur cette machine, la règle udev réellement en place est réduite à la ligne NVMe (`nvme[0-9]n1`) ; le bloc complet ci-dessus s'applique au cas général.
 
 Contrôler les ordonnanceurs proposés et celui entre crochets, actuellement actif :
 

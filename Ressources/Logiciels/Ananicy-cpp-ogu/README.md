@@ -4,7 +4,7 @@
 
 ## Le problème contourné
 
-Sur cette machine (ASUS Zenbook 14 OLED, CachyOS, noyau 7.3.4-cachyos, ordonnanceur sched_ext `scx_pandemonium`), `ananicy-cpp 1.2.0-1.1` plante au démarrage, juste après « Doing a full scan » :
+Sur cette machine (ASUS Zenbook 14 OLED, CachyOS, noyau 7.3.8-cachyos, ordonnanceur sched_ext `scx_bpfland` en mode Équilibré, `scx_lavd` en Économie/Performances, voir `docs/05-performance-tuning.md` §5.1), `ananicy-cpp 1.2.0-1.1` plante au démarrage, juste après « Doing a full scan » :
 
 ```text
 kernel: ananicy-cpp[46191]: segfault at 10 ip … error 4 in ananicy-cpp[668b6,…]
