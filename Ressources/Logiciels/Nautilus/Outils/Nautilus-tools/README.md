@@ -47,6 +47,7 @@ Nautilus n'expose pas d'API officielle pour modifier les lignes de sa sidebar : 
 - **Panneau actif** : celui qu'on clique. La barre d'en-tête, la recherche, les raccourcis (Alt+↑, Ctrl+A…) et le terminal le suivent.
 - **Glisser-déposer** entre les deux panneaux pour déplacer ou copier.
 - **Ctrl+W** dans le second panneau le ferme (et pas l'onglet).
+- **Clic droit** « Déplacer vers… » / « Copier vers… » : envoie la sélection dans le dossier de l'autre panneau (vue divisée ouverte seulement).
 
 Depuis la version 0.4.0, l'extension retouche aussi le menu du clic droit de Nautilus :
 
