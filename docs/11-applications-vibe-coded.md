@@ -568,14 +568,14 @@ Le guide complet `docs/GUIDE.md` est fourni avec les sources et couvre les fonct
 
 Gestionnaire de fichiers GTK4/libadwaita à deux panneaux, inspiré de Nautilus. Chaque panneau peut afficher un emplacement local ou une URI GVfs telle que FTP, SFTP ou SMB. Les transferts sont effectués directement entre les deux panneaux.
 
-**Paquet fourni : `fret-0.2.0-38-any.pkg.tar.zst`.**
+**Paquet fourni : `fret-0.2.0-42-any.pkg.tar.zst`.**
 
 ![Interface de Fret](../Ressources/screenshots/vibe-coded/fret.png)
 
 ### Installation
 
 ```fish
-sudo pacman -U ./fret-0.2.0-38-any.pkg.tar.zst
+sudo pacman -U ./fret-0.2.0-42-any.pkg.tar.zst
 ```
 
 
@@ -621,7 +621,7 @@ Une réservation d'adresse IP dans la box facilite les connexions répétées. L
 
 Frontend GTK4/libadwaita minimaliste pour JDownloader 2. Il permet de récupérer des liens, sélectionner les fichiers utiles, les ajouter à la file de téléchargement et suivre les téléchargements. L'AppImage embarque son propre Java et JDownloader. Une extension complémentaire pour Vivaldi envoie les URL au logiciel via le protocole `grabber://`.
 
-**AppImage fournie : `Grabber.AppImage`** (version **0.11.2**). Le runtime est le runtime officiel AppImage **type 2**, compatible **FUSE 3**. Les sources Python (package `jd_adwaita/` seul) sont dans `grabber-0.11.2-sources.zip`.
+**AppImage fournie : `Grabber.AppImage`** (version **0.11.6**). Le runtime est le runtime officiel AppImage **type 2**, compatible **FUSE 3**. Les sources Python (package `jd_adwaita/` seul) sont dans `grabber-0.11.6-sources.zip`.
 
 ![Interface de Grabber](../Ressources/screenshots/vibe-coded/grabber.png)
 

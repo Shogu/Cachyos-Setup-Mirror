@@ -34,6 +34,10 @@
 # 2026-12-09 : tableau des dépôts complet (plus de « … et N autres paquets »).
 # 2026-12-10 : avancement écrit dans $XDG_RUNTIME_DIR/update-system.progress (fraction,
 #              titre, détail) pour l'anneau des transferts de l'extension Quick Settings.
+# 2026-12-12 : Pac-Man animé pendant « Récupération des paquets » (le filtre lit désormais la
+#              sortie de pacman en continu, par blocs, au lieu de ligne par ligne).
+#              Barres Pac-Man : recherche (estimation + coches), téléchargement (avancement réel
+#              mesuré dans le cache de pacman), installation (paquet n sur N).
 #
 # Ptyxis est lancé avec --standalone : le processus vit aussi longtemps que sa
 # fenêtre, donc ce wrappeur attend vraiment la fin de la mise à jour avant de
@@ -43,6 +47,7 @@ set -euo pipefail
 
 flag="${XDG_RUNTIME_DIR:-/tmp}/update-system.running"
 progress="${XDG_RUNTIME_DIR:-/tmp}/update-system.progress"
+pkgs="${XDG_RUNTIME_DIR:-/tmp}/update-system.pkgs"
 
 # Déjà lancé : on ne touche surtout pas au témoin de l'instance en cours.
 if [ -f "$flag" ] && kill -0 "$(cat "$flag")" 2>/dev/null; then
@@ -53,7 +58,7 @@ fi
 self="$(mktemp "${TMPDIR:-/tmp}/update-system.XXXXXX.fish")"
 
 cleanup() {
-    rm -f -- "$flag" "$progress" "$progress.tmp" "$self" 2>/dev/null || true
+    rm -f -- "$flag" "$progress" "$progress.tmp" "$pkgs" "$self" 2>/dev/null || true
 }
 trap cleanup EXIT
 trap 'exit 130' INT
@@ -68,9 +73,13 @@ cat > "$self" <<'FISH'
 set -g self (status filename)
 set -g flag $argv[1]
 set -g progress_file (set -q XDG_RUNTIME_DIR; and echo $XDG_RUNTIME_DIR; or echo /tmp)/update-system.progress
+# Liste « fichier|octets » des paquets à télécharger (lue par le filtre pour mesurer l'avancement
+# réel dans le cache de pacman) et premier dossier de cache.
+set -g pkgs_file (set -q XDG_RUNTIME_DIR; and echo $XDG_RUNTIME_DIR; or echo /tmp)/update-system.pkgs
+set -g cache_dir (pacman-conf CacheDir 2>/dev/null | head -n 1)
 
 function __u_cleanup --on-event fish_exit
-    rm -f -- $flag $progress_file $progress_file.tmp $self 2>/dev/null
+    rm -f -- $flag $progress_file $progress_file.tmp $pkgs_file $self 2>/dev/null
 end
 
 # Avancement pour l'anneau des transferts de Quick Settings : fraction (0-1, ou « - » si
@@ -87,7 +96,7 @@ set -g GREEN 2ec27e
 set -g ORANGE e66100
 set -g RED e01b24
 set -g PURPLE c061cb
-set -g DIM 77767b
+set -g DIM 9a9996
 
 # Largeur des cadres : celle de la fenêtre, bornée.
 set -q COLUMNS; or set COLUMNS 80
@@ -98,7 +107,7 @@ set -g __W (math "min(max($COLUMNS - 6, 60), 110)")
 # bord haut, une ligne vide entre les cadres.
 
 function __fg -a color text
-    set_color $color
+    set_color --bold $color
     printf '%s' $text
     set_color normal
 end
@@ -173,7 +182,7 @@ end
 
 function __close
     echo
-    read -P (set_color $DIM)'  Appuie sur Entrée pour fermer'(set_color normal) __ignored
+    read -P (set_color --bold $DIM)'  Appuie sur Entrée pour fermer'(set_color normal) __ignored
 end
 
 # « 1 paquet », « 12 paquets ».
@@ -267,36 +276,52 @@ function __table_lines
     end
 end
 
-# Pac-Man (clin d'œil à ILoveCandy) qui mange les points tant qu'un des
-# processus en arrière-plan tourne. Usage : __spin_pids libellé pid…
-function __spin_pids -a label
-    set -e argv[1]
-    set -l width 14
-    set -l p 0
+# Pac-Man (clin d'œil à ILoveCandy) pendant la recherche des mises à jour. Position = estimation
+# calée sur la durée de la dernière recherche (~), jamais en avance sur la prochaine tâche
+# terminée et jamais en arrière ; les tâches terminées se cochent. Usage : __search_bar secondes
+# (globaux : __sp_pids, __sp_names). Écrit la durée mesurée dans $__sp_elapsed.
+function __search_bar -a expected
+    set -l n (count $__sp_pids)
+    set -l width 20
+    set -l t0 (date +%s.%N)
+    set -l prev 0
+    set -l frame 0
+    printf '\e[?25l'
     while true
-        set -l alive 0
-        for pid in $argv
-            kill -0 $pid 2>/dev/null; and set alive 1
+        set -l done 0
+        set -l tags
+        for i in (seq $n)
+            if kill -0 $__sp_pids[$i] 2>/dev/null
+                set -a tags (__fg $DIM "$__sp_names[$i] …")
+            else
+                set done (math $done + 1)
+                set -a tags (__fg $GREEN "$__sp_names[$i] ✔")
+            end
         end
-        test $alive -eq 0; and break
-        set -l left (string repeat -n $p '  ')
-        set -l right (string repeat -n (math $width - $p - 1) ' o')
+        set -l el (math (date +%s.%N) - $t0)
+        set -l lo (math "$done / $n")
+        set -l hi 1
+        test $done -lt $n; and set hi (math "($done + 1) / $n - 0.03")
+        set -l pos (math "min(max($el / $expected, $lo), max($hi, $lo))")
+        test $done -ge $n; and set pos 1
+        set pos (math "max($pos, $prev)")
+        set prev $pos
+        set -l idx (math --scale=0 "round($pos * ($width - 1))")
         set -l mouth ' C'
-        test (math $p % 2) -eq 1; and set mouth ' c'
-        printf '\r  '
-        set_color $DIM
-        printf '[%s' $left
-        set_color --bold f5c211
-        printf '%s' $mouth
-        set_color normal
-        set_color $DIM
-        printf '%s ]' $right
-        set_color normal
-        printf '  %s' $label
-        set p (math "($p + 1) % $width")
-        sleep 0.12
+        test (math $frame % 2) -eq 1; and set mouth ' c'
+        # Image construite d'abord, puis écrite d'un seul coup : \r + texte + effacement de fin de
+        # ligne (et non « effacer puis écrire », qui fait clignoter toute la ligne).
+        set -l left (string repeat -n $idx '  ')
+        set -l right (string repeat -n (math $width - $idx - 1) ' o')
+        printf '\r  %s[%s%s%s%s%s ] ~%s  %s\e[K' (set_color --bold $DIM) "$left" (set_color --bold f5c211) "$mouth" (set_color normal)(set_color --bold $DIM) "$right" (set_color normal) (string join (__fg $DIM ' · ') $tags)
+        if test $done -ge $n
+            set -g __sp_elapsed $el
+            break
+        end
+        set frame (math $frame + 1)
+        sleep 0.1
     end
-    printf '\r\e[2K'
+    printf '\r\e[K\e[?25h'
 end
 
 # --- En-tête ---------------------------------------------------
@@ -307,7 +332,7 @@ set_color --bold --background 3584e4 ffffff
 printf ' ▲  Mise à jour du système '
 set_color normal
 echo
-set_color $DIM
+set_color --bold $DIM
 printf '  %s\n' (date +'%A %-d %B %Y · %H:%M')
 set_color normal
 
@@ -338,14 +363,27 @@ set -l feed_out (mktemp)
 # Vrais processus (sh -c) : un bloc fish « begin … end & » ne tourne pas en
 # arrière-plan dans un script.
 sh -c 'checkupdates >"$1" 2>"$2"; echo $? >"$3"' sh $cu_out $cu_err $cu_st &
-set -l pids $last_pid
+set -g __sp_pids $last_pid
+set -g __sp_names dépôts
 sh -c 'pamac checkupdates --aur -q >"$1" 2>/dev/null; echo $? >"$2"' sh $au_out $au_st &
-set -a pids $last_pid
+set -a __sp_pids $last_pid
+set -a __sp_names AUR
 if command -q curl
     curl -s --max-time 10 https://archlinux.org/feeds/news/ >$feed_out &
-    set -a pids $last_pid
+    set -a __sp_pids $last_pid
+    set -a __sp_names actualités
 end
-__spin_pids 'Recherche des mises à jour…' $pids
+# Durée de la dernière recherche (secondes), bornée ; sert à caler Pac-Man.
+set -l sd (set -q XDG_STATE_HOME; and echo $XDG_STATE_HOME; or echo $HOME/.local/state)/update-system
+set -l expected 6
+if test -r $sd/search-duration
+    set -l saved (head -n 1 $sd/search-duration)
+    string match -qr '^[0-9]+(\.[0-9]+)?$' -- $saved; and set expected $saved
+end
+set expected (math "min(max($expected, 2), 60)")
+__search_bar $expected
+mkdir -p $sd
+printf '%s\n' (math -s2 "($expected + $__sp_elapsed) / 2") >$sd/search-duration
 
 set -l st (cat $cu_st)
 set -l std_upd (cat $cu_out)
@@ -437,6 +475,7 @@ if test $std_count -gt 0
     set -l cu_db (set -q TMPDIR; and string length -q -- "$TMPDIR"; and echo "$TMPDIR"; or echo /tmp)"/checkup-db-"(id -u)
     set -l info_lines
     test -d "$cu_db"; and set info_lines (pacman --dbpath "$cu_db" -S -u -p --print-format '%n|%s|%r' 2>/dev/null)
+    test -d "$cu_db"; and pacman --dbpath "$cu_db" -S -u -p --print-format '%f|%s' 2>/dev/null >$pkgs_file
     set -l sensitive '^(linux|linux-(cachyos|lts|zen)[^ ]*|tuned[^ ]*|systemd[^ ]*|glibc|mesa|nvidia[^ ]*|limine[^ ]*|mkinitcpio[^ ]*|pacman|gnome-shell|mutter)$'
     set -l items
     for l in $std_upd
@@ -533,7 +572,7 @@ printf '  '
 __fg $DIM (string join ' · ' $parts)
 echo
 echo
-read -l -P (set_color --bold)'  Lancer la mise à jour ? '(set_color normal)(set_color $DIM)'[O/n] '(set_color normal) rep
+read -l -P (set_color --bold)'  Lancer la mise à jour ? '(set_color normal)(set_color --bold $DIM)'[O/n] '(set_color normal) rep
 if string match -qir '^(n|non|no)$' -- $rep
     __note $DIM '–' 'Mise à jour annulée' 'Aucun mot de passe n’a été demandé.'
     __close
@@ -581,7 +620,7 @@ if test $std_count -gt 0
     # défaut et s'arrête : l'échec est signalé. Le filtre trace le bord gauche
     # du cadre, retire la liste et les tailles natives (déjà dans le tableau),
     # regroupe les crochets sous leur titre et colore erreurs et avertissements.
-    sudo pacman -Syu --noconfirm --color=always 2>&1 | tee -a $log_file | perl -ne '
+    sudo pacman -Syu --noconfirm --color=always 2>&1 | tee -a $log_file | env UPD_PKGS=$pkgs_file UPD_CACHE=$cache_dir perl -e '
         sub progress {
             my ($f, $t, $d) = @_;
             open(my $fh, ">", "$pf.tmp") or return;
@@ -593,24 +632,39 @@ if test $std_count -gt 0
             $bar = "  \e[38;2;28;113;216m│\e[0m ";
             $pf = ($ENV{XDG_RUNTIME_DIR} || "/tmp") . "/update-system.progress";
             progress("-", "Préparation", "");
+            $cache = $ENV{UPD_CACHE} || "";
+            $cache =~ s{/+$}{};
+            if ($cache ne "" && $ENV{UPD_PKGS} && open(my $lf, "<", $ENV{UPD_PKGS})) {
+                while (my $l = <$lf>) {
+                    chomp $l;
+                    my ($fn, $sz) = split(/\|/, $l);
+                    push @pkgs, [$fn, $sz] if $fn && $sz;
+                }
+                close $lf;
+            }
         }
         sub flush_hook {
             return unless defined $desc;
             my $text = join("", @buf);
             if ($desc =~ /sensibles/i) {
-                print "$bar\e[2m▸\e[0m $desc\n";
+                print "$bar\e[1;38;2;154;153;150m▸\e[0m $desc\n";
                 print "$bar   $_" for @buf;
             } elsif ($text =~ /(erreur|error|échec|fail|avertissement|warning)/i) {
                 print "$bar\e[1;31m▸ $desc ✖\e[0m\n";
                 print "$bar   $_" for @buf;
             } else {
-                print "$bar\e[2m▸ $desc\e[0m \e[32m✔\e[0m\n";
+                print "$bar\e[1;38;2;154;153;150m▸ $desc\e[0m \e[32m✔\e[0m\n";
             }
             undef $desc;
             @buf = ();
         }
         END { flush_hook(); }
+        # Une ligne de pacman. Les « next » quittent le bloc nu : ils jouent le rôle de « return ».
+        sub handle {
+        local $_ = shift;
+        {
         my $plain = $_ =~ s/\e\[[0-9;]*m//gr;
+        stop_anim() if $anim && $amode eq "dl" && $plain =~ /^\s*\(\s*\d+\s*\/\s*\d+\)/;
         if ($skip) {
             $skip = 0 if $plain =~ /^\s*$/;
             next;
@@ -624,6 +678,11 @@ if test $std_count -gt 0
             flush_hook();
             my $t = $1;
             $hooks = ($t =~ /(crochets|hooks)/i) ? 1 : 0;
+            stop_anim();
+            if (!$hooks) {
+                if ($t =~ /(récupération|retrieving)/i) { start_anim("dl"); }
+                elsif ($t =~ /(traitement|processing)/i) { start_anim("inst"); }
+            }
             if ($hooks) {
                 ($t =~ /post/i) ? progress("1", "Finalisation", "") : progress("-", "Préparation", "");
             } elsif ($t =~ /(récupération|retrieving)/i) {
@@ -640,6 +699,7 @@ if test $std_count -gt 0
         }
         if (!$hooks && $plain =~ /^\s*\(\s*(\d+)\s*\/\s*(\d+)\)\s+(?:mise à niveau|installation|réinstallation|suppression|rétrogradation|upgrading|installing|reinstalling|removing|downgrading)\s+(?:de\s+|of\s+)?(\S+)/i) {
             progress(sprintf("%.4f", $1 / $2), "Installation", $3);
+            if ($amode eq "inst") { $inst_n = $1; $inst_N = $2; $inst_name = $3; }
         }
         if ($hooks) {
             if ($plain =~ /^\(\s*\d+\/\s*\d+\)\s+(.*)$/) { flush_hook(); $desc = $1; next; }
@@ -648,6 +708,151 @@ if test $std_count -gt 0
         if ($plain =~ /^(erreur|error)\s*:/i) { print "$bar\e[1;31m$plain\e[0m\n"; next; }
         if ($plain =~ /^(avertissement|warning)\s*:/i) { print "$bar\e[1;33m$plain\e[0m\n"; next; }
         print $bar . $_;
+        }
+        }
+        # Pac-Man (clin d’œil à ILoveCandy). Pacman n’affiche aucune barre quand sa sortie passe par
+        # un filtre : l’animation est dessinée ici, sur une ligne effacée avant chaque ligne réelle
+        # et redessinée juste après.
+        #  - téléchargement : avancement réel, mesuré dans le cache de pacman (fichiers .part)
+        #                     d’après la liste des paquets et leurs tailles ;
+        #  - installation   : paquet n sur N (compteur de pacman).
+        use IO::Select;
+        use Time::HiRes qw(time);
+        $| = 1;
+        $aw = 20;
+        $ap = 0;
+        $tick = 0;
+        $alast = 0;
+        $adrawn = 0;
+        $anim = 0;
+        $amode = "";
+        sub hr {
+            my $n = shift;
+            return sprintf("%d o", $n) if $n < 1024;
+            my ($v, $u) = $n < 1048576 ? ($n / 1024, "Ko") : $n < 1073741824 ? ($n / 1048576, "Mo") : ($n / 1073741824, "Go");
+            my $s = sprintf("%.1f", $v);
+            $s =~ s/\./,/;
+            return "$s $u";
+        }
+        sub dur {
+            my $s = int(shift);
+            return "$s s" if $s < 60;
+            return int($s / 60) . " min " . sprintf("%02d", $s % 60) . " s";
+        }
+        sub dl_bytes {
+            my $sum = 0;
+            for my $e (@pkgs) {
+                my $path = "$cache/$e->[0]";
+                if (-e $path) { $sum += $e->[1]; }
+                elsif (-e "$path.part") { $sum += (-s "$path.part") || 0; }
+            }
+            return $sum;
+        }
+        sub start_anim {
+            $amode = shift;
+            $anim = 1;
+            $tick = 0;
+            $ap = 0;
+            $adrawn = 0;
+            if ($amode eq "dl") {
+                $dl_t0 = time;
+                @samples = ();
+                $last_prog = -1;
+                $dl_already = dl_bytes();
+                my $all = 0;
+                $all += $_->[1] for @pkgs;
+                $dl_total = $all - $dl_already;
+                $dl_total = 0 if $dl_total < 0;
+            } elsif ($amode eq "inst") {
+                $inst_n = 0;
+                $inst_N = 1;
+                $inst_name = "";
+            }
+        }
+        sub erase_anim {
+            return unless $adrawn;
+            print "\r\e[2K";
+            $adrawn = 0;
+        }
+        sub stop_anim {
+            return unless $anim;
+            erase_anim();
+            if ($amode eq "dl" && $dl_total > 0) {
+                my $took = time - $dl_t0;
+                $took = 1 if $took < 1;
+                print "${bar}\e[32m✔\e[0m \e[1;38;2;154;153;150m" . hr($dl_total) . " téléchargés en " . dur($took) . "\e[0m\n";
+            }
+            $anim = 0;
+            $amode = "";
+        }
+        sub draw_anim {
+            my ($advance) = @_;
+            $tick++ if $advance;
+            my ($pos, $text) = (0, "");
+            if ($amode eq "dl" && $dl_total > 0) {
+                my $now = time;
+                my $cur = dl_bytes() - $dl_already;
+                $cur = 0 if $cur < 0;
+                $cur = $dl_total if $cur > $dl_total;
+                push @samples, [$now, $cur];
+                shift @samples while @samples > 1 && $now - $samples[0][0] > 3;
+                my $speed = 0;
+                if (@samples > 1) {
+                    my $dt = $now - $samples[0][0];
+                    $speed = ($cur - $samples[0][1]) / $dt if $dt > 0.4;
+                }
+                my $frac = $cur / $dl_total;
+                $pos = int($frac * ($aw - 1) + 0.5);
+                $text = sprintf("%3d %%  %s / %s", int($frac * 100), hr($cur), hr($dl_total));
+                if ($speed > 1024) {
+                    $text .= "  " . hr($speed) . "/s";
+                    $text .= "  reste " . dur(($dl_total - $cur) / $speed + 0.5) if $cur < $dl_total;
+                }
+                my $pk = int($frac * 1000);
+                if ($pk != $last_prog) {
+                    $last_prog = $pk;
+                    progress(sprintf("%.4f", $frac), "Téléchargement", hr($cur) . " / " . hr($dl_total));
+                }
+            } elsif ($amode eq "inst") {
+                my $frac = ($inst_n > 1) ? ($inst_n - 1) / $inst_N : 0;
+                $pos = int($frac * ($aw - 1) + 0.5);
+                $text = $inst_n ? sprintf("%d/%d  %s", $inst_n, $inst_N, $inst_name) : "Installation…";
+            } else {
+                $ap = ($ap + 1) % $aw if $advance;
+                $pos = $ap;
+                $text = "Téléchargement…";
+            }
+            $text = substr($text, 0, 55) . "…" if length($text) > 56;
+            my $mouth = ($tick % 2) ? " c" : " C";
+            my $left = "  " x $pos;
+            my $right = " o" x ($aw - $pos - 1);
+            print "\r${bar}\e[1;38;2;154;153;150m[$left\e[0m\e[1;38;2;245;194;17m$mouth\e[0m\e[1;38;2;154;153;150m$right ]\e[0m  \e[1;38;2;154;153;150m$text\e[0m\e[K";
+            $adrawn = 1;
+        }
+        my $sel = IO::Select->new(\*STDIN);
+        my $buf = "";
+        my $eof = 0;
+        while (!$eof) {
+            my @ready = $sel->can_read($anim ? 0.06 : 1);
+            if (@ready) {
+                my $nread = sysread(STDIN, my $chunk, 65536);
+                if (!$nread) { $eof = 1; } else { $buf .= $chunk; }
+                while ($buf =~ s/^([^\n]*\n)//) {
+                    erase_anim();
+                    handle($1);
+                }
+            }
+            if ($anim) {
+                my $now = time;
+                if ($now - $alast >= 0.12) { $alast = $now; draw_anim(1); }
+                elsif (!$adrawn) { draw_anim(0); }
+            } else {
+                erase_anim();
+            }
+        }
+        erase_anim();
+        if (length $buf) { handle($buf); }
+        stop_anim();
     '
     set -l ps $pipestatus
     __shut $BLUE
