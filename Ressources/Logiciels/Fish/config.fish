@@ -62,7 +62,6 @@ abbr --add clip --position anywhere '2>&1 | wl-copy'
 
 # === Corbeille ===
 abbr --add -- delete 'trash-put'
-abbr --add -- rm 'rm -I'
 
 
 

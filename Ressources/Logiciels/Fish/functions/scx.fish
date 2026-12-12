@@ -1,11 +1,22 @@
 function scx --description 'scxctl get + check scheduler + monitor sans WARN'
 
+    # Couleurs seulement vers un terminal : si la sortie est pipée (par ex.
+    # `scx clip` -> `scx 2>&1 | wl-copy`), pas de codes ANSI dans le pipe.
+    set -l col_red ''
+    set -l col_cyan ''
+    set -l col_yellow ''
+    set -l col_normal ''
+    if isatty stdout
+        set col_red (set_color red)
+        set col_cyan (set_color cyan)
+        set col_yellow (set_color yellow)
+        set col_normal (set_color normal)
+    end
+
     set -l output (scxctl get 2>/dev/null)
 
     if test -z "$output"
-        set_color red
-        echo "KO  scxctl ne retourne rien."
-        set_color normal
+        echo "$col_red""KO  scxctl ne retourne rien.""$col_normal"
         return 1
     end
 
@@ -15,9 +26,7 @@ function scx --description 'scxctl get + check scheduler + monitor sans WARN'
     set -l sched_name (string match -rg 'running\s+([[:alnum:]_-]+)' -- $output)
 
     if test -z "$sched_name"
-        set_color red
-        echo "KO  Aucun scheduler sched-ext actif."
-        set_color normal
+        echo "$col_red""KO  Aucun scheduler sched-ext actif.""$col_normal"
         return 1
     end
 
@@ -30,14 +39,10 @@ function scx --description 'scxctl get + check scheduler + monitor sans WARN'
     if test -r /sys/block/$disk/queue/scheduler
         set -l current_io (awk -F'[][]' '{print $2}' /sys/block/$disk/queue/scheduler)
 
-        set_color cyan
-        echo "Disk       : $disk"
-        set_color normal
+        echo "$col_cyan""Disk       : $disk""$col_normal"
         echo "Scheduler  : $current_io"
     else
-        set_color yellow
-        echo "WARN Impossible de lire /sys/block/$disk/queue/scheduler"
-        set_color normal
+        echo "$col_yellow""WARN Impossible de lire /sys/block/$disk/queue/scheduler""$col_normal"
     end
 
     return 0
