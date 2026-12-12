@@ -36,7 +36,7 @@ Ne pas éditer les profils installés sous `/usr/lib/tuned/profiles` : `tuned-ca
 
 | Mode GNOME | Profil TuneD | Scheduler | Flag réel appliqué |
 |---|---|---|---|
-| Économie d'énergie | `cachyos-powersave` | `scx_lavd`, `mode=powersave` | `scx_lavd --powersave` |
+| Économie d'énergie | `cachyos-powersave` | `scx_cosmos`, `mode=powersave` | `scx_cosmos -m powersave` |
 | Équilibré | `cachyos-desktop` (secteur) et `cachyos-balanced-battery` (batterie) | `scx_bpfland`, `mode=auto` | `scx_bpfland` (auto) |
 | Performances | `cachyos-gaming` | `scx_lavd`, `mode=gaming` | `scx_lavd --performance` |
 
@@ -51,11 +51,11 @@ end
 
 Régler ensuite la section `[scx]` de chaque copie locale :
 
-- **Économie d'énergie** — `cachyos-powersave` : `scx_lavd` en mode `powersave`
+- **Économie d'énergie** — `cachyos-powersave` : `scx_cosmos` en mode `powersave` (retenu pour sa consommation mesurée plus basse en repos, charge légère et vidéo ; `scx_lavd` en powersave garde la meilleure réactivité mais paie un surcoût de ~0,5 W au repos — le choix : autonomie contre fluidité)
 
 ```ini
 [scx]
-scheduler=scx_lavd
+scheduler=scx_cosmos
 mode=powersave
 ```
 
@@ -84,7 +84,7 @@ scxctl get
 
 Résultats attendus selon le mode GNOME :
 
-- **Économie d'énergie** : `running Lavd in PowerSave mode` (`scx_lavd --powersave`)
+- **Économie d'énergie** : `running Cosmos in PowerSave mode` (`scx_cosmos -m powersave`)
 - **Équilibré** : `running Bpfland in Auto mode` (`scx_bpfland`, mode auto)
 - **Performances** : `running Lavd in Gaming mode` (`scx_lavd --performance`)
 
