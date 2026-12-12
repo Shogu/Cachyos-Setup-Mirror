@@ -51,7 +51,7 @@ end
 
 Régler ensuite la section `[scx]` de chaque copie locale :
 
-- **Économie d'énergie** — `cachyos-powersave` : `scx_cosmos` en mode `powersave` (retenu pour sa consommation mesurée plus basse en repos, charge légère et vidéo ; `scx_lavd` en powersave garde la meilleure réactivité mais paie un surcoût de ~0,5 W au repos — le choix : autonomie contre fluidité)
+- **Économie d'énergie** — `cachyos-powersave` : `scx_cosmos` en mode `powersave` (paquet `scx-scheds`)
 
 ```ini
 [scx]
