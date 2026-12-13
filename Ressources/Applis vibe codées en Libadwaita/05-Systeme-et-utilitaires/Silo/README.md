@@ -9,12 +9,16 @@ Le nom du paquet Arch est **silo-ogu** (suffixe `-ogu` comme les autres applis m
 Depuis ce dossier :
 
 ```fish
-sudo pacman -U ./silo-ogu-2.0.0-2-any.pkg.tar.zst
+sudo pacman -U ./silo-ogu-2.0.0-4-any.pkg.tar.zst
 ```
 
 Le jeton GitLab enregistré dans le trousseau GNOME est repris tel quel : rien à ressaisir.
 
 ## Changelog
+
+### 2.0.0-4
+
+- Raison de la révision (2.0.0-3 → -4) : remplacement de l'icône par une version plus détaillée (silo orange à toit conique et conduit de remplissage latéral, arrière-plan aux bords nets).
 
 ### 2.0.0-2
 
