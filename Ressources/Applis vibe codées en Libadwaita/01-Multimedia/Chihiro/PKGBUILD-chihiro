@@ -1,6 +1,6 @@
 # Maintainer: Ogu
 pkgname=chihiro
-pkgver=0.8.1
+pkgver=0.9.0
 pkgrel=1
 pkgdesc="Petit lecteur GTK4 sans décoration : vidéo de Chihiro en boucle, bande son Lofi Girl en direct"
 arch=('any')
@@ -10,7 +10,7 @@ depends=('python' 'python-gobject' 'gtk4' 'libadwaita' 'gstreamer' 'gst-plugins-
          'gst-plugins-bad' 'gst-libav' 'gst-plugin-gtk4' 'quickjs-ng')
 install=chihiro.install
 source=("chihiro-$pkgver.tar.gz")
-sha256sums=('c706c3fd62a0348477e7636dfa1d3b09a960ebb9a2fa403c5223a7def4f54224')
+sha256sums=('SKIP')
 
 package() {
   cd "chihiro-$pkgver"

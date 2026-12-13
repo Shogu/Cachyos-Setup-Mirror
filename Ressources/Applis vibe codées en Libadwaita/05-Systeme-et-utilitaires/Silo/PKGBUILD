@@ -1,0 +1,37 @@
+# Maintainer: Ogu
+pkgname=silo-ogu
+pkgver=2.0.0
+pkgrel=1
+pkgdesc='Silo : gestionnaire GTK4/libadwaita du dépôt GitLab CACHYOS-Setup'
+arch=('any')
+url='https://gitlab.com/Shogu/CACHYOS-Setup'
+license=('GPL-3.0-only')
+depends=('python' 'python-gobject' 'gtk4' 'libadwaita' 'libsecret' 'git' 'openssh')
+conflicts=('pusher' 'pusher-ogu')
+replaces=('pusher-ogu' 'pusher')
+source=('silo.py' 'silo-askpass' 'io.gitlab.shogu.Silo.desktop'
+        'io.gitlab.shogu.Silo.svg' 'io.gitlab.shogu.Silo-symbolic.svg'
+        'gitlab-symbolic.svg')
+sha256sums=('dde41ec866728ad0628a92e3e01a8c52de059a7d261ffe7d14e119012920177c'
+            '6c0bfe4ccca45e613f72c185df31ce29f4eaa06acc1264ad91e3e1e3d45433b0'
+            '47482a0472649dcecce3cb6d3254e401f965db964f242bac25bab63434c621f1'
+            'b605e68962e777dc5f281c2219c6207bc8bc5295b47854840773c4c6efa4efe5'
+            '577a79f6f3e20aa446d151924633c7c433be3fc08c9e2d8ffefc2820d76996d0'
+            'f77fe36e25a7fa9a63e3b026369d9aaf9d5020f8cdc4d75404bf886bc5630747')
+
+package() {
+  install -Dm755 "$srcdir/silo.py" "$pkgdir/usr/lib/silo/silo.py"
+  install -d "$pkgdir/usr/bin"
+  cat > "$pkgdir/usr/bin/silo" <<'LAUNCHER'
+#!/bin/sh
+exec /usr/bin/python3 /usr/lib/silo/silo.py "$@"
+LAUNCHER
+  chmod 755 "$pkgdir/usr/bin/silo"
+  install -Dm755 "$srcdir/silo-askpass" "$pkgdir/usr/lib/silo-askpass"
+  install -Dm644 "$srcdir/io.gitlab.shogu.Silo.desktop" "$pkgdir/usr/share/applications/io.gitlab.shogu.Silo.desktop"
+  install -Dm644 "$srcdir/io.gitlab.shogu.Silo.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/io.gitlab.shogu.Silo.svg"
+  # Icône symbolique de l'application (utilisée par la barre supérieure GNOME).
+  install -Dm644 "$srcdir/io.gitlab.shogu.Silo-symbolic.svg" "$pkgdir/usr/share/icons/hicolor/symbolic/apps/io.gitlab.shogu.Silo-symbolic.svg"
+  # Icône symbolique du bouton Push (dessin GitLab) : absente des thèmes du système.
+  install -Dm644 "$srcdir/gitlab-symbolic.svg" "$pkgdir/usr/share/icons/hicolor/symbolic/apps/gitlab-symbolic.svg"
+}

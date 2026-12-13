@@ -10,13 +10,13 @@
 
 Les dossiers sont classés par usage principal. Les extensions GNOME Shell restent regroupées dans [Extensions GNOME](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/).
 
-- **01 — Multimédia** : Amplifaya, Carrousel, Chihito, Decibel, Disquaire, SPECTACLE, Semitone, Polaroid.
+- **01 — Multimédia** : Amplifaya, Carrousel, Chihiro, Decibel, Disquaire, SPECTACLE, Semitone, Polaroid.
 - **02 — Bureautique et rédaction** : Alexandrie, Casier, Grimoire, Grille, Dactylo, Maquette.
 - **03 — Fichiers et téléchargements** : Fret, Quai, Grabber, Valise.
 
 Les personnalisations propres à Nautilus sont désormais regroupées dans [Ressources/Logiciels/Nautilus](../Ressources/Logiciels/Nautilus/README.md) et documentées au [chapitre 9](09-nautilus-workflow.md). Le composant **Thumbnailer Sushi** a rejoint cette centralisation : son dossier et sa documentation sont regroupés avec les autres composants Nautilus, et sa section ci-dessous reste la référence de son fonctionnement.
 - **04 — Bureau et personnalisation** : Extension Manager, Iconostase.
-- **05 — Système et utilitaires** : dconf-editor GTK4, Fisherman, Pacto, Perceptron, Pusher, Radar, Sismographe, Snapper GTK4, systemd-gui, Vidange.
+- **05 — Système et utilitaires** : dconf-editor GTK4, Fisherman, Pacto, Perceptron, Silo, Radar, Sismographe, Snapper GTK4, systemd-gui, Vidange.
 
 ## 01 — Multimédia
 
@@ -26,7 +26,7 @@ Les personnalisations propres à Nautilus sont désormais regroupées dans [Ress
 - [11.40 — Carrousel — Google Photos dans une fenêtre GNOME](#1140--carrousel--google-photos-dans-une-fenêtre-gnome)
 - [11.27 — Disquaire](#1127--disquaire)
 - [11.29 — Semitone](#1129--semitone)
-- [11.35 — Chihito](#1135--chihito)
+- [11.35 — Chihiro](#1135--chihiro)
 - [11.36 — SPECTACLE](#1136--spectacle)
 
 ## 02 — Bureautique et rédaction
@@ -156,7 +156,7 @@ Le [README de Valise](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/03
 - [11.15 — dconf-editor GTK4](#1115--dconf-editor-gtk4)
 - [11.8 — Fisherman](#118--fisherman)
 - [11.9 — Pacto](#119--pacto)
-- [11.11 — Pusher](#1111--pusher)
+- [11.11 — Silo](#1111--silo)
 - [11.10 — Radar](#1110--radar)
 - [11.6 — systemd](#116--systemd)
 - [11.13 — Sismographe](#1113--sismographe)
@@ -374,16 +374,16 @@ La procédure ci-dessus fonctionne dès qu’un unique paquet `semitone*.pkg.tar
 
 ---
 
-### 11.35 — Chihito
+### 11.35 — Chihiro
 
-**Chihito** est une application d’ambiance de travail dans l’esprit de **Lofi Girl**, destinée à accompagner les sessions de concentration. Son paquet intègre une extension GNOME Shell qui ajoute une bascule de lancement dans les réglages rapides.
+**Chihiro** est une application d’ambiance de travail dans l’esprit de **Lofi Girl**, destinée à accompagner les sessions de concentration : une fenêtre GTK4 sans barre de titre joue une vidéo locale muette de Chihiro en plein cadre, en boucle sans coupure, avec le direct audio de Lofi Girl en bande son. Son paquet intègre une extension GNOME Shell qui ajoute une bascule de lancement dans les réglages rapides (`chihiro-quicksettings-launch-toggle@ogu`).
 
-**Paquet fourni :** `chihiro-0.8.4-2-any.pkg.tar.zst` (fourni dans [le dossier Chihiro](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/01-Multimedia/Chihiro/)).
+**Paquet fourni :** `chihiro-0.9.0-1-any.pkg.tar.zst` (fourni dans [le dossier Chihiro](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/01-Multimedia/Chihiro/)).
 
 Depuis ce dossier, installer le paquet :
 
 ```fish
-sudo pacman -U ./chihiro-0.8.4-2-any.pkg.tar.zst
+sudo pacman -U ./chihiro-0.9.0-1-any.pkg.tar.zst
 ```
 
 Sous Wayland, **se déconnecter puis se reconnecter** : GNOME Shell ne découvre les nouvelles extensions qu’à l’ouverture de session. Activer ensuite l’extension intégrée :
@@ -392,7 +392,7 @@ Sous Wayland, **se déconnecter puis se reconnecter** : GNOME Shell ne découvre
 gnome-extensions enable chihiro-quicksettings-launch-toggle@ogu
 ```
 
-Voir le [README de Chihito](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/01-Multimedia/Chihiro/README.md).
+Depuis la **0.9.0**, la tuile offre un choix de radios (LO-FI Hip-Hop, LO-FI Girl, Reggae Roots, Reggae, Ambient, Electro, Dub, Dubstep, Trance, Grunge, Hip-Hop, Cumbia ou Silence), un interrupteur « Vidéo » (radio seule sans fenêtre) et un état qui suit la présence de l’application sur le bus, même quand Chihiro est ouvert ou fermé autrement. Voir le [README de Chihiro](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/01-Multimedia/Chihiro/README.md).
 
 ---
 
@@ -697,7 +697,7 @@ Archive, métadonnées, exécutable, lanceur et icônes contrôlés. **Lancement
 
 ### Captures d'écran restantes
 
-Les captures fournies avec cette mise à jour couvrent **Always on top, Grabber, Grimoire, Fret, systemd, Pacto, Radar et Pusher**. Les trois applications suivantes restent volontairement sans capture afin de ne pas fabriquer une représentation de leur interface : **Decibel et Fisherman**.
+Les captures fournies avec cette mise à jour couvrent **Always on top, Grabber, Grimoire, Fret, systemd, Pacto, Radar et Silo**. Les trois applications suivantes restent volontairement sans capture afin de ne pas fabriquer une représentation de leur interface : **Decibel et Fisherman**.
 
 ### 11.25 — Iconostase
 
@@ -873,24 +873,24 @@ sudo pacman -Rns pacto
 
 ---
 
-### 11.11 — Pusher
+### 11.11 — Silo
 
-Application GTK4/libadwaita minimaliste destinée à la gestion graphique du dépôt GitLab personnel. Elle regroupe les opérations courantes autour du dépôt local et de son envoi vers le dépôt distant.
+Application GTK4/libadwaita de gestion du dépôt GitLab personnel **CACHYOS-Setup**, offrant une interface pour cloner le dépôt, suivre son état local et distant, et lancer pull et push.
 
-**Paquet fourni : `pusher-ogu-1.8.3-4-any.pkg.tar.zst`** (paquet `pusher-ogu`, commande `pusher`). Cette version détecte les entrées non fusionnées de l’index avec `git ls-files -u`, même lorsque `MERGE_HEAD` est absent, et bloque les opérations tant que le conflit n’est pas résolu. Voir le [README de Pusher](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/05-Systeme-et-utilitaires/Pusher/readme_pusher.md).
+**Paquet fourni : `silo-ogu-2.0.0-1-any.pkg.tar.zst`** (paquet `silo-ogu`, commande `silo`). Cette version détecte les entrées non fusionnées de l’index avec `git ls-files -u` et bloque les opérations tant que le conflit n’est pas résolu. Voir le [README de Silo](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/05-Systeme-et-utilitaires/Silo/README.md).
 
-![Interface de Pusher](../Ressources/screenshots/vibe-coded/pusher.png)
+![Interface de Silo](../Ressources/screenshots/vibe-coded/silo.png)
 
 ### Installation
 
 ```fish
-sudo pacman -U "Ressources/Applis vibe codées en Libadwaita/05-Systeme-et-utilitaires/Pusher/pusher-ogu-1.8.3-4-any.pkg.tar.zst"
+sudo pacman -U "Ressources/Applis vibe codées en Libadwaita/05-Systeme-et-utilitaires/Silo/silo-ogu-2.0.0-1-any.pkg.tar.zst"
 ```
 
 ### Désinstallation
 
 ```fish
-sudo pacman -Rns pusher-ogu
+sudo pacman -Rns silo-ogu
 ```
 
 ---

@@ -1,11 +1,13 @@
 [Desktop Entry]
 Version=1.0
 Type=Application
-Name=Pusher
-GenericName=Gestionnaire GitLab
+Name=Silo
+GenericName=Dépôt GitLab
 Comment=Synchroniser le dépôt CACHYOS-Setup avec GitLab
-Exec=pusher
-Icon=io.gitlab.shogu.Pusher
+Exec=silo
+Icon=io.gitlab.shogu.Silo
 Terminal=false
 StartupNotify=true
+StartupWMClass=io.gitlab.shogu.Silo
 Categories=Development;Utility;
+Keywords=git;gitlab;dépôt;push;pull;synchronisation;

@@ -61,7 +61,7 @@ Voir [11.32 — Polaroid](11-applications-vibe-coded.md#1132--polaroid) pour les
 
 ### Audio & vidéo
 
-- **Chihito** : ambiance de travail dans l’esprit de Lofi Girl, avec une extension GNOME Shell intégrée qui ajoute une bascule de lancement aux réglages rapides. Voir [11.35 — Chihito](11-applications-vibe-coded.md#1135--chihito) et la [procédure d’activation de l’extension](08-gnome-extensions.md#83--productivité).
+- **Chihiro** : ambiance de travail dans l’esprit de Lofi Girl, avec une extension GNOME Shell intégrée qui ajoute une bascule de lancement aux réglages rapides. Voir [11.35 — Chihiro](11-applications-vibe-coded.md#1135--chihiro) et la [procédure d’activation de l’extension](08-gnome-extensions.md#83--productivité).
 - **SPECTACLE** : lecteur YouTube utilisable avec ou sans vidéo, avec une fonction **Rideau**. Voir [11.36 — SPECTACLE](11-applications-vibe-coded.md#1136--spectacle).
 
 - **Amplifaya** : moteur audio PipeWire sans démon ni service utilisateur depuis la v0.5.0, avec interface GTK4/libadwaita facultative et bascule casque/haut-parleurs via WirePlumber en v0.5.1. Voir [la documentation détaillée](11-applications-vibe-coded.md#1122--amplifaya--moteur-audio-pipewire). Le paquet 0.5.1 sera ajouté manuellement dans [son dossier](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/01-Multimedia/Amplifaya/).
@@ -92,7 +92,7 @@ Voir [11.32 — Polaroid](11-applications-vibe-coded.md#1132--polaroid) pour les
 - **Fisherman** : installer [le gestionnaire maison de configuration Fish](11-applications-vibe-coded.md#118--fisherman).
 - **Pacto** : installer [le gestionnaire maison des fichiers `.pacnew` et `.pacsave`](11-applications-vibe-coded.md#119--pacto).
 - **Radar** : installer [l’outil maison de recherche de fichiers](11-applications-vibe-coded.md#1110--radar).
-- **Pusher** : installer [l’interface maison du dépôt GitLab](11-applications-vibe-coded.md#1111--pusher).
+- **Silo** : installer [l’interface maison du dépôt GitLab](11-applications-vibe-coded.md#1111--silo).
 - **Iconostase** : application unifiée pour les icônes des applications, les dossiers et les lanceurs `.desktop`, qui remplace les anciens outils Icônes UI et PLACES ([présentation](11-applications-vibe-coded.md#1125--iconostase)).
 - **Sismographe** : installer [l’outil maison d’analyse du démarrage et des journaux](11-applications-vibe-coded.md#1113--sismographe).
 - **Snapper GTK4** : installer [l’interface GTK4/libadwaita pour Snapper et Limine](11-applications-vibe-coded.md#1114--snapper-gtk4).
@@ -140,7 +140,7 @@ sudo pacman -U \
   "Ressources/Applis vibe codées en Libadwaita/05-Systeme-et-utilitaires/Fisherman/fisherman-0.3.1-6-any.pkg.tar.zst" \
   "Ressources/Applis vibe codées en Libadwaita/05-Systeme-et-utilitaires/Pacto/pacto-1.0.0-8-any.pkg.tar.zst" \
   "Ressources/Applis vibe codées en Libadwaita/05-Systeme-et-utilitaires/Radar/radar-1.6.0-1-any.pkg.tar.zst" \
-  "Ressources/Applis vibe codées en Libadwaita/05-Systeme-et-utilitaires/Pusher/pusher-ogu-1.8.3-4-any.pkg.tar.zst" \
+  "Ressources/Applis vibe codées en Libadwaita/05-Systeme-et-utilitaires/Silo/silo-ogu-2.0.0-1-any.pkg.tar.zst" \
   "Ressources/Applis vibe codées en Libadwaita/05-Systeme-et-utilitaires/Sismographe/sismographe-1.0.0-6-any.pkg.tar.zst" \
   "Ressources/Applis vibe codées en Libadwaita/01-Multimedia/Disquaire/disquaire-1.7.3-3-any.pkg.tar.zst"
 ```

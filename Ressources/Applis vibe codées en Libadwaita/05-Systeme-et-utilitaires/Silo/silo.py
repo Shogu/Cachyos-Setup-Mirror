@@ -17,9 +17,9 @@ gi.require_version("Secret", "1")
 
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk, Secret  # noqa: E402
 
-APP_ID = "io.gitlab.shogu.Pusher"
-VERSION = "1.8.3"
-ASKPASS = "/usr/lib/pusher-askpass"
+APP_ID = "io.gitlab.shogu.Silo"
+VERSION = "2.0.0"
+ASKPASS = "/usr/lib/silo-askpass"
 REPO_URL = "https://gitlab.com/Shogu/CACHYOS-Setup.git"
 REPO_SSH_URL = "git@gitlab.com:Shogu/CACHYOS-Setup.git"
 REPO_SSH_443_URL = "ssh://git@altssh.gitlab.com:443/Shogu/CACHYOS-Setup.git"
@@ -46,26 +46,37 @@ class GitError(Exception):
     pass
 
 
+_token_cache = None
+
+
 def load_token():
-    try:
-        return Secret.password_lookup_sync(TOKEN_SCHEMA, TOKEN_ATTRS, None) or ""
-    except GLib.Error:
-        return ""
+    """Jeton du trousseau, lu une seule fois par session (chaque commande git le redemandait)."""
+    global _token_cache
+    if _token_cache is None:
+        try:
+            _token_cache = Secret.password_lookup_sync(TOKEN_SCHEMA, TOKEN_ATTRS, None) or ""
+        except GLib.Error:
+            return ""
+    return _token_cache
 
 
 def store_token(token):
+    global _token_cache
     Secret.password_store_sync(
         TOKEN_SCHEMA,
         TOKEN_ATTRS,
         Secret.COLLECTION_DEFAULT,
-        "Jeton GitLab (Pusher)",
+        "Jeton GitLab (Silo)",
         token,
         None,
     )
+    _token_cache = token
 
 
 def clear_token():
+    global _token_cache
     Secret.password_clear_sync(TOKEN_SCHEMA, TOKEN_ATTRS, None)
+    _token_cache = ""
 
 
 NETWORK_HINTS = (
@@ -132,7 +143,7 @@ def make_launcher():
     launcher.setenv("SSH_ASKPASS_REQUIRE", "never", True)
     token = load_token()
     if token:
-        launcher.setenv("PUSHER_TOKEN", token, True)
+        launcher.setenv("SILO_TOKEN", token, True)
         launcher.setenv("GIT_ASKPASS", ASKPASS, True)
     return launcher
 
@@ -157,7 +168,7 @@ def run_git_bytes(args, cwd=None):
     """Comme run_git mais renvoie la sortie brute en octets.
 
     Indispensable pour `git status -z` dont les séparateurs NUL seraient sinon
-    tronqués par Gio.communicate_utf8() au premier octet \0 : sans ça, Pusher ne
+    tronqués par Gio.communicate_utf8() au premier octet \0 : sans ça, Silo ne
     voyait que le premier fichier en attente tout en en poussant plusieurs.
     """
     launcher = make_launcher()
@@ -220,7 +231,7 @@ def ensure_ssh_key():
                 "-N",
                 "",
                 "-C",
-                f"pusher@{socket.gethostname()}",
+                f"silo@{socket.gethostname()}",
                 "-f",
                 str(SSH_KEY),
             ]
@@ -245,10 +256,12 @@ def clone_repo():
 
 
 def trash_path(path):
+    """Corbeille ; à défaut (disque sans corbeille), le dossier est mis de côté, jamais effacé."""
     try:
         Gio.File.new_for_path(str(path)).trash(None)
     except GLib.Error:
-        shutil.rmtree(path)
+        stamp = GLib.DateTime.new_now_local().format("%Y%m%d-%H%M%S")
+        shutil.move(str(path), f"{path}.sauvegarde-{stamp}")
 
 
 STATUS_LABELS = {
@@ -311,9 +324,15 @@ def merge_base(branch):
 def exclude_paths(paths):
     exclude = REPO_PATH / ".git" / "info" / "exclude"
     exclude.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        known = set(exclude.read_text(encoding="utf-8").splitlines())
+    except OSError:
+        known = set()
     with exclude.open("a", encoding="utf-8") as handle:
         for path in paths:
-            handle.write("/" + re.sub(r"([\\*?\[#!])", r"\\\1", path) + "\n")
+            line = "/" + re.sub(r"([\\*?\[#!])", r"\\\1", path)
+            if line not in known:
+                handle.write(line + "\n")
 
 
 def fetch_remote():
@@ -380,7 +399,7 @@ def ahead_behind(branch):
 class Window(Adw.ApplicationWindow):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
-        self.set_title("Pusher")
+        self.set_title("Silo")
         self.set_default_size(520, 560)
         self.set_size_request(360, 360)
         self.busy = False
@@ -420,7 +439,7 @@ class Window(Adw.ApplicationWindow):
         menu.append("Recloner le dépôt…", "app.reclone")
         menu.append("Connexion à GitLab…", "app.connect")
         menu.append("Jeton GitLab…", "app.token")
-        menu.append("À propos de Pusher", "app.about")
+        menu.append("À propos de Silo", "app.about")
         header.pack_end(
             Gtk.MenuButton(
                 icon_name="open-menu-symbolic",
@@ -734,7 +753,14 @@ class Window(Adw.ApplicationWindow):
             pulled = 0
             if auto_pull and behind:
                 before = run_git(["rev-parse", "HEAD"], cwd=REPO_PATH).strip()
-                run_git(["pull", "--rebase", "--autostash", "origin", branch], cwd=REPO_PATH)
+                try:
+                    run_git(["pull", "--rebase", "--autostash", "origin", branch], cwd=REPO_PATH)
+                except GitError:
+                    # Conflit silencieux au démarrage : on défait le rebasage au lieu de
+                    # laisser le dépôt à moitié rebasé (le bouton serait alors bloqué).
+                    if operation_in_progress() == "rebase":
+                        run_git(["rebase", "--abort"], cwd=REPO_PATH)
+                    raise
                 after = run_git(["rev-parse", "HEAD"], cwd=REPO_PATH).strip()
                 if after != before:
                     pulled = behind
@@ -1120,7 +1146,7 @@ class Application(Adw.Application):
 
     def on_about(self, *_args):
         about = Adw.AboutDialog(
-            application_name="Pusher",
+            application_name="Silo",
             application_icon=APP_ID,
             version=VERSION,
             developer_name="Shogu",
@@ -1133,8 +1159,8 @@ class Application(Adw.Application):
 
 
 def main():
-    ctypes.CDLL(None).prctl(15, b"pusher", 0, 0, 0)
-    GLib.set_application_name("Pusher")
+    ctypes.CDLL(None).prctl(15, b"silo", 0, 0, 0)
+    GLib.set_application_name("Silo")
     return Application().run(sys.argv)
 
 

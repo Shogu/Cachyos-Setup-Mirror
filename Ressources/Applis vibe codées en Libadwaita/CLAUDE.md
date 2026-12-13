@@ -5,7 +5,7 @@ Chaque sous-dossier = un projet. Lire aussi le `CLAUDE.md` du sous-dossier conce
 ## Nature de ce dossier
 
 - Ce dossier contient des **livrables** : paquets `*.pkg.tar.zst`, ZIP d'extensions, AppImage, APK (Quai), un `readme_<app>.md` (ou `README.md`) et `screens/`.
-- Beaucoup de projets joignent désormais une **archive de sources** à côté du paquet (`<app>-<version>-sources.tar.gz`, `sources.zip`, `<app>.zip`…), et quelques-uns un `PKGBUILD` à plat (Pusher, Chihiro, SPECTACLE). Ces archives ne sont **pas toujours complètes ni à jour** par rapport au paquet : comparer avec le contenu du paquet avant de s'en servir comme base.
+- Beaucoup de projets joignent désormais une **archive de sources** à côté du paquet (`<app>-<version>-sources.tar.gz`, `sources.zip`, `<app>.zip`…), et quelques-uns un `PKGBUILD` à plat (Silo, Chihiro, SPECTACLE). Ces archives ne sont **pas toujours complètes ni à jour** par rapport au paquet : comparer avec le contenu du paquet avant de s'en servir comme base.
 - Le code qui fait foi reste celui **du paquet** : `bsdtar -tf <pkg>` pour lister, `bsdtar -xOf <pkg> <chemin>` pour lire. Extraire (paquets comme archives de sources) dans le scratchpad, jamais dans ce dossier.
 - Pour modifier une app : extraire → éditer → reconstruire un paquet (PKGBUILD minimal `arch=any` pour Python) → incrémenter `pkgrel` (ou `pkgver`) → remplacer l'ancien `.pkg.tar.zst` **et l'archive de sources jointe** (même version) → mettre à jour le readme.
 

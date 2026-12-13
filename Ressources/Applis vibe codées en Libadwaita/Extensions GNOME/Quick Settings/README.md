@@ -1,6 +1,6 @@
 # Quick Settings
 
-**Version documentée : v37** (quick-settings@ogu), compatibilité visée GNOME 50/51.
+**Version documentée : v40** (quick-settings@ogu), compatibilité visée GNOME 50/51.
 
 Extension GNOME Shell qui regroupe les personnalisations de la barre supérieure et du panneau **Réglages rapides**. Elle reprend les fonctions de Focus & Boutons et de Battery Time Compact — Ogu.
 
@@ -112,6 +112,10 @@ Dans le panneau Réglages rapides, le bouton batterie peut afficher la puissance
 Pendant une copie Fret, un téléchargement Grabber, une synchronisation Dropbox ou une mise à jour du système, un anneau aux couleurs de l'accent GNOME affiche la progression en pourcentage.
 
 Un clic ouvre le détail du transfert par application. L'indicateur disparaît à la fin du transfert ou lorsque l'application concernée est fermée.
+
+### Écart des icônes (6 px)
+
+Depuis la **v40**, l'écart horizontal entre les icônes de la zone de droite de la barre du haut passe de 12 à **6 px** (`-natural-hpadding` posé en style en ligne sur chaque `panel-button` de la zone de droite). Le style est réappliqué si un tiers le réécrit ; il s'adapte aussi aux nouveaux boutons ajoutés.
 
 **Progression de la mise à jour (v37)** : pendant l'exécution du script de mise à jour, l'anneau reflète l'avancement de l'installation et prend l'icône du système. Le script écrit son avancement (3 lignes : fraction, ou `-` si inconnue, puis titre et détail) dans `$XDG_RUNTIME_DIR/update-system.progress` ; l'anneau est alimenté seulement tant que le script vit. Voir [Upgrade](#upgrade).
 

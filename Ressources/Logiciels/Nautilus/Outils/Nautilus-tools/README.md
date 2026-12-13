@@ -25,6 +25,8 @@ L'extension, native (une bibliothèque `libnautilus-tools-ogu.so`), ajoute les a
 
 La liste suit le texte tapé (mots n'importe où dans le chemin, dans l'ordre : `cours tm` → `TMCV2`) et disparaît quand aucun dossier ne correspond. Elle ne prend jamais le clavier : la recherche classique marche comme avant.
 
+Depuis la **0.10.3**, chaque suggestion affiche la **vraie icône du dossier** (celle du thème courant pour son type), au lieu de l'icône générique de dossier.
+
 - Clic : ouvre le dossier dans l'onglet courant. Clic du milieu : dans un nouvel onglet.
 - Chaque dossier ouvert dans Nautilus est ajouté à zoxide (`zoxide add`) : `z` dans le terminal le connaît aussi.
 - Exclus : `/tmp`, `/var/tmp`, `~/.cache`, `/run/media`, `/media`, `/mnt`, montages GVfs. Changer d'onglet ne compte pas comme une visite.

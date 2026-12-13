@@ -48,15 +48,15 @@ Extensions apportant des fonctions d'interface ou de système considérées comm
 ## 8.3 — Productivité
 
 - **Caffeine Idle Inhibitor** — fork corrigé de Caffeine (eonpatapon) qui désactive l'économiseur d'écran et la mise en veille automatique, avec appels D-Bus asynchrones et moins d'écritures dconf. Voir [8.13](#813--caffeine-idle-inhibitor) et [son dossier](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/caffeine-idle-inhibitor/).
-- **Chihito — bascule de lancement dans Quick Settings** : l’extension GNOME Shell `chihiro-quicksettings-launch-toggle@ogu` est intégrée au paquet de l’application. Installer le paquet, se déconnecter puis se reconnecter à GNOME sous Wayland pour que Shell découvre l’extension, puis l’activer :
+- **Chihiro — bascule de lancement dans Quick Settings** : l’extension GNOME Shell `chihiro-quicksettings-launch-toggle@ogu` est intégrée au paquet de l’application. Installer le paquet, se déconnecter puis se reconnecter à GNOME sous Wayland pour que Shell découvre l’extension, puis l’activer :
   ```fish
-  sudo pacman -U "Ressources/Applis vibe codées en Libadwaita/01-Multimedia/Chihiro/chihiro-0.8.4-2-any.pkg.tar.zst"
+  sudo pacman -U "Ressources/Applis vibe codées en Libadwaita/01-Multimedia/Chihiro/chihiro-0.9.0-1-any.pkg.tar.zst"
   ```
   Après reconnexion :
   ```fish
   gnome-extensions enable chihiro-quicksettings-launch-toggle@ogu
   ```
-  Voir le [README de Chihito](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/01-Multimedia/Chihiro/README.md).
+  Voir le [README de Chihiro](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/01-Multimedia/Chihiro/README.md).
 - **Copyous — fork corrigé pour GNOME 51** : ajoute le **Multi-Paste Picker natif Adwaita**, un sélecteur multi-presse-papiers dans une fenêtre au rendu GNOME/Adwaita, ouvert par **Super+V** (configurable), avec sélection multiple par Ctrl+clic ou Espace, aperçu des images et collage séquentiel (300 ms entre les entrées). Le raccourci peut être désactivé dans les préférences ou le menu contextuel de l’icône ; le dialogue principal historique reste accessible par **Super+Shift+V**. Le menu propose aussi les interrupteurs **Multi-Paste Picker**, **Mode accumule** et **Mode incognito**. Archive fournie : `Ressources/Applis vibe codées en Libadwaita/Extensions GNOME/Copyous/copyous-multiclipboard@shogu-v19.zip` (v19), sources dans `copyous-multiclipboard-sources-mc19.tar.gz`. Installer la dépendance puis l’extension :
   ```fish
   sudo pacman -S --needed libgda6
@@ -103,7 +103,7 @@ Extension GNOME Shell maison qui remplace **Focus & Boutons** et **Battery Time 
 - **Dropbox** : état du client, dossier synchronisé, derniers fichiers et liens de partage, pause/reprise (par arrêt et relancement du client Linux) ;
 - **Éclairage nocturne** : interrupteur marche/arrêt et réglage de la température de couleur.
 
-Quick Settings v37 alimente l'anneau des transferts de la barre du haut avec la progression de la mise à jour système : pendant le script, l'anneau reflète l'avancement de l'installation (fichier `$XDG_RUNTIME_DIR/update-system.progress`) et prend l'icône du système. Voir le [README de Quick Settings](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Quick%20Settings/README.md).
+Quick Settings v37 alimente l'anneau des transferts de la barre du haut avec la progression de la mise à jour système : pendant le script, l'anneau reflète l'avancement de l'installation (fichier `$XDG_RUNTIME_DIR/update-system.progress`) et prend l'icône du système. Depuis la **v40**, l'écart entre les icônes de la zone de droite de la barre du haut passe à **6 px** (au lieu de 12). Voir le [README de Quick Settings](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Quick%20Settings/README.md).
 
 ## 8.8 — Widget Topbar
 

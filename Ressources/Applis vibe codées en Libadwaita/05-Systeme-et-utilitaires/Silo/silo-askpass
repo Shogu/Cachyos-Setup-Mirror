@@ -1,0 +1,3 @@
+#!/bin/sh
+[ -n "${SILO_TOKEN:-}" ] || exit 1
+printf '%s\n' "$SILO_TOKEN"
