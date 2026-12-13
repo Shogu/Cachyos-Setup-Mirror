@@ -28,26 +28,6 @@ Ajouter au lanceur les arguments du mémo :
 
 Le chemin est personnel : vérifier l'UID avec `id -u` avant d'utiliser `1000`.
 
-### Mot de passe en clair (sans gnome-keyring) avec `--password-store=basic`
-
-Vivaldi utilise par défaut gnome-keyring pour stocker ses mots de passe (identifiants de sites). Si l'on veut éviter de se confronter au trousseau GNOME (chaîne vide refusée, déverrouillage au démarrage, etc.), on peut forcer Vivaldi à régler ses mots de passe en clair dans son profil avec `--password-store=basic`.
-
-**Important : il faut exporter puis réimporter les mots de passe avant**, car le passage au stockage en clair se fera avec des mots de passe vides — un export préalable garantit qu'aucun identifiant n'est perdu lors du basculement.
-
-1. **Exporter les mots de passe** avant de modifier le lanceur :
-   - Vivaldi → Paramètres → **Mots de passe** → **Exporter les mots de passe** (ou `vivaldi://settings/passwords`), puis choisir un fichier CSV d'export.
-2. **Ajouter `--password-store=basic`** à la ligne `Exec=` du raccourci bureau :
-   - Modifier le fichier `.desktop` utilisé pour lancer Vivaldi (ex. `/usr/share/applications/vivaldi-stable.desktop`, ou un raccourci personnel dans `~/.local/share/applications/`) :
-     ```ini
-     Exec=/usr/bin/vivaldi-stable --process-per-site --disk-cache-dir=/run/user/1000/vivaldi-cache --password-store=basic
-     ```
-   - Ceci met aussi à jour le lanceur ajouté au Dock.
-3. **Lancer Vivaldi** : il doit démarrer sans conflit avec gnome-keyring et utiliser désormais le stockage en clair dans son profil.
-4. **Réimporter les mots de passe** depuis le CSV exporté à l'étape 1 :
-   - Vivaldi → Paramètres → **Mots de passe** → **Importer**, sélectionner le fichier CSV, puis supprimer ce fichier d'export une fois la vérification faite (il contient les identifiants en clair).
-
-> Ne pas laisser traîner le CSV d'export : il contient les mots de passe en clair. Le stockage `basic` rend ces données lisibles par tout processus ayant accès à ton profil Vivaldi.
-
 ### Options expérimentales
 
 Dans `vivaldi://flags`, rechercher et activer les options suivantes **si elles existent dans la version installée** :
