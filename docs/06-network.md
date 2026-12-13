@@ -2,12 +2,13 @@
 
 [Accueil](../README.md) · [Précédent](05-performance-tuning.md) · [Suivant](07-gnome-ui.md)
 
-> **Dans ce chapitre :** pare-feu UFW, réglages Wi-Fi et TCP Fast Open, iwd et désactivation de la géolocalisation Wi-Fi.
+> **Dans ce chapitre :** pare-feu UFW, réglages Wi-Fi et TCP Fast Open, iwd, désactivation de la géolocalisation Wi-Fi et DNS AdGuard.
 
 - [6.1 Configurer UFW pour Fragments et Nicotine](#61--configurer-ufw-pour-fragments-et-nicotine)
 - [6.2 Régler le Wi-Fi et TCP Fast Open](#62--régler-le-wi-fi-et-tcp-fast-open)
 - [6.3 iwd pour remplacer wpa_supplicant](#63--iwd-pour-remplacer-wpa_supplicant)
 - [6.4 Désactiver la géolocalisation par Wi-Fi dans GeoClue](#64--désactiver-la-géolocalisation-par-wi-fi-dans-geoclue)
+- [6.5 DNS AdGuard (filtrage pubs/traqueurs)](#65--dns-adguard-filtrage-pubstraqueurs)
 
 ## 6.1 — Configurer UFW pour Fragments et Nicotine
 
@@ -213,6 +214,41 @@ Résultat attendu :
 - **Accuracy** : \`25000 meters\`
 
 > La position renvoyée est celle du fournisseur d'accès, parfois à plusieurs centaines de kilomètres de l'utilisateur. C'est normal avec la géolocalisation par IP.
+
+## 6.5 — DNS AdGuard (filtrage pubs/traqueurs)
+
+Le résolveur local est **systemd-resolved** (`127.0.0.53`), alimenté par NetworkManager. Les DNS sont fixés **par connexion** avec `ignore-auto-dns`, sinon le DHCP de l'opérateur les remplace au renouvellement du bail.
+
+AdGuard DNS public :
+
+| Type | Adresses | Rôle |
+|---|---|---|
+| IPv4 | `94.140.14.14`, `94.140.14.15` | filtrage pubs, traqueurs, malwares |
+| IPv6 | `2a10:50c0::ad1:ff`, `2a10:50c0::ad2:ff` | idem |
+
+Appliquer (adapter le nom de connexion `SFR_E6CF`) :
+
+```fish
+nmcli con mod "SFR_E6CF" ipv4.ignore-auto-dns yes ipv4.dns "94.140.14.14 94.140.14.15" ipv6.ignore-auto-dns yes ipv6.dns "2a10:50c0::ad1:ff 2a10:50c0::ad2:ff"
+nmcli con up "SFR_E6CF"
+```
+
+Vérifier :
+
+```fish
+resolvectl status | grep -A4 wlan0
+resolvectl query doubleclick.net   # bloqué : 0.0.0.0
+resolvectl query archlinux.org     # résolution normale : IP réelle
+```
+
+Revenir aux DNS de l'opérateur :
+
+```fish
+nmcli con mod "SFR_E6CF" ipv4.ignore-auto-dns no ipv4.dns "" ipv6.ignore-auto-dns no ipv6.dns ""
+nmcli con up "SFR_E6CF"
+```
+
+Le filtrage DNS ne concerne que les **noms de domaine** ; la latence supplémentaire mesurée (~15 ms de RTT anycast) est imperceptible à l'usage, les réponses étant mises en cache par systemd-resolved.
 
 ---
 

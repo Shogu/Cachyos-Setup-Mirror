@@ -77,7 +77,7 @@ Dans le profil NetworkManager de la connexion Wi-Fi 5 GHz, le mémo propose :
 | IPv4 | `192.168.31.102` |
 | Masque | `255.255.255.0` (`/24`) |
 | Passerelle | `192.168.31.1` |
-| DNS | `1.1.1.1`, `1.0.0.1` |
+| DNS | `94.140.14.14`, `94.140.14.15` (AdGuard, voir [6.5](06-network.md#65--dns-adguard-filtrage-pubstraqueurs)) |
 
 Adapter ces valeurs au réseau et vérifier que l'adresse n'est pas attribuée à un autre appareil.
 
