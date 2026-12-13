@@ -877,14 +877,14 @@ sudo pacman -Rns pacto
 
 Application GTK4/libadwaita de gestion du dépôt GitLab personnel **CACHYOS-Setup**, offrant une interface pour cloner le dépôt, suivre son état local et distant, et lancer pull et push.
 
-**Paquet fourni : `silo-ogu-2.0.0-1-any.pkg.tar.zst`** (paquet `silo-ogu`, commande `silo`). Cette version détecte les entrées non fusionnées de l’index avec `git ls-files -u` et bloque les opérations tant que le conflit n’est pas résolu. Voir le [README de Silo](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/05-Systeme-et-utilitaires/Silo/README.md).
+**Paquet fourni : `silo-ogu-2.0.0-2-any.pkg.tar.zst`** (paquet `silo-ogu`, commande `silo`). Cette version détecte les entrées non fusionnées de l’index avec `git ls-files -u` et bloque les opérations tant que le conflit n’est pas résolu. Voir le [README de Silo](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/05-Systeme-et-utilitaires/Silo/README.md).
 
 ![Interface de Silo](../Ressources/screenshots/vibe-coded/silo.png)
 
 ### Installation
 
 ```fish
-sudo pacman -U "Ressources/Applis vibe codées en Libadwaita/05-Systeme-et-utilitaires/Silo/silo-ogu-2.0.0-1-any.pkg.tar.zst"
+sudo pacman -U "Ressources/Applis vibe codées en Libadwaita/05-Systeme-et-utilitaires/Silo/silo-ogu-2.0.0-2-any.pkg.tar.zst"
 ```
 
 ### Désinstallation

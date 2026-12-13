@@ -1,7 +1,7 @@
 # Maintainer: Ogu
 pkgname=silo-ogu
 pkgver=2.0.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Silo : gestionnaire GTK4/libadwaita du dépôt GitLab CACHYOS-Setup'
 arch=('any')
 url='https://gitlab.com/Shogu/CACHYOS-Setup'

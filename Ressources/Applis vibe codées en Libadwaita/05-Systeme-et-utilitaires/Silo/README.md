@@ -9,14 +9,14 @@ Le nom du paquet Arch est **silo-ogu** (suffixe `-ogu` comme les autres applis m
 Depuis ce dossier :
 
 ```fish
-sudo pacman -U ./silo-ogu-2.0.0-1-any.pkg.tar.zst
+sudo pacman -U ./silo-ogu-2.0.0-2-any.pkg.tar.zst
 ```
 
 Le jeton GitLab enregistré dans le trousseau GNOME est repris tel quel : rien à ressaisir.
 
 ## Changelog
 
-### 2.0.0-1
+### 2.0.0-2
 
 - Application `io.gitlab.shogu.Silo`, commande `silo`, paquet `silo-ogu`, `/usr/lib/silo/silo.py`, `/usr/lib/silo-askpass`, variable d'environnement `SILO_TOKEN`.
 - Icône (un silo orange à toit conique et conduit de remplissage latéral) et icône symbolique. L'icône du bouton Push (`gitlab-symbolic`) est inchangée.
