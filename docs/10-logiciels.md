@@ -322,11 +322,41 @@ Grabber est documenté avec les autres applications Vibe Coded dans [le chapitre
 
 ### Fragments
 
-Dans **Général → Ouvrir l'interface Web → Peers**, renseigner l'URL de liste de blocage :
+**Liste de blocage (blocklist)** — utiliser une liste **fine et maintenue**, jamais une liste « grandes plages fournisseurs » (comme l'ancienne Naunter `bt_blocklists.gz`, abandonnée par son auteur) : celle-ci bloque les seeders légitimes et fige tous les téléchargements à 0 % même quand Fragments tourne.
+
+URL recommandée — ciblée sur la menace réelle (honeypots, scanners, réseaux hostiles, machines compromises), régénérée toutes les 12 h, ~50 000 plages (au lieu de ~440 000) :
 
 ```text
-https://raw.githubusercontent.com/Naunter/BT_BlockLists/master/bt_blocklists.gz
+https://raw.githubusercontent.com/h1de0x/transmission-blocklist/main/dist/blocklist.p2p.gz
 ```
+
+**Installation — méthode simple (interface) :**
+
+1. Fragments → **Préférences → Général → Ouvrir l'interface Web** (ou ouvrir `http://localhost:9091` dans un navigateur).
+2. Dans les préférences de l'interface web, onglet **Peers**.
+3. Cocher **Activer la liste de blocage**, coller l'URL ci-dessus dans le champ, puis cliquer **Mettre à jour**.
+
+La liste étant régénérée toutes les 12 h, relancer **Mettre à jour** de temps en temps pour rester à jour.
+
+**Méthode équivalente en ligne de commande (RPC local, sans mot de passe) :**
+
+```fish
+# 1. Récupérer l'ID de session anti-CSRF
+set SID (curl -s -D - -o /dev/null http://localhost:9091/transmission/rpc \
+  -H 'Content-Type: application/json' -d '{"method":"session-get"}' \
+  | awk -F': ' '/X-Transmission-Session-Id/{print $2}' | tr -d '\r')
+
+# 2. Définir l'URL et activer la liste
+curl -s http://localhost:9091/transmission/rpc -H "X-Transmission-Session-Id: $SID" \
+  -H 'Content-Type: application/json' \
+  -d '{"method":"session-set","arguments":{"blocklist-url":"https://raw.githubusercontent.com/h1de0x/transmission-blocklist/main/dist/blocklist.p2p.gz","blocklist-enabled":true}}'
+
+# 3. Mettre à jour / rafraîchir la liste (à relancer pour rester à jour)
+curl -s http://localhost:9091/transmission/rpc -H "X-Transmission-Session-Id: $SID" \
+  -H 'Content-Type: application/json' -d '{"method":"blocklist-update"}'
+```
+
+(une fois l'URL définie, `transmission-remote --blocklist-update` suffit pour rafraîchir)
 
 Aligner le port d'écoute sur les [règles du pare-feu](06-network.md#61--configurer-ufw-pour-fragments-et-nicotine)
 
