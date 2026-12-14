@@ -378,12 +378,12 @@ La procédure ci-dessus fonctionne dès qu’un unique paquet `semitone*.pkg.tar
 
 **Chihiro** est une application d’ambiance de travail dans l’esprit de **Lofi Girl**, destinée à accompagner les sessions de concentration : une fenêtre GTK4 sans barre de titre joue une vidéo locale muette de Chihiro en plein cadre, en boucle sans coupure, avec le direct audio de Lofi Girl en bande son. Son paquet intègre une extension GNOME Shell qui ajoute une bascule de lancement dans les réglages rapides (`chihiro-quicksettings-launch-toggle@ogu`).
 
-**Paquet fourni :** `chihiro-0.9.0-1-any.pkg.tar.zst` (fourni dans [le dossier Chihiro](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/01-Multimedia/Chihiro/)).
+**Paquet fourni :** `chihiro-0.9.1-1-any.pkg.tar.zst` (fourni dans [le dossier Chihiro](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/01-Multimedia/Chihiro/)).
 
 Depuis ce dossier, installer le paquet :
 
 ```fish
-sudo pacman -U ./chihiro-0.9.0-1-any.pkg.tar.zst
+sudo pacman -U ./chihiro-0.9.1-1-any.pkg.tar.zst
 ```
 
 Sous Wayland, **se déconnecter puis se reconnecter** : GNOME Shell ne découvre les nouvelles extensions qu’à l’ouverture de session. Activer ensuite l’extension intégrée :

@@ -6,10 +6,10 @@ Le paquet intègre également une extension GNOME Shell qui ajoute une bascule d
 
 ## Installation
 
-Le paquet Arch `chihiro-0.9.0-1-any.pkg.tar.zst` est fourni dans ce dossier ; l’installer depuis celui-ci :
+Le paquet Arch `chihiro-0.9.1-1-any.pkg.tar.zst` est fourni dans ce dossier ; l’installer depuis celui-ci :
 
 ```fish
-sudo pacman -U ./chihiro-0.9.0-1-any.pkg.tar.zst
+sudo pacman -U ./chihiro-0.9.1-1-any.pkg.tar.zst
 ```
 
 ## Activer l’extension GNOME
@@ -27,4 +27,4 @@ L’extension est fournie avec le paquet Chihiro ; il n’est pas nécessaire de
 
 ## Ressources
 
-Le dossier contient le paquet `chihiro-0.9.0-1-any.pkg.tar.zst`, ses sources `chihiro-0.9.0-sources.tar.gz`, le `PKGBUILD-chihiro` et `chihiro.install`. Le `PKGBUILD-chihiro` joint est aligné sur cette version (`pkgrel=1`).
+Le dossier contient le paquet `chihiro-0.9.1-1-any.pkg.tar.zst`, ses sources `chihiro-0.9.1-sources.tar.gz`, le `PKGBUILD-chihiro` et `chihiro.install`. Le `PKGBUILD-chihiro` joint est aligné sur cette version (`pkgrel=1`).

@@ -50,7 +50,7 @@ Extensions apportant des fonctions d'interface ou de système considérées comm
 - **Caffeine Idle Inhibitor** — fork corrigé de Caffeine (eonpatapon) qui désactive l'économiseur d'écran et la mise en veille automatique, avec appels D-Bus asynchrones et moins d'écritures dconf. Voir [8.13](#813--caffeine-idle-inhibitor) et [son dossier](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/caffeine-idle-inhibitor/).
 - **Chihiro — bascule de lancement dans Quick Settings** : l’extension GNOME Shell `chihiro-quicksettings-launch-toggle@ogu` est intégrée au paquet de l’application. Installer le paquet, se déconnecter puis se reconnecter à GNOME sous Wayland pour que Shell découvre l’extension, puis l’activer :
   ```fish
-  sudo pacman -U "Ressources/Applis vibe codées en Libadwaita/01-Multimedia/Chihiro/chihiro-0.9.0-1-any.pkg.tar.zst"
+  sudo pacman -U "Ressources/Applis vibe codées en Libadwaita/01-Multimedia/Chihiro/chihiro-0.9.1-1-any.pkg.tar.zst"
   ```
   Après reconnexion :
   ```fish
