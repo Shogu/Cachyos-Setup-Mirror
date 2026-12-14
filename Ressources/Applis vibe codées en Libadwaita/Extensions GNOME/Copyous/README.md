@@ -1,8 +1,8 @@
 # Copyous — fork GNOME 51
 
-**Version du fork : v19.**
+**Version du fork : v38.**
 
-Archives fournies pour cette version : `copyous-multiclipboard@shogu-v19.zip` (extension) et `copyous-multiclipboard-sources-mc19.tar.gz` (sources).
+Archives fournies pour cette version : `copyous-multiclipboard@shogu-v38.zip` (extension) et `copyous-multiclipboard-sources-mc38.tar.gz` (sources).
 
 Ce fork apporte un correctif de transition GNOME 51, un mode **Cumul** du multi-copiage et un sélecteur multi-presse-papiers.
 
@@ -32,7 +32,7 @@ La dépendance requise est `libgda6`. Depuis la racine du dépôt :
 
 ```fish
 sudo pacman -S --needed libgda6
-gnome-extensions install --force "Ressources/Applis vibe codées en Libadwaita/Extensions GNOME/Copyous/copyous-multiclipboard@shogu-v19.zip"
+gnome-extensions install --force "Ressources/Applis vibe codées en Libadwaita/Extensions GNOME/Copyous/copyous-multiclipboard@shogu-v38.zip"
 gnome-extensions enable copyous-multiclipboard@shogu
 ```
 

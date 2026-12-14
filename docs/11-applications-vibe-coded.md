@@ -378,12 +378,12 @@ La procédure ci-dessus fonctionne dès qu’un unique paquet `semitone*.pkg.tar
 
 **Chihiro** est une application d’ambiance de travail dans l’esprit de **Lofi Girl**, destinée à accompagner les sessions de concentration : une fenêtre GTK4 sans barre de titre joue une vidéo locale muette de Chihiro en plein cadre, en boucle sans coupure, avec le direct audio de Lofi Girl en bande son. Son paquet intègre une extension GNOME Shell qui ajoute une bascule de lancement dans les réglages rapides (`chihiro-quicksettings-launch-toggle@ogu`).
 
-**Paquet fourni :** `chihiro-0.9.1-1-any.pkg.tar.zst` (fourni dans [le dossier Chihiro](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/01-Multimedia/Chihiro/)).
+**Paquet fourni :** `chihiro-0.10.0-1-any.pkg.tar.zst` (fourni dans [le dossier Chihiro](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/01-Multimedia/Chihiro/)).
 
 Depuis ce dossier, installer le paquet :
 
 ```fish
-sudo pacman -U ./chihiro-0.9.1-1-any.pkg.tar.zst
+sudo pacman -U ./chihiro-0.10.0-1-any.pkg.tar.zst
 ```
 
 Sous Wayland, **se déconnecter puis se reconnecter** : GNOME Shell ne découvre les nouvelles extensions qu’à l’ouverture de session. Activer ensuite l’extension intégrée :
@@ -621,7 +621,7 @@ Une réservation d'adresse IP dans la box facilite les connexions répétées. L
 
 Frontend GTK4/libadwaita minimaliste pour JDownloader 2. Il permet de récupérer des liens, sélectionner les fichiers utiles, les ajouter à la file de téléchargement et suivre les téléchargements. L'AppImage embarque son propre Java et JDownloader. Une extension complémentaire pour Vivaldi envoie les URL au logiciel via le protocole `grabber://`.
 
-**AppImage fournie : `Grabber.AppImage`** (version **0.11.6**). Le runtime est le runtime officiel AppImage **type 2**, compatible **FUSE 3**. Les sources Python (package `jd_adwaita/` seul) sont dans `grabber-0.11.6-sources.zip`.
+**AppImage fournie : `Grabber.AppImage`** (version **0.11.10**). Le runtime est le runtime officiel AppImage **type 2**, compatible **FUSE 3**. Les sources Python (package `jd_adwaita/` seul) sont dans `grabber-0.11.10-sources.zip`.
 
 ![Interface de Grabber](../Ressources/screenshots/vibe-coded/grabber.png)
 
@@ -1034,10 +1034,10 @@ Les fenêtres maximisées ne sont pas automatiquement épinglées. Sous Wayland,
 
 #### Installation et configuration
 
-L'archive v32 attendue par le README de développement est nommée `always-on-top-always-on-top@localhost-v32.zip`. Elle doit être présente dans le dossier de l'extension avant de lancer :
+L'archive v38 attendue par le README de développement est nommée `always-on-top-always-on-top@localhost-v38.zip`. Elle doit être présente dans le dossier de l'extension avant de lancer :
 
 ```fish
-gnome-extensions install --force "always-on-top-always-on-top@localhost-v32.zip"
+gnome-extensions install --force "always-on-top-always-on-top@localhost-v38.zip"
 gnome-extensions enable always-on-top-always-on-top@localhost
 gnome-extensions prefs always-on-top-always-on-top@localhost
 ```
@@ -1062,9 +1062,13 @@ Journal de diagnostic :
 journalctl --user -b -o cat /usr/bin/gnome-shell | grep -i "always-on-top"
 ```
 
-#### Compatibilité
+#### Compatibilité et validation
 
-Compatibilité : GNOME Shell 45 à 51 (ESM / `gi://`). GNOME 51 est la version de référence.
+Compatibilité déclarée : GNOME Shell 45 à 51 (ESM / `gi://`). GNOME 51 est la session de référence ; les versions 45 à 50 sont déclarées mais pas toutes vérifiées.
+
+Tests hors session : syntaxe JavaScript (`node --check`), compilation stricte du schéma GSettings, validation XML et `metadata.json`, recompilation du catalogue français et intégrité de l'archive. Les modules d'automatisation v31/v32 ont également passé le contrôle syntaxique et la compilation du schéma.
+
+Tests en session et retours documentés : bascule au clic, relais vers l'icône de l'application épinglée, géométrie du bouton alignée sur Copyous ; sous GNOME 51, chargement et fenêtre de préférences constatés. Le raccourci v20 avait échoué à cause d'un nom de clé déjà enregistré ; la clé a été renommée en v21. Les fonctions v32 d'épinglage automatique et la nouvelle gestion des icônes restent à vérifier en session selon la liste de contrôle du README. Depuis la **v38**, l'indicateur est basé sur `SystemIndicator` (style natif Quick Settings, comportement inchangé) : à valider en session réelle.
 
 Désinstallation :
 

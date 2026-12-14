@@ -18,6 +18,9 @@ Extension GNOME Shell libadwaita : une icône dans la topbar active/désactive l
 
 ## Évolutions récentes
 
+### v38
+- Migration de l'indicateur de `PanelMenu.Button` vers **`SystemIndicator`** (`quickSettings.js`) : même construction native que Caféine et les autres indicateurs système, sans cartouche de survol, écart identique aux natives. Le clic est traité sur l'icône elle-même (jamais relayé à Quick Settings). Aucun changement de comportement.
+
 ### v32
 - Groupe de préférences « Au premier plan dès l'ouverture », liste des applications, sélecteur avec recherche et icônes, bouton d'ajout et retrait par application.
 - La clé `auto-above-apps` stocke des identifiants de fichiers `.desktop` ; Valise (`io.gitlab.shogu.Valise.desktop`) est l'entrée par défaut.
@@ -30,10 +33,10 @@ Extension GNOME Shell libadwaita : une icône dans la topbar active/désactive l
 
 ## Installation
 
-L'archive v32 est nommée `always-on-top-always-on-top@localhost-v32.zip`. Depuis le dossier de l'extension :
+L'archive v38 est nommée `always-on-top-always-on-top@localhost-v38.zip`. Depuis le dossier de l'extension :
 
 ```fish
-gnome-extensions install --force "always-on-top-always-on-top@localhost-v32.zip"
+gnome-extensions install --force "always-on-top-always-on-top@localhost-v38.zip"
 # Sous Wayland : déconnexion / reconnexion obligatoire après installation
 gnome-extensions enable "always-on-top-always-on-top@localhost"
 gnome-extensions prefs "always-on-top-always-on-top@localhost"

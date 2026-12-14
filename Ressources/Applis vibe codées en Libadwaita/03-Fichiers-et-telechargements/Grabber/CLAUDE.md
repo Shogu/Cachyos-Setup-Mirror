@@ -6,9 +6,9 @@ Frontend GTK4/libadwaita minimal pour **JDownloader 2** : trouver des liens (Lin
 
 ## Fichiers du dossier
 
-- `Grabber-0_10_48-x86_64.AppImage` : livrable actuel (version **0.10.48**).
-- `Grabber-0.10.48-sources.zip` : package `jd_adwaita/` seul (pas de `tests/`, `pyproject.toml` ni `scripts/`). Version dans `jd_adwaita/__init__.py` (`__version__`).
-- Le readme, `docs/11` §11.2 et `docs/13` citent bien 0.10.48 et le nom exact de l'AppImage.
+- `Grabber.AppImage` : livrable actuel (version **0.11.10**).
+- `grabber-0.11.10-sources.zip` : package `jd_adwaita/` seul (pas de `tests/`, `pyproject.toml` ni `scripts/`). Version dans `jd_adwaita/__init__.py` (`__version__`).
+- Le readme, `docs/11` §11.2 et `docs/13` citent 0.11.10 et le nom exact de l'AppImage.
 
 ## Technique
 

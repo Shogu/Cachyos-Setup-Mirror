@@ -50,17 +50,17 @@ Extensions apportant des fonctions d'interface ou de système considérées comm
 - **Caffeine Idle Inhibitor** — fork corrigé de Caffeine (eonpatapon) qui désactive l'économiseur d'écran et la mise en veille automatique, avec appels D-Bus asynchrones et moins d'écritures dconf. Voir [8.13](#813--caffeine-idle-inhibitor) et [son dossier](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/caffeine-idle-inhibitor/).
 - **Chihiro — bascule de lancement dans Quick Settings** : l’extension GNOME Shell `chihiro-quicksettings-launch-toggle@ogu` est intégrée au paquet de l’application. Installer le paquet, se déconnecter puis se reconnecter à GNOME sous Wayland pour que Shell découvre l’extension, puis l’activer :
   ```fish
-  sudo pacman -U "Ressources/Applis vibe codées en Libadwaita/01-Multimedia/Chihiro/chihiro-0.9.1-1-any.pkg.tar.zst"
+  sudo pacman -U "Ressources/Applis vibe codées en Libadwaita/01-Multimedia/Chihiro/chihiro-0.10.0-1-any.pkg.tar.zst"
   ```
   Après reconnexion :
   ```fish
   gnome-extensions enable chihiro-quicksettings-launch-toggle@ogu
   ```
   Voir le [README de Chihiro](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/01-Multimedia/Chihiro/README.md).
-- **Copyous — fork corrigé pour GNOME 51** : ajoute le **Multi-Paste Picker natif Adwaita**, un sélecteur multi-presse-papiers dans une fenêtre au rendu GNOME/Adwaita, ouvert par **Super+V** (configurable), avec sélection multiple par Ctrl+clic ou Espace, aperçu des images et collage séquentiel (300 ms entre les entrées). Le raccourci peut être désactivé dans les préférences ou le menu contextuel de l’icône ; le dialogue principal historique reste accessible par **Super+Shift+V**. Le menu propose aussi les interrupteurs **Multi-Paste Picker**, **Mode accumule** et **Mode incognito**. Archive fournie : `Ressources/Applis vibe codées en Libadwaita/Extensions GNOME/Copyous/copyous-multiclipboard@shogu-v19.zip` (v19), sources dans `copyous-multiclipboard-sources-mc19.tar.gz`. Installer la dépendance puis l’extension :
+- **Copyous — fork corrigé pour GNOME 51** : ajoute le **Multi-Paste Picker natif Adwaita**, un sélecteur multi-presse-papiers dans une fenêtre au rendu GNOME/Adwaita, ouvert par **Super+V** (configurable), avec sélection multiple par Ctrl+clic ou Espace, aperçu des images et collage séquentiel (300 ms entre les entrées). Le raccourci peut être désactivé dans les préférences ou le menu contextuel de l’icône ; le dialogue principal historique reste accessible par **Super+Shift+V**. Le menu propose aussi les interrupteurs **Multi-Paste Picker**, **Mode accumule** et **Mode incognito**. Archive fournie : `Ressources/Applis vibe codées en Libadwaita/Extensions GNOME/Copyous/copyous-multiclipboard@shogu-v38.zip` (v38), sources dans `copyous-multiclipboard-sources-mc38.tar.gz`. Installer la dépendance puis l’extension :
   ```fish
   sudo pacman -S --needed libgda6
-  gnome-extensions install --force "Ressources/Applis vibe codées en Libadwaita/Extensions GNOME/Copyous/copyous-multiclipboard@shogu-v19.zip"
+  gnome-extensions install --force "Ressources/Applis vibe codées en Libadwaita/Extensions GNOME/Copyous/copyous-multiclipboard@shogu-v38.zip"
   gnome-extensions enable copyous-multiclipboard@shogu
   ```
   La copie préparée pour le dépôt déclare GNOME 51 dans `shell-version` de `metadata.json`. Voir le [README de Copyous](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Copyous/README.md) pour les détails.
@@ -82,10 +82,10 @@ Extensions apportant des fonctions d'interface ou de système considérées comm
 
 Une icône dans la barre supérieure bascule la fonction native **Toujours au premier plan** de Mutter. Elle suit la fenêtre épinglée, affiche l'icône de son application et propose deux préférences : le raccourci **Super+T** (désactivé par défaut) et la liste des applications à épingler automatiquement dès leur ouverture. **Valise** y figure par défaut. Les fenêtres maximisées ne peuvent pas être épinglées par le bouton. Compatibilité GNOME Shell 45 à 51. [Détails et captures](11-applications-vibe-coded.md#111--always-on-top-always-on-top).
 
-L'archive v32 attendue est nommée `always-on-top-always-on-top@localhost-v32.zip` et doit être ajoutée au dossier [Always On top Always On Top](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Always%20On%20top%20Always%20On%20Top/) avant installation. Depuis ce dossier :
+L'archive v38 attendue est nommée `always-on-top-always-on-top@localhost-v38.zip` et doit être ajoutée au dossier [Always On top Always On Top](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Always%20On%20top%20Always%20On%20Top/) avant installation. Depuis ce dossier :
 
 ```fish
-gnome-extensions install --force "always-on-top-always-on-top@localhost-v32.zip"
+gnome-extensions install --force "always-on-top-always-on-top@localhost-v38.zip"
 gnome-extensions enable always-on-top-always-on-top@localhost
 gnome-extensions prefs always-on-top-always-on-top@localhost
 ```

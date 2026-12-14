@@ -1,6 +1,6 @@
 # Maintainer: Ogu
 pkgname=chihiro
-pkgver=0.9.1
+pkgver=0.10.0
 pkgrel=1
 pkgdesc="Petit lecteur GTK4 sans décoration : vidéo de Chihiro en boucle, bande son Lofi Girl en direct"
 arch=('any')

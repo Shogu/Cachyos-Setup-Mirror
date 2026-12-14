@@ -2,7 +2,7 @@
 
 Chaque sous-dossier = une extension (ZIP `gnome-extensions install` ou paquet pacman, parfois avec une archive de sources) + readme. Voir aussi le `CLAUDE.md` du dossier parent. Copyous, Quick Settings et Widget Topbar n'ont pas de `CLAUDE.md` propre : leur `README.md` fait foi.
 
-État déc. 2026 : toutes les extensions documentées par un `CLAUDE.md` (Always on Top v32, Power Total 0.3.0, Session Keeper 1.3.1, UI Management v3) déclarent `"51"`. Extension Manager Ogu (ogu2) affiche un badge « Non déclarée pour GNOME 51 » pour celles qui ne le font pas.
+État déc. 2026 : toutes les extensions documentées par un `CLAUDE.md` (Always on Top v38, Power Total 0.3.0, Session Keeper 1.3.1, UI Management v3) déclarent `"51"`. Extension Manager Ogu (ogu2) affiche un badge « Non déclarée pour GNOME 51 » pour celles qui ne le font pas.
 
 ## Cible et technique
 

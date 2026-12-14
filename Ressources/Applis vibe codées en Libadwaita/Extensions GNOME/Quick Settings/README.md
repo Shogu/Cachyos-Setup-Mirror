@@ -1,6 +1,6 @@
 # Quick Settings
 
-**Version documentée : v41** (quick-settings@ogu), compatibilité visée GNOME 50/51.
+**Version documentée : v46** (quick-settings@ogu), compatibilité visée GNOME 50/51.
 
 Extension GNOME Shell qui regroupe les personnalisations de la barre supérieure et du panneau **Réglages rapides**. Elle reprend les fonctions de Focus & Boutons et de Battery Time Compact — Ogu.
 
@@ -130,6 +130,10 @@ Les deux pages disponibles sont **Réglages rapides** et **Barre du haut**. Les 
 ## Évolutions v41 — 14 décembre 2026
 
 - Réécrit l’affichage du pourcentage de luminosité dans l’OSD pour la compatibilité avec les signatures GNOME Shell 50/51 (`osdWindowManager.show` enveloppant un mode `niveaux`, `showOne`/`showAll` adaptés aux arguments des versions récentes).
+
+## Évolutions v46 — 14 décembre 2026
+
+- Version documentée : **v46**. Différence de fichiers par rapport à la v41 : suppression du module `panelSpacing.js` (l'écart des icônes de la barre du haut reste documenté en v40) et ajout de l'icône `moon-symbolic.svg`. La logique `features.js` de vérification des interrupteurs a été simplifiée. Ces changements restent à valider en session GNOME réelle.
 
 ## Évolutions v12 — 12–13 novembre 2026
 
