@@ -40,7 +40,7 @@ Extensions apportant des fonctions d'interface ou de système considérées comm
 - **Quick Settings** — extension maison qui remplace Focus & Boutons et Battery Time Compact — Ogu. Outre les réglages rapides et l'affichage compact de la batterie (autonomie, pourcentage et puissance en watts), elle regroupe des commandes directes pour lancer la mise à jour (pacman), ouvrir Task Manager/Ressources, fermer les applications après confirmation, piloter Dropbox et activer ou régler l'éclairage nocturne. Voir [8.7](#87--quick-settings), [11.17](11-applications-vibe-coded.md#1117--quick-settings) et [son dossier](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Quick%20Settings/).
 - **Widget Topbar** — extension qui remplace Topbar Center Widget et regroupe les widgets de la barre supérieure et du menu de l'horloge, notamment les notes Grimoire, le lecteur Semitone et l'agenda. Voir [8.8](#88--widget-topbar), [11.18](11-applications-vibe-coded.md#1118--widget-topbar) et [son dossier](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Widget%20Topbar/).
 - **UI Management** — extension maison **GNOME 49/50/51**, classée dans **Bureau et fenêtres**. Elle remplace dans ce setup **Just Perfection**, **AutoActivities**, **Hot Edge** et **Quick Close Overview** en ne conservant que les fonctions réellement utilisées. Voir [8.10](#810--ui-management) et [11.21](11-applications-vibe-coded.md#1120--ui-management).
-- [Power Total](#89--power-total) — extension maison GNOME 50, catégorie **Système et énergie** : profils secteur/batterie, luminosité, thème et rétroéclairage. Voir [11.20](11-applications-vibe-coded.md#1119--power-total).
+- [Power Total](#89--power-total) — extension maison GNOME 50/51, catégorie **Système et énergie** : profils secteur/batterie, luminosité, thème et rétroéclairage. Voir [11.20](11-applications-vibe-coded.md#1119--power-total).
 - **drag-n-tile-split** — fork corrigé de DragnTile qui permet de mettre deux fenêtres côte à côte en glissant l'une sur l'autre dans la vue d'ensemble, avec redimensionnement lié et séparateur réglable. Voir [8.12](#812--drag-n-tile-split) et [son dossier](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/drag-n-tile-split/).
 
 
@@ -97,7 +97,7 @@ Sous Wayland, une déconnexion/reconnexion est obligatoire après installation p
 
 Extension GNOME Shell maison qui remplace **Focus & Boutons** et **Battery Time Compact — Ogu**. Elle regroupe les personnalisations de Quick Settings, l'affichage compact de la batterie (autonomie, pourcentage et puissance instantanée en watts) et plusieurs commandes système accessibles directement dans le panneau :
 
-- **Mise à jour** : lancement du script de mise à jour configuré (script de mise à jour système configuré) ;
+- **Mise à jour** : lancement du script de mise à jour système configuré ;
 - **Task Manager / Ressources** : accès à l'application et aux mesures système ;
 - **Fermer les applis** : fermeture des fenêtres sélectionnées après confirmation ;
 - **Dropbox** : état du client, dossier synchronisé, derniers fichiers et liens de partage, pause/reprise (par arrêt et relancement du client Linux) ;
@@ -107,7 +107,7 @@ Quick Settings v37 alimente l'anneau des transferts de la barre du haut avec la 
 
 ## 8.8 — Widget Topbar
 
-**Widget Topbar** (archive 2.4.14) remplace **Topbar Center Widget**. Elle regroupe les notes de Grimoire, le lecteur **Semitone**, les notes de **Grimoire**, les notifications et le calendrier. La version 2.3 harmonise le rendu des cartes, les tailles typographiques et l’en-tête Notifications ; le thème clair du Shell est également pris en compte. Voir le [README](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Widget%20Topbar/README.md).
+**Widget Topbar** (archive 2.4.14) remplace **Topbar Center Widget**. Elle regroupe les notes de **Grimoire**, le lecteur **Semitone**, les notifications et le calendrier. La version 2.3 harmonise le rendu des cartes, les tailles typographiques et l’en-tête Notifications ; le thème clair du Shell est également pris en compte. Voir le [README](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Widget%20Topbar/README.md).
 
 ## 8.9 — Power Total
 
