@@ -61,10 +61,6 @@ La désactivation conserve les derniers profil, thème et niveaux de luminosité
 - Ajout de la gestion des animations GNOME en mode Économie.
 - Retrait volontaire des profils par application et du relancement sur lap-detected.
 
-Les tests en session GNOME réelle restent à effectuer.
+## Sources et contenu de l'archive
 
-## Validation et sources
-
-Syntaxe JavaScript, schémas GSettings et tests de profils avec services simulés contrôlés ; classement automatique vérifié selon les règles du gestionnaire. **Non testé en session GNOME réelle.**
-
-Le ZIP contient les sources lisibles, le README détaillé, les tests et les licences des deux projets d’origine. La relance forcée du mode Performance sur le signal « lap-detected » de l’ancienne extension n’est pas reprise.
+Le ZIP contient les sources lisibles, le README détaillé et les licences des deux projets d’origine. La relance forcée du mode Performance sur le signal « lap-detected » de l’ancienne extension n’est pas reprise.

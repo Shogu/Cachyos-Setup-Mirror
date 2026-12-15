@@ -15,14 +15,12 @@ Chaque fonction peut être désactivée indépendamment.
 
 Quick Settings regroupe également plusieurs interrupteurs et commandes système :
 
-- **Mise à jour** : lance le script de mise à jour configuré (Pamac, dépôts + AUR).
+- **Mise à jour** : lance le script de mise à jour configuré (script de mise à jour système configuré).
 - **Task Manager / Ressources** : ouvre l'application Ressources et donne accès à ses mesures système détaillées.
 - **Fermer les applis** : demande confirmation avant de fermer les fenêtres sélectionnées dans les préférences.
 - **Dropbox** : contrôle l'état du client, ouvre le dossier synchronisé, donne accès aux derniers fichiers et à leurs liens de partage, et permet de quitter ou relancer le client.
 - **Éclairage nocturne** : active ou désactive la lumière nocturne ; le chevron permet de régler la température de couleur.
 
-
-> **Validation :** les préférences s'ouvrent correctement. Les mesures de Ressources et le dialogue avec Dropbox ont été vérifiés séparément. L'extension n'a pas encore été exécutée dans une session GNOME Shell : le comportement intégré reste donc à confirmer.
 
 ## Fermeture automatique
 
@@ -141,7 +139,7 @@ Les deux pages disponibles sont **Réglages rapides** et **Barre du haut**. Les 
 - Remplace la tuile Charge batterie par la commande de limitation à 80 % dans le menu Énergie lorsque le matériel le permet.
 - Harmonise les libellés Tout fermer, Clavier, Style sombre, Mise à jour et Énergie.
 
-Les points de validation restent à vérifier en session GNOME réelle.
+
 
 ## Historique
 

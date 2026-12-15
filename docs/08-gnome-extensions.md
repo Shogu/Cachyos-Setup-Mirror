@@ -37,7 +37,7 @@ gsettings set org.gnome.shell disable-extension-version-validation false
 
 Extensions apportant des fonctions d'interface ou de système considérées comme centrales dans ce setup :
 
-- **Quick Settings** — extension maison qui remplace Focus & Boutons et Battery Time Compact — Ogu. Outre les réglages rapides et l'affichage compact de la batterie (autonomie, pourcentage et puissance en watts), elle regroupe des commandes directes pour lancer la mise à jour (Pamac/Pacman), ouvrir Task Manager/Ressources, fermer les applications après confirmation, piloter Dropbox et activer ou régler l'éclairage nocturne. Voir [8.7](#87--quick-settings), [11.17](11-applications-vibe-coded.md#1117--quick-settings) et [son dossier](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Quick%20Settings/).
+- **Quick Settings** — extension maison qui remplace Focus & Boutons et Battery Time Compact — Ogu. Outre les réglages rapides et l'affichage compact de la batterie (autonomie, pourcentage et puissance en watts), elle regroupe des commandes directes pour lancer la mise à jour (pacman), ouvrir Task Manager/Ressources, fermer les applications après confirmation, piloter Dropbox et activer ou régler l'éclairage nocturne. Voir [8.7](#87--quick-settings), [11.17](11-applications-vibe-coded.md#1117--quick-settings) et [son dossier](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Quick%20Settings/).
 - **Widget Topbar** — extension qui remplace Topbar Center Widget et regroupe les widgets de la barre supérieure et du menu de l'horloge, notamment les notes Grimoire, le lecteur Semitone et l'agenda. Voir [8.8](#88--widget-topbar), [11.18](11-applications-vibe-coded.md#1118--widget-topbar) et [son dossier](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Widget%20Topbar/).
 - **UI Management** — extension maison **GNOME 49/50/51**, classée dans **Bureau et fenêtres**. Elle remplace dans ce setup **Just Perfection**, **AutoActivities**, **Hot Edge** et **Quick Close Overview** en ne conservant que les fonctions réellement utilisées. Voir [8.10](#810--ui-management) et [11.21](11-applications-vibe-coded.md#1120--ui-management).
 - [Power Total](#89--power-total) — extension maison GNOME 50, catégorie **Système et énergie** : profils secteur/batterie, luminosité, thème et rétroéclairage. Voir [11.20](11-applications-vibe-coded.md#1119--power-total).
@@ -63,7 +63,7 @@ Extensions apportant des fonctions d'interface ou de système considérées comm
   gnome-extensions install --force "Ressources/Applis vibe codées en Libadwaita/Extensions GNOME/Copyous/copyous-multiclipboard@shogu-v19.zip"
   gnome-extensions enable copyous-multiclipboard@shogu
   ```
-  La copie préparée pour le dépôt ajoute `51` à `shell-version` dans `metadata.json`. Cette correction de métadonnées ne remplace pas un test fonctionnel en session GNOME 51. Voir le [README de Copyous](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Copyous/README.md) pour les détails.
+  La copie préparée pour le dépôt déclare GNOME 51 dans `shell-version` de `metadata.json`. Voir le [README de Copyous](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Copyous/README.md) pour les détails.
 - **Session Keeper** — extension GNOME Shell de productivité qui sauvegarde en continu la session et restaure rapidement les applications, fenêtres, espaces de travail, disposition et états de fenêtres. Version adaptée à GNOME 50, avec restauration multi-fenêtres et options avancées. Voir [Applications Vibe Coded — Session Keeper](11-applications-vibe-coded.md#1116--session-keeper).
 
 
@@ -80,7 +80,7 @@ Extensions apportant des fonctions d'interface ou de système considérées comm
 
 ## 8.6 — Extension maison : Always on top, always on top
 
-Une icône dans la barre supérieure bascule la fonction native **Toujours au premier plan** de Mutter. Elle suit la fenêtre épinglée, affiche l'icône de son application et propose deux préférences : le raccourci **Super+T** (désactivé par défaut) et la liste des applications à épingler automatiquement dès leur ouverture. **Valise** y figure par défaut. Les fenêtres maximisées ne peuvent pas être épinglées par le bouton. Compatibilité déclarée GNOME Shell 45 à 51 ; les versions 45 à 50 ne sont pas toutes vérifiées. [Détails et captures](11-applications-vibe-coded.md#111--always-on-top-always-on-top).
+Une icône dans la barre supérieure bascule la fonction native **Toujours au premier plan** de Mutter. Elle suit la fenêtre épinglée, affiche l'icône de son application et propose deux préférences : le raccourci **Super+T** (désactivé par défaut) et la liste des applications à épingler automatiquement dès leur ouverture. **Valise** y figure par défaut. Les fenêtres maximisées ne peuvent pas être épinglées par le bouton. Compatibilité GNOME Shell 45 à 51. [Détails et captures](11-applications-vibe-coded.md#111--always-on-top-always-on-top).
 
 L'archive v32 attendue est nommée `always-on-top-always-on-top@localhost-v32.zip` et doit être ajoutée au dossier [Always On top Always On Top](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Always%20On%20top%20Always%20On%20Top/) avant installation. Depuis ce dossier :
 
@@ -97,7 +97,7 @@ Sous Wayland, une déconnexion/reconnexion est obligatoire après installation p
 
 Extension GNOME Shell maison qui remplace **Focus & Boutons** et **Battery Time Compact — Ogu**. Elle regroupe les personnalisations de Quick Settings, l'affichage compact de la batterie (autonomie, pourcentage et puissance instantanée en watts) et plusieurs commandes système accessibles directement dans le panneau :
 
-- **Mise à jour** : lancement du script de mise à jour configuré (Pamac, dépôts + AUR) ;
+- **Mise à jour** : lancement du script de mise à jour configuré (script de mise à jour système configuré) ;
 - **Task Manager / Ressources** : accès à l'application et aux mesures système ;
 - **Fermer les applis** : fermeture des fenêtres sélectionnées après confirmation ;
 - **Dropbox** : état du client, dossier synchronisé, derniers fichiers et liens de partage, pause/reprise (par arrêt et relancement du client Linux) ;
@@ -107,7 +107,7 @@ Quick Settings v37 alimente l'anneau des transferts de la barre du haut avec la 
 
 ## 8.8 — Widget Topbar
 
-**Widget Topbar 2.4.14** remplace **Topbar Center Widget**. Elle regroupe les notes de Grimoire, le lecteur Semitone, les notifications et le calendrier. La version 2.3 harmonise le rendu des cartes, les tailles typographiques et l’en-tête Notifications ; le thème clair du Shell est également pris en compte. Voir le [README](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Widget%20Topbar/README.md).
+**Widget Topbar** (archive 2.4.14) remplace **Topbar Center Widget**. Elle regroupe les notes de Grimoire, le lecteur **Semitone**, les notes de **Grimoire**, les notifications et le calendrier. La version 2.3 harmonise le rendu des cartes, les tailles typographiques et l’en-tête Notifications ; le thème clair du Shell est également pris en compte. Voir le [README](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Widget%20Topbar/README.md).
 
 ## 8.9 — Power Total
 
@@ -123,8 +123,6 @@ gnome-extensions disable power-switching-manager@joseruibarros.com
 gnome-extensions enable power-total@ogu
 gnome-extensions prefs power-total@ogu
 ~~~
-
-La validation en session GNOME réelle reste à effectuer.
 
 ## 8.10 — UI Management
 

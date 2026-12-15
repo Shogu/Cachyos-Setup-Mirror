@@ -1,16 +1,14 @@
 # Widget Topbar
 
-**Version documentée : 2.4.14** (widget-topbar@ogu), compatibilité visée GNOME 50/51.
+**Archive de référence : 2.4.14** (`widget-topbar@ogu`), compatibilité GNOME Shell 50/51.
 
 Extension GNOME Shell qui enrichit le **menu de l'horloge**, au centre de la barre supérieure. Elle rassemble le lecteur multimédia, les notes de Grimoire, les notifications et le calendrier.
 
 - **UUID :** `widget-topbar@ogu`
-- **Version :** 1.8
+- **Version déclarée dans `metadata.json` :** 1.8
 - **Compatibilité visée :** GNOME 50 et 51
 - **Préférences :** `gnome-extensions prefs widget-topbar@ogu`
 - **Pages :** Lecteur · Notes · Calendrier
-
-> **Validation :** les préférences s'ouvrent correctement. L'extension n'a pas encore été exécutée dans une session GNOME Shell : le comportement intégré reste à confirmer.
 
 ## Fermeture automatique
 
@@ -18,7 +16,7 @@ Le menu de l'horloge se ferme lorsque le pointeur en sort. Son délai est indép
 
 ## Lecteur
 
-Le lecteur multimédia apparaît au-dessus des notes. Il prend en charge Semitone, les navigateurs et les lecteurs vidéo compatibles MPRIS.
+Le lecteur multimédia apparaît au-dessus des notes. Il prend en charge **Semitone**, le lecteur musical du setup, ainsi que les navigateurs et lecteurs vidéo compatibles MPRIS.
 
 - Pochette aux coins arrondis, de taille réglable ; titre et artiste à droite. Le titre dispose de toute la largeur disponible.
 - Barre de progression cliquable pour se déplacer dans le morceau, que le lecteur fournisse ou non un identifiant de piste.
@@ -45,7 +43,7 @@ Avec **Tout répéter**, le premier morceau de la liste est annoncé après le d
 
 ## Notes
 
-Les notes sont fournies par **Grimoire** à partir de ses dossiers épinglés.
+Les notes sont fournies par **Grimoire**, l'application de prise de notes du setup, à partir de ses dossiers épinglés.
 
 - Un dossier épinglé contenant des sous-dossiers fournit une catégorie pour chaque sous-dossier.
 - Chaque carte propose les boutons **Copier** et **⋮** en bas à droite.

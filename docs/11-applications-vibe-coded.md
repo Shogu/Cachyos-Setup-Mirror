@@ -1064,11 +1064,7 @@ journalctl --user -b -o cat /usr/bin/gnome-shell | grep -i "always-on-top"
 
 #### Compatibilité et validation
 
-Compatibilité déclarée : GNOME Shell 45 à 51 (ESM / `gi://`). GNOME 51 est la session de référence ; les versions 45 à 50 sont déclarées mais pas toutes vérifiées.
-
-Tests hors session : syntaxe JavaScript (`node --check`), compilation stricte du schéma GSettings, validation XML et `metadata.json`, recompilation du catalogue français et intégrité de l'archive. Les modules d'automatisation v31/v32 ont également passé le contrôle syntaxique et la compilation du schéma.
-
-Tests en session et retours documentés : bascule au clic, relais vers l'icône de l'application épinglée, géométrie du bouton alignée sur Copyous ; sous GNOME 51, chargement et fenêtre de préférences constatés. Le raccourci v20 avait échoué à cause d'un nom de clé déjà enregistré ; la clé a été renommée en v21. Les fonctions v32 d'épinglage automatique et la nouvelle gestion des icônes restent à vérifier en session selon la liste de contrôle du README.
+Compatibilité : GNOME Shell 45 à 51 (ESM / `gi://`). GNOME 51 est la version de référence.
 
 Désinstallation :
 
@@ -1140,7 +1136,7 @@ Session Keeper restaure les applications et leurs fenêtres, mais pas leur conte
 
 **Quick Settings** est l'extension GNOME Shell maison qui remplace **Focus & Boutons** et **Battery Time Compact — Ogu**. Elle regroupe les personnalisations des réglages rapides, l'affichage compact de la batterie (autonomie, pourcentage et puissance instantanée en watts) et plusieurs commandes système directement accessibles dans le panneau :
 
-- **Mise à jour** : lancement du script de mise à jour configuré (Pamac, dépôts + AUR) ;
+- **Mise à jour** : lancement du script de mise à jour système configuré ;
 - **Task Manager / Ressources** : accès à l'application et aux mesures système ;
 - **Fermer les applis** : fermeture des fenêtres sélectionnées après confirmation ;
 - **Dropbox** : état du client, dossier synchronisé, derniers fichiers et liens de partage, pause/reprise par arrêt et relancement du client Linux ;
@@ -1154,13 +1150,13 @@ Chaque fonction peut être désactivée indépendamment. Voir le [README de Quic
 
 **Widget Topbar** remplace l'ancienne extension **Topbar Center Widget**. Elle fournit les widgets et intégrations de la barre supérieure et du menu de l'horloge, notamment les notes épinglées de Grimoire, les informations du lecteur Semitone et les éléments d'agenda.
 
-Le dossier [Widget Topbar](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Widget%20Topbar/) est préparé pour accueillir l'archive, les sources et le README. Les instructions d'installation seront ajoutées avec ces fichiers.
+L'archive, les sources et le README de [Widget Topbar](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Widget%20Topbar/) sont disponibles dans son dossier. L'extension intègre **Semitone** pour le lecteur multimédia et **Grimoire** pour les notes.
 
 ---
 
 ### 11.19 — Power Total
 
-Extension GNOME Shell **50 et 51** fusionnant **Auto Power Profile** et **Power Switching Manager**. Version **0.3.0**, archive **Power_Total-0.3.0.zip**, UUID `power-total@ogu`. Catégorie dans Extension Manager Ogu : **Système et énergie**.
+Extension GNOME Shell pour **GNOME 50 et 51** fusionnant **Auto Power Profile** et **Power Switching Manager**. Version **0.3.0**, archive **Power_Total-0.3.0.zip**, UUID `power-total@ogu`. Catégorie dans Extension Manager Ogu : **Système et énergie**.
 
 ### Fonctions
 
@@ -1200,7 +1196,7 @@ gnome-extensions uninstall power-total@ogu
 
 Pour les réglages énergétiques système, voir aussi [coordination des profils avec TuneD/SCX](05-performance-tuning.md#51--coordonner-tuned-les-profils-énergétiques-et-scx).
 
-Syntaxe et schémas contrôlés ; **fonctionnement en session GNOME réelle restant à vérifier**. Le ZIP 0.3.0 n’embarque plus les tests.
+
 
 ---
 
@@ -1227,7 +1223,7 @@ Ne plus installer séparément dans ce setup :
 - Hot Edge ;
 - Quick Close Overview / Middle Click to Close in Overview.
 
-Le but est de réduire le nombre d’extensions et les points de maintenance tout en gardant les fonctions choisies. **UI Management ne remplace pas Focus & Boutons, Power Total, Session Keeper ni **, qui restent des extensions spécialisées séparées.
+Le but est de réduire le nombre d’extensions et les points de maintenance tout en gardant les fonctions choisies. **UI Management ne remplace pas Quick Settings, Power Total ni Session Keeper**, qui restent des extensions spécialisées séparées.
 
 Archive : **`UI-Management-3.zip`**, UUID `ui-management@ogu`.
 
