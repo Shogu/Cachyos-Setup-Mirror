@@ -15,7 +15,7 @@ Chaque fonction peut être désactivée indépendamment.
 
 Quick Settings regroupe également plusieurs interrupteurs et commandes système :
 
-- **Mise à jour** : lance le script de mise à jour configuré (script de mise à jour système configuré).
+- **Mise à jour** : lance le script de mise à jour système configuré.
 - **Task Manager / Ressources** : ouvre l'application Ressources et donne accès à ses mesures système détaillées.
 - **Fermer les applis** : demande confirmation avant de fermer les fenêtres sélectionnées dans les préférences.
 - **Dropbox** : contrôle l'état du client, ouvre le dossier synchronisé, donne accès aux derniers fichiers et à leurs liens de partage, et permet de quitter ou relancer le client.

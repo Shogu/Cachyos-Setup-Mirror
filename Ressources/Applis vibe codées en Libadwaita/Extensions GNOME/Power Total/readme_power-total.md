@@ -35,7 +35,7 @@ Si une ancienne extension n’est pas installée, sa commande de désactivation 
 
 ## Classement et réglages
 
-Dans Extension Manager Ogu, sélectionner **Catégorie automatique** pour obtenir **Système et énergie**. La description de la version 0.1.1 contient le mot « énergie » reconnu par le gestionnaire ; un classement manuel reste prioritaire.
+Dans Extension Manager Ogu, sélectionner **Catégorie automatique** pour obtenir **Système et énergie**. La description contient le mot « énergie » reconnu par le gestionnaire ; un classement manuel reste prioritaire.
 
 Si le module de luminosité est utilisé, désactiver la luminosité automatique de GNOME pour éviter deux réglages concurrents :
 
