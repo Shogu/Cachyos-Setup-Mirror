@@ -36,7 +36,7 @@ Les blocs **Auto Activities**, **Hot Edge** et **Quick Close in Overview** reste
 
 ## Archive
 
-Archive actuelle : `UI-Management-3.zip` (version **3**, UUID `ui-management@ogu`, `shell-version` 49, 50 et 51). `UI Management.zip` a le même contenu.
+Archive unique conservée : `UI-Management-3.zip` (version **3**, UUID `ui-management@ogu`, `shell-version` 49, 50 et 51).
 
 Depuis la racine du dépôt :
 
