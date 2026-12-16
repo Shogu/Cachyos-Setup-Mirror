@@ -1,4 +1,4 @@
-# Quick Settings v55
+# Quick Settings v57
 
 Extension GNOME Shell 50 et 51 pour la zone des Quick Settings : tuiles, menu et icônes à droite de la barre du haut.
 
@@ -61,4 +61,6 @@ GNOME Shell 51.2, avec de fausses applis Fret et Grabber. GNOME 50 : déclaré c
 
 ## Versions
 
+- **v57** : L'anneau des transferts a la taille des icônes voisines, même quand le texte est agrandi.
+- **v56** : Noms GNOME 51 pour GioUnix : plus d'avertissement dans le journal.
 - **v55** : tuile Minuteur retirée.

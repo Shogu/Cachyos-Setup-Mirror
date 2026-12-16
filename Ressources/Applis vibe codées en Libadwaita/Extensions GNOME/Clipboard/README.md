@@ -1,4 +1,4 @@
-# Clipboard v1.4
+# Clipboard v1.5
 
 Extension GNOME Shell 50 et 51 : historique du presse-papiers.
 
@@ -38,6 +38,7 @@ L'historique enregistre le chemin complet des images. Si ce dossier change de no
 
 ## Versions
 
+- **1.5** : Noms GNOME 51 pour les boutons de souris : plus d'avertissement dans le journal.
 - **1.4** : 7 502 lignes de JavaScript. Seule libgda 6 est prise en charge (paquet `libgda6`) ; le code pour libgda 5 est retiré. Format de l'historique inchangé.
 - **1.3** : 7 697 lignes de JavaScript. Couleurs lues par GNOME (Cogl et Pango) : `#rrggbb`, `rgb()`, `hsl()` et les 148 noms CSS ; plus `hwb`, `lab`, `lch`, `oklab`, `oklch` ni `color()`. Feuilles de style réduites de 30 %, même affichage.
 - **1.2** : 8 492 lignes de JavaScript. Les 47 réglages devenus invisibles dans les préférences (position, marges, orientation, compteurs, aperçus…) sont fixés aux valeurs de décembre 2026 : même affichage. Recherche simplifiée, sans tenir compte des accents ni des majuscules. Corrigés : flèche Bas depuis la recherche, miniature des PDF et vidéos copiés.

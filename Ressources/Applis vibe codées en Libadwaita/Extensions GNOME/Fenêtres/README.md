@@ -1,4 +1,4 @@
-# Fenêtres v1.4
+# Fenêtres v1.5
 
 Extension GNOME Shell 50 et 51 qui réunit tout ce qui touche aux fenêtres et à la vue d'ensemble.
 
@@ -99,3 +99,7 @@ Testée dans GNOME Shell 51.2 : glisser-déposer du Tiling, paire liée, premier
 - Auto Activities, Hot Edge et Quick Close in Overview
 
 L'ensemble est distribué sous GPL-3.0. Voir `LICENSE`.
+
+## Versions
+
+- **v1.5** : Corrigé : erreur dans le journal à la déconnexion (ouverture automatique de la vue d'ensemble).

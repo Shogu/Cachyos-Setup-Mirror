@@ -1070,7 +1070,7 @@ Voir aussi [coordination des profils avec TuneD/SCX](05-performance-tuning.md#51
 
 Extension GNOME Shell maison **50 et 51** pour la barre du haut et le menu de l'horloge. UUID : `topbar@ogu`. Anciennement Widget Topbar (`widget-topbar@ogu`).
 
-**Version : 1.2.** Archive : `topbar-1.2.zip`, sources dans `topbar-sources-1.2.tar.gz` ([dossier Topbar](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Topbar/)). La **1.2** retire la carte autour du calendrier et « Temps restant » sur les rendez-vous (« dans 25 min », « encore 6 jours ») — seule la mention « en cours » reste.
+**Version : 1.4.** Archive : `topbar-1.4.zip`, sources dans `topbar-sources-1.4.tar.gz` ([dossier Topbar](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Topbar/)). La **1.4** fait prendre à l'icône animée du lecteur la taille des icônes voisines, même quand le texte est agrandi. La **1.3** utilise les noms GNOME 51 pour `GioUnix` et les boutons de souris : plus d'avertissement dans le journal. La **1.2** retire la carte autour du calendrier et « Temps restant » sur les rendez-vous (« dans 25 min », « encore 6 jours ») — seule la mention « en cours » reste.
 
 #### Barre du haut
 
@@ -1096,7 +1096,7 @@ Page « Barre » des préférences, un interrupteur par fonction. Tout est activ
 #### Installation
 
 ```fish
-gnome-extensions install --force topbar-1.2.zip
+gnome-extensions install --force topbar-1.4.zip
 ```
 
 Se déconnecter puis se reconnecter, activer :
@@ -1120,9 +1120,9 @@ gnome-extensions uninstall topbar@ogu
 
 Extension GNOME Shell maison **50 et 51** pour la zone des Quick Settings : tuiles, menu et icônes à droite de la barre du haut. UUID : `quick-settings@ogu`, inchangé. Les réglages sont conservés.
 
-**Version : v55.** Archive : `quick-settings-55.zip`, sources dans `quick-settings-sources-55.tar.gz` ([dossier Quick Settings](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Quick%20Settings/)).
+**Version : v57.** Archive : `quick-settings-57.zip`, sources dans `quick-settings-sources-57.tar.gz` ([dossier Quick Settings](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Quick%20Settings/)).
 
-La **v55** retire la tuile Minuteur. La **v54** ajoute « Prévenir avant d'éteindre » (`shutdown-guard`) : la fenêtre de confirmation de GNOME (Éteindre, Redémarrer, Reconnexion) signale une mise à jour ou un transfert en cours — « Annuler » est alors présélectionné, le compte à rebours de 60 secondes est coupé et le bouton devient « Éteindre quand même ». Sont détectés : la mise à jour du système (script de la tuile en marche, ou Pacman au travail, `/var/lib/pacman/db.lck` de moins de deux heures — Pamac et terminal compris) et les transferts de Fret et Grabber (pas Dropbox, qui reprend tout seul). `poweroff` et `reboot` lancés dans un terminal n'affichent pas cette fenêtre : aucun avertissement. Le détail de Ressources affiche aussi l'ordonnanceur du processeur : « lavd », « cosmos », « BORE » ou « EEVDF ». La **v53** ajoutait un seul réglage, `hide-screenshot`, qui masque « Capture d'écran » dans les Quick Settings et dans le menu des fenêtres ; « Limiter la charge » et la bulle « Charge arrêtée » ont été retirés, la batterie ne gère pas de limite. La **v52** a retiré la tuile Projecteur et la liste des applis à garder — « Tout fermer » ferme toutes les fenêtres. La **v51** attend que GNOME ait créé ses tuiles au démarrage : activée trop tôt, la v50 perdait jusqu'à huit fonctions (textes de la batterie, boutons scindés, « Énergie », Clavier, Éclairage nocturne…). Depuis la v47, l'anneau des transferts est dans la zone des Quick Settings et les tuiles Ne pas déranger et Mode avion sont masquées par défaut (reprises d'UI Management).
+La **v57** fait prendre à l'anneau des transferts la taille des icônes voisines, même quand le texte est agrandi. La **v56** utilise les noms GNOME 51 pour `GioUnix` : plus d'avertissement dans le journal. La **v55** retire la tuile Minuteur. La **v54** ajoute « Prévenir avant d'éteindre » (`shutdown-guard`) : la fenêtre de confirmation de GNOME (Éteindre, Redémarrer, Reconnexion) signale une mise à jour ou un transfert en cours — « Annuler » est alors présélectionné, le compte à rebours de 60 secondes est coupé et le bouton devient « Éteindre quand même ». Sont détectés : la mise à jour du système (script de la tuile en marche, ou Pacman au travail, `/var/lib/pacman/db.lck` de moins de deux heures — Pamac et terminal compris) et les transferts de Fret et Grabber (pas Dropbox, qui reprend tout seul). `poweroff` et `reboot` lancés dans un terminal n'affichent pas cette fenêtre : aucun avertissement. Le détail de Ressources affiche aussi l'ordonnanceur du processeur : « lavd », « cosmos », « BORE » ou « EEVDF ». La **v53** ajoutait un seul réglage, `hide-screenshot`, qui masque « Capture d'écran » dans les Quick Settings et dans le menu des fenêtres ; « Limiter la charge » et la bulle « Charge arrêtée » ont été retirés, la batterie ne gère pas de limite. La **v52** a retiré la tuile Projecteur et la liste des applis à garder — « Tout fermer » ferme toutes les fenêtres. La **v51** attend que GNOME ait créé ses tuiles au démarrage : activée trop tôt, la v50 perdait jusqu'à huit fonctions (textes de la batterie, boutons scindés, « Énergie », Clavier, Éclairage nocturne…). Depuis la v47, l'anneau des transferts est dans la zone des Quick Settings et les tuiles Ne pas déranger et Mode avion sont masquées par défaut (reprises d'UI Management).
 
 #### Anneau des transferts
 
@@ -1135,7 +1135,7 @@ La **v55** retire la tuile Minuteur. La **v54** ajoute « Prévenir avant d'éte
 #### Installation
 
 ```fish
-gnome-extensions install --force quick-settings-55.zip
+gnome-extensions install --force quick-settings-57.zip
 ```
 
 Se déconnecter puis se reconnecter, activer :
@@ -1157,7 +1157,7 @@ gnome-extensions uninstall quick-settings@ogu
 
 Extension GNOME Shell maison **50 et 51** qui réunit tout ce qui touche aux fenêtres et à la vue d'ensemble. UUID : `fenetres@ogu`. Tout est activé par défaut, avec les réglages utilisés en décembre 2026 : rien à régler après une réinstallation.
 
-**Version : 1.4.** Archive : `fenetres-1.4.zip`, sources dans `fenetres-sources-1.4.tar.gz` ([dossier Fenêtres](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Fenêtres/)).
+**Version : 1.5.** Archive : `fenetres-1.5.zip`, sources dans `fenetres-sources-1.5.tar.gz` ([dossier Fenêtres](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Fenêtres/)). La **1.5** corrige l'erreur dans le journal à la déconnexion (`_searchController is undefined` lors de l'ouverture automatique de la vue d'ensemble en fin de session).
 
 #### Remplace
 
@@ -1202,7 +1202,7 @@ Chacune a son interrupteur. Si l'une échoue au démarrage, les autres fonctionn
 #### Installation
 
 ```fish
-gnome-extensions install --force fenetres-1.4.zip
+gnome-extensions install --force fenetres-1.5.zip
 ```
 
 Se déconnecter puis se reconnecter, activer :
@@ -1226,7 +1226,7 @@ gnome-extensions uninstall fenetres@ogu
 
 Extension GNOME Shell maison **50 et 51** : historique du presse-papiers. UUID : `clipboard@ogu`. Anciennement Copyous (multiclipboard), `copyous-multiclipboard@shogu`.
 
-**Version : 1.4.** Archive : `clipboard-1.4.zip`, sources dans `clipboard-sources-1.4.tar.gz` ([dossier Clipboard](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Clipboard/)). La **1.4** allège encore le code (7 502 lignes contre 8 492) : seule libgda 6 est prise en charge (paquet `libgda6`), le code pour libgda 5 est retiré, format de l'historique inchangé. La **1.3** (7 697 lignes) faisait lire les couleurs par GNOME (Cogl et Pango) : `#rrggbb`, `rgb()`, `hsl()` et les 148 noms CSS, plus `hwb`, `lab`, `lch`, `oklab`, `oklch` ni `color()` ; feuilles de style réduites de 30 %, même affichage. La **1.2** allégeait encore le code (8 492 lignes contre 10 145) : 47 réglages devenus invisibles dans les préférences (position, marges, orientation, compteurs, aperçus…) sont fixés aux valeurs de décembre 2026 — le même affichage, comparé image par image avec la 1.1. La recherche est simplifiée, sans tenir compte des accents ni des majuscules. Corrigés : la flèche Bas depuis la recherche (elle revenait à la liste), et la miniature des PDF et vidéos copiés. La **1.1** avait allégé l'extension (16 005 → 10 145 lignes) et réduit les préférences à une page : retirés le son et les notifications à la copie, les thèmes Yaru, contraste élevé et couleurs personnalisées, les profils, l'historique au format JSON, la commande D-Bus, les mesures de diagnostic, les anciennes migrations, la modification d'un élément ou de son titre (les titres existants restent affichés) et les applis exclues ; l'historique et les réglages de la 1.0 étaient repris tels quels.
+**Version : 1.5.** Archive : `clipboard-1.5.zip`, sources dans `clipboard-sources-1.5.tar.gz` ([dossier Clipboard](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Clipboard/)). La **1.5** utilise les noms GNOME 51 pour les boutons de souris : plus d'avertissement dans le journal. La **1.4** allège encore le code (7 502 lignes contre 8 492) : seule libgda 6 est prise en charge (paquet `libgda6`), le code pour libgda 5 est retiré, format de l'historique inchangé. La **1.3** (7 697 lignes) faisait lire les couleurs par GNOME (Cogl et Pango) : `#rrggbb`, `rgb()`, `hsl()` et les 148 noms CSS, plus `hwb`, `lab`, `lch`, `oklab`, `oklch` ni `color()` ; feuilles de style réduites de 30 %, même affichage. La **1.2** allégeait encore le code (8 492 lignes contre 10 145) : 47 réglages devenus invisibles dans les préférences (position, marges, orientation, compteurs, aperçus…) sont fixés aux valeurs de décembre 2026 — le même affichage, comparé image par image avec la 1.1. La recherche est simplifiée, sans tenir compte des accents ni des majuscules. Corrigés : la flèche Bas depuis la recherche (elle revenait à la liste), et la miniature des PDF et vidéos copiés. La **1.1** avait allégé l'extension (16 005 → 10 145 lignes) et réduit les préférences à une page : retirés le son et les notifications à la copie, les thèmes Yaru, contraste élevé et couleurs personnalisées, les profils, l'historique au format JSON, la commande D-Bus, les mesures de diagnostic, les anciennes migrations, la modification d'un élément ou de son titre (les titres existants restent affichés) et les applis exclues ; l'historique et les réglages de la 1.0 étaient repris tels quels.
 
 #### Utilisation
 
@@ -1254,7 +1254,7 @@ Dépendance : `libgda6`, pour garder l'historique. Sans elle, un message prévie
 
 ```fish
 sudo pacman -S --needed libgda6
-gnome-extensions install --force clipboard-1.4.zip
+gnome-extensions install --force clipboard-1.5.zip
 ```
 
 Se déconnecter puis se reconnecter, activer :
