@@ -1,4 +1,4 @@
-# Topbar v1.1
+# Topbar v1.2
 
 Extension GNOME Shell 50 et 51 pour la barre du haut et le menu de l'horloge.
 
@@ -41,3 +41,7 @@ GNOME Shell 51.2, sur deux écrans : rendu identique à l'ancien montage (UI Man
 - Just Perfection, Javad Rahmatzadeh, GPL-3.0-only (éléments masqués)
 
 L'ensemble est distribué sous GPL-3.0. Voir `LICENSE`.
+
+## Versions
+
+- **v1.2** : « Temps restant » retiré (« dans 25 min », « encore 6 jours »). « en cours » reste.

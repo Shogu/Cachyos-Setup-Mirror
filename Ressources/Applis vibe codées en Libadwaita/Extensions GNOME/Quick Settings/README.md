@@ -1,4 +1,4 @@
-# Quick Settings v54
+# Quick Settings v55
 
 Extension GNOME Shell 50 et 51 pour la zone des Quick Settings : tuiles, menu et icônes à droite de la barre du haut.
 
@@ -58,3 +58,7 @@ Installation, reprise des réglages et suppression des anciennes extensions : vo
 ## Tests
 
 GNOME Shell 51.2, avec de fausses applis Fret et Grabber. GNOME 50 : déclaré compatible, non testé.
+
+## Versions
+
+- **v55** : tuile Minuteur retirée.

@@ -1,4 +1,4 @@
-# Clipboard v1.2
+# Clipboard v1.4
 
 Extension GNOME Shell 50 et 51 : historique du presse-papiers.
 
@@ -38,6 +38,8 @@ L'historique enregistre le chemin complet des images. Si ce dossier change de no
 
 ## Versions
 
+- **1.4** : 7 502 lignes de JavaScript. Seule libgda 6 est prise en charge (paquet `libgda6`) ; le code pour libgda 5 est retiré. Format de l'historique inchangé.
+- **1.3** : 7 697 lignes de JavaScript. Couleurs lues par GNOME (Cogl et Pango) : `#rrggbb`, `rgb()`, `hsl()` et les 148 noms CSS ; plus `hwb`, `lab`, `lch`, `oklab`, `oklch` ni `color()`. Feuilles de style réduites de 30 %, même affichage.
 - **1.2** : 8 492 lignes de JavaScript. Les 47 réglages devenus invisibles dans les préférences (position, marges, orientation, compteurs, aperçus…) sont fixés aux valeurs de décembre 2026 : même affichage. Recherche simplifiée, sans tenir compte des accents ni des majuscules. Corrigés : flèche Bas depuis la recherche, miniature des PDF et vidéos copiés.
 - **1.1** : version allégée, de 16 005 à 10 145 lignes de JavaScript. Préférences réduites à une page. Retirés : son et notifications à la copie, thèmes Yaru, contraste élevé et couleurs personnalisées, profils, historique au format JSON, commande D-Bus, mesures de diagnostic, anciennes migrations, modification d'un élément ou de son titre (les titres existants restent affichés), applis exclues. Les copies signalées secrètes par un gestionnaire de mots de passe restent ignorées. L'historique et les réglages de la 1.0 sont repris tels quels.
 - **1.0** : Copyous (multiclipboard) devient Clipboard. Réglages de décembre 2026 par défaut. Seule la traduction française est conservée. Feuille de style des préférences de nouveau chargée : son chemin était faux.
