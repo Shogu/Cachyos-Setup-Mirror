@@ -276,27 +276,24 @@ function __table_lines
     end
 end
 
-# Pac-Man (clin d'œil à ILoveCandy) pendant la recherche des mises à jour. Position = estimation
-# calée sur la durée de la dernière recherche (~), jamais en avance sur la prochaine tâche
-# terminée et jamais en arrière ; les tâches terminées se cochent. Usage : __search_bar secondes
-# (globaux : __sp_pids, __sp_names). Écrit la durée mesurée dans $__sp_elapsed.
+# Pac-Man (clin d'œil à ILoveCandy) pendant la recherche : une ligne de Pac-Man, puis une ligne
+# par recherche (dépôts, AUR, actualités) avec une coche à droite. Position = estimation calée sur
+# la durée de la dernière recherche, jamais en arrière et jamais devant une recherche non terminée.
+# Une recherche est terminée quand son fichier de statut n'est plus vide (et non plus selon le
+# processus, qui peut rester visible après sa fin). Usage : __search_bar secondes
+# (globaux : __sp_status, __sp_names). Écrit la durée mesurée dans $__sp_elapsed.
 function __search_bar -a expected
-    set -l n (count $__sp_pids)
+    set -l n (count $__sp_names)
     set -l width 20
     set -l t0 (date +%s.%N)
     set -l prev 0
     set -l frame 0
+    set -l first 1
     printf '\e[?25l'
     while true
         set -l done 0
-        set -l tags
         for i in (seq $n)
-            if kill -0 $__sp_pids[$i] 2>/dev/null
-                set -a tags (__fg $DIM "$__sp_names[$i] …")
-            else
-                set done (math $done + 1)
-                set -a tags (__fg $GREEN "$__sp_names[$i] ✔")
-            end
+            test -s $__sp_status[$i]; and set done (math $done + 1)
         end
         set -l el (math (date +%s.%N) - $t0)
         set -l lo (math "$done / $n")
@@ -309,11 +306,20 @@ function __search_bar -a expected
         set -l idx (math --scale=0 "round($pos * ($width - 1))")
         set -l mouth ' C'
         test (math $frame % 2) -eq 1; and set mouth ' c'
-        # Image construite d'abord, puis écrite d'un seul coup : \r + texte + effacement de fin de
-        # ligne (et non « effacer puis écrire », qui fait clignoter toute la ligne).
         set -l left (string repeat -n $idx '  ')
         set -l right (string repeat -n (math $width - $idx - 1) ' o')
-        printf '\r  %s[%s%s%s%s%s ] ~%s  %s\e[K' (set_color --bold $DIM) "$left" (set_color --bold f5c211) "$mouth" (set_color normal)(set_color --bold $DIM) "$right" (set_color normal) (string join (__fg $DIM ' · ') $tags)
+        # Redessin du bloc : on remonte à sa 1re ligne, puis chaque ligne est réécrite entière.
+        test $first -eq 0; and printf '\e[%dA' (math $n + 1)
+        set first 0
+        printf '\r\e[K  %s[%s%s%s%s%s ]\n' (set_color --bold $DIM) "$left" (set_color --bold f5c211) "$mouth" (set_color normal)(set_color --bold $DIM)"$right"(set_color normal)
+        for i in (seq $n)
+            set -l name (string pad -w 12 -- $__sp_names[$i])
+            if test -s $__sp_status[$i]
+                printf '\r\e[K    %s  %s\n' (__fg $GREEN "$name") (__fg $GREEN '✔')
+            else
+                printf '\r\e[K    %s  %s\n' (__fg $DIM "$name") (__fg $DIM '…')
+            end
+        end
         if test $done -ge $n
             set -g __sp_elapsed $el
             break
@@ -321,7 +327,7 @@ function __search_bar -a expected
         set frame (math $frame + 1)
         sleep 0.1
     end
-    printf '\r\e[K\e[?25h'
+    printf '\e[?25h'
 end
 
 # --- En-tête ---------------------------------------------------
@@ -360,18 +366,18 @@ set -l cu_st (mktemp)
 set -l au_out (mktemp)
 set -l au_st (mktemp)
 set -l feed_out (mktemp)
+set -l feed_st (mktemp)
 # Vrais processus (sh -c) : un bloc fish « begin … end & » ne tourne pas en
-# arrière-plan dans un script.
+# arrière-plan dans un script. Chaque recherche écrit son code de retour dans
+# un fichier de statut : c'est ce fichier qui dit qu'elle est terminée.
+set -g __sp_names actualités dépôts AUR
+set -g __sp_status $feed_st $cu_st $au_st
 sh -c 'checkupdates >"$1" 2>"$2"; echo $? >"$3"' sh $cu_out $cu_err $cu_st &
-set -g __sp_pids $last_pid
-set -g __sp_names dépôts
 sh -c 'pamac checkupdates --aur -q >"$1" 2>/dev/null; echo $? >"$2"' sh $au_out $au_st &
-set -a __sp_pids $last_pid
-set -a __sp_names AUR
 if command -q curl
-    curl -s --max-time 10 https://archlinux.org/feeds/news/ >$feed_out &
-    set -a __sp_pids $last_pid
-    set -a __sp_names actualités
+    sh -c 'curl -s --max-time 10 https://archlinux.org/feeds/news/ >"$1"; echo $? >"$2"' sh $feed_out $feed_st &
+else
+    echo 127 >$feed_st
 end
 # Durée de la dernière recherche (secondes), bornée ; sert à caler Pac-Man.
 set -l sd (set -q XDG_STATE_HOME; and echo $XDG_STATE_HOME; or echo $HOME/.local/state)/update-system
@@ -382,6 +388,7 @@ if test -r $sd/search-duration
 end
 set expected (math "min(max($expected, 2), 60)")
 __search_bar $expected
+rm -f -- $feed_st
 mkdir -p $sd
 printf '%s\n' (math -s2 "($expected + $__sp_elapsed) / 2") >$sd/search-duration
 
@@ -634,14 +641,6 @@ if test $std_count -gt 0
             progress("-", "Préparation", "");
             $cache = $ENV{UPD_CACHE} || "";
             $cache =~ s{/+$}{};
-            if ($cache ne "" && $ENV{UPD_PKGS} && open(my $lf, "<", $ENV{UPD_PKGS})) {
-                while (my $l = <$lf>) {
-                    chomp $l;
-                    my ($fn, $sz) = split(/\|/, $l);
-                    push @pkgs, [$fn, $sz] if $fn && $sz;
-                }
-                close $lf;
-            }
         }
         sub flush_hook {
             return unless defined $desc;
@@ -665,6 +664,13 @@ if test $std_count -gt 0
         {
         my $plain = $_ =~ s/\e\[[0-9;]*m//gr;
         stop_anim() if $anim && $amode eq "dl" && $plain =~ /^\s*\(\s*\d+\s*\/\s*\d+\)/;
+        # Récapitulatif de pacman : taille totale à télécharger (base de la barre de téléchargement).
+        if ($plain =~ /^(?:Taille totale du téléchargement|Total Download Size)\s*:\s*([0-9]+(?:[.,][0-9]+)?)\s*(B|o|KiB|Ko|MiB|Mo|GiB|Go)/i) {
+            my ($num, $unit) = ($1, lc $2);
+            my %m = (b => 1, o => 1, kib => 1024, ko => 1024, mib => 1048576, mo => 1048576, gib => 1073741824, go => 1073741824);
+            $num =~ s/,/./;
+            $total_dl = int($num * $m{$unit});
+        }
         if ($skip) {
             $skip = 0 if $plain =~ /^\s*$/;
             next;
@@ -717,7 +723,8 @@ if test $std_count -gt 0
         #                     d’après la liste des paquets et leurs tailles ;
         #  - installation   : paquet n sur N (compteur de pacman).
         use IO::Select;
-        use Time::HiRes qw(time);
+        use Time::HiRes qw(time sleep);
+        our $dl_min = 4;   # secondes minimum d’animation de la barre de téléchargement
         $| = 1;
         $aw = 20;
         $ap = 0;
@@ -726,6 +733,7 @@ if test $std_count -gt 0
         $adrawn = 0;
         $anim = 0;
         $amode = "";
+        $total_dl = 0;
         sub hr {
             my $n = shift;
             return sprintf("%d o", $n) if $n < 1024;
@@ -739,13 +747,19 @@ if test $std_count -gt 0
             return "$s s" if $s < 60;
             return int($s / 60) . " min " . sprintf("%02d", $s % 60) . " s";
         }
+        # Octets reçus : fichiers du cache créés ou modifiés depuis le début du téléchargement
+        # (pacman écrit chaque paquet dans un « .part », puis le renomme).
         sub dl_bytes {
+            return 0 unless $cache ne "" && opendir(my $dh, $cache);
             my $sum = 0;
-            for my $e (@pkgs) {
-                my $path = "$cache/$e->[0]";
-                if (-e $path) { $sum += $e->[1]; }
-                elsif (-e "$path.part") { $sum += (-s "$path.part") || 0; }
+            for my $f (readdir $dh) {
+                next if $f =~ /^\./;
+                my $p = "$cache/$f";
+                next unless -f $p;
+                my @st = stat($p);
+                $sum += $st[7] if $st[9] >= $dl_t0;
             }
+            closedir $dh;
             return $sum;
         }
         sub start_anim {
@@ -755,14 +769,14 @@ if test $std_count -gt 0
             $ap = 0;
             $adrawn = 0;
             if ($amode eq "dl") {
-                $dl_t0 = time;
+                $dl_t0 = int(time);   # entier : comparé aux dates de modification des fichiers
+                $dl_hr0 = time;
                 @samples = ();
                 $last_prog = -1;
-                $dl_already = dl_bytes();
-                my $all = 0;
-                $all += $_->[1] for @pkgs;
-                $dl_total = $all - $dl_already;
-                $dl_total = 0 if $dl_total < 0;
+                $dl_already = 0;
+                $dl_shown = 0;
+                $dl_complete = 0;
+                $dl_total = $total_dl // 0;
             } elsif ($amode eq "inst") {
                 $inst_n = 0;
                 $inst_N = 1;
@@ -776,9 +790,16 @@ if test $std_count -gt 0
         }
         sub stop_anim {
             return unless $anim;
+            # Téléchargement déjà fini (cache local, réseau rapide) : la barre finit son
+            # animation avant le résumé, sinon on ne voit rien.
+            draw_anim(0) if $amode eq "dl" && $dl_total > 0 && !$dl_complete;   # mesure l’état réel avant l’arrêt
+            while ($amode eq "dl" && $dl_complete && $dl_shown < 1) {
+                draw_anim(1);
+                sleep 0.12;
+            }
             erase_anim();
             if ($amode eq "dl" && $dl_total > 0) {
-                my $took = time - $dl_t0;
+                my $took = time - $dl_hr0;
                 $took = 1 if $took < 1;
                 print "${bar}\e[32m✔\e[0m \e[1;38;2;154;153;150m" . hr($dl_total) . " téléchargés en " . dur($took) . "\e[0m\n";
             }
@@ -802,6 +823,13 @@ if test $std_count -gt 0
                     $speed = ($cur - $samples[0][1]) / $dt if $dt > 0.4;
                 }
                 my $frac = $cur / $dl_total;
+                if ($cur >= $dl_total * 0.995) {   # tolérance : le total est arrondi au 0,1 Ko
+                    $dl_complete = 1;
+                    my $e = (time - $dl_hr0) / $dl_min;
+                    $frac = $e < 1 ? $e : 1;
+                }
+                $frac = $dl_shown if $frac < $dl_shown;   # la barre ne recule jamais
+                $dl_shown = $frac;
                 $pos = int($frac * ($aw - 1) + 0.5);
                 $text = sprintf("%3d %%  %s / %s", int($frac * 100), hr($cur), hr($dl_total));
                 if ($speed > 1024) {
@@ -930,4 +958,7 @@ echo $$ > "$flag"
 
 # Fenêtre Ptyxis maximisée, instance autonome : la commande ne rend la main
 # qu'à la fermeture de la fenêtre.
+# Les surcharges GResources de Nautilus (G_RESOURCE_OVERLAYS) ne servent pas ici et
+# font afficher « GLib-GIO-Message » à chaque programme GIO lancé : on les retire.
+unset G_RESOURCE_OVERLAYS
 ptyxis --standalone --maximize -- fish "$self" "$flag"
