@@ -31,11 +31,11 @@ Décembre 2026. Cinq extensions, une par zone, remplacent toutes les anciennes. 
 
 | Extension | Version | UUID | Zone | Remplace |
 |---|---|---|---|---|
-| **Energie** | v1.0 | `energie@ogu` | Alimentation, Caféine | Power Total, Caféine (fork) |
-| **Topbar** | v1.0 | `topbar@ogu` | Barre du haut, menu de l'horloge | Widget Topbar, Panel corners rounded, UI Management (une partie) |
-| **Quick Settings** | v51 | `quick-settings@ogu` | Tuiles, anneau des transferts | Quick Settings v47 à v50, UI Management (une partie) |
-| **Fenêtres** | v1.2 | `fenetres@ogu` | Fenêtres, Tiling, Session, vue d'ensemble | drag-n-tile-split, Always on top, grosse icône, Session Keeper, UI Management (une partie) |
-| **Clipboard** | v1.0 | `clipboard@ogu` | Presse-papiers | Copyous (multiclipboard) |
+| **Energie** | v1.1 | `energie@ogu` | Alimentation, Caféine | Power Total, Caféine (fork) |
+| **Topbar** | v1.1 | `topbar@ogu` | Barre du haut, menu de l'horloge | Widget Topbar, Panel corners rounded, UI Management (une partie) |
+| **Quick Settings** | v53 | `quick-settings@ogu` | Tuiles, anneau des transferts | Quick Settings v47 à v52, UI Management (une partie) |
+| **Fenêtres** | v1.4 | `fenetres@ogu` | Fenêtres, Tiling, Session, vue d'ensemble | drag-n-tile-split, Always on top, grosse icône, Session Keeper, UI Management (une partie) |
+| **Clipboard** | v1.1 | `clipboard@ogu` | Presse-papiers | Copyous (multiclipboard) |
 
 Chaque extension a son dossier dans [Ressources — Extensions GNOME](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/) : archive d'installation (zip), sources archivées et README. Les descriptions sont dans le [chapitre 11](11-applications-vibe-coded.md#extensions-gnome-shell) : [Energie](11-applications-vibe-coded.md#1145--energie), [Topbar](11-applications-vibe-coded.md#1146--topbar), [Quick Settings](11-applications-vibe-coded.md#1147--quick-settings), [Fenêtres](11-applications-vibe-coded.md#1148--fenêtres), [Clipboard](11-applications-vibe-coded.md#1149--clipboard).
 
@@ -49,11 +49,11 @@ Depuis le dossier de chaque extension :
 
 ```fish
 sudo pacman -S --needed libgda6
-gnome-extensions install --force energie-1.0.zip
-gnome-extensions install --force topbar-1.0.zip
-gnome-extensions install --force quick-settings-51.zip
-gnome-extensions install --force fenetres-1.2.zip
-gnome-extensions install --force clipboard-1.0.zip
+gnome-extensions install --force energie-1.1.zip
+gnome-extensions install --force topbar-1.1.zip
+gnome-extensions install --force quick-settings-53.zip
+gnome-extensions install --force fenetres-1.4.zip
+gnome-extensions install --force clipboard-1.1.zip
 ```
 
 **Se déconnecter puis se reconnecter à GNOME** — GNOME ne charge pas une nouvelle extension en cours de session. Puis activer :
@@ -71,7 +71,7 @@ gnome-extensions list --enabled
 
 ## 8.4 — Passer des anciennes aux nouvelles
 
-Les anciennes extensions remplacées : Power Total (`power-total@ogu`), Caféine (`caffeine-idle-inhibitor@localhost`), Widget Topbar (`widget-topbar@ogu`), Panel corners rounded (`panel-corners-rounded@ogu`), UI Management (`ui-management@ogu`), drag-n-tile-split (`drag-n-tile-split@localhost`), Always on top, always on top (`always-on-top-always-on-top@localhost`), Overview Window Big Icon (`overview-window-big-icon@localhost`), Session Keeper (`session-keeper@altlinux.org`) et Copyous (`copyous-multiclipboard@shogu`). Leurs dossiers complets sont conservés dans [les archives](../Ressources/Archives/Extensions%20GNOME/).
+Les anciennes extensions remplacées : Power Total (`power-total@ogu`), Caféine (`caffeine-idle-inhibitor@localhost`), Widget Topbar (`widget-topbar@ogu`), Panel corners rounded (`panel-corners-rounded@ogu`), UI Management (`ui-management@ogu`), drag-n-tile-split (`drag-n-tile-split@localhost`), Always on top, always on top (`always-on-top-always-on-top@localhost`), Overview Window Big Icon (`overview-window-big-icon@localhost`), Session Keeper (`session-keeper@altlinux.org`) et Copyous (`copyous-multiclipboard@shogu`). Leurs dossiers ne sont plus archivés dans le dépôt depuis décembre 2026 : ils restent dans l'historique git et en sauvegarde locale, en dernier recours.
 
 ### ⚠️ À lire avant de commencer
 
@@ -95,14 +95,14 @@ cp -a ~/.local/share/gnome-shell/extensions ~/sauvegarde-extensions/
 
 ### 2. Installer les nouvelles
 
-Depuis le dossier de chaque extension (archives `energie-1.0.zip`, `topbar-1.0.zip`, `quick-settings-51.zip`, `fenetres-1.2.zip`, `clipboard-1.0.zip`) :
+Depuis le dossier de chaque extension (archives `energie-1.1.zip`, `topbar-1.1.zip`, `quick-settings-53.zip`, `fenetres-1.4.zip`, `clipboard-1.1.zip`) :
 
 ```fish
-gnome-extensions install --force energie-1.0.zip
-gnome-extensions install --force topbar-1.0.zip
-gnome-extensions install --force quick-settings-51.zip
-gnome-extensions install --force fenetres-1.2.zip
-gnome-extensions install --force clipboard-1.0.zip
+gnome-extensions install --force energie-1.1.zip
+gnome-extensions install --force topbar-1.1.zip
+gnome-extensions install --force quick-settings-53.zip
+gnome-extensions install --force fenetres-1.4.zip
+gnome-extensions install --force clipboard-1.1.zip
 ```
 
 ### 3. Désactiver les anciennes

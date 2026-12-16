@@ -170,7 +170,7 @@ Le [README de Valise](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/03
 - [11.48 — Fenêtres](#1148--fenêtres)
 - [11.49 — Clipboard](#1149--clipboard)
 
-Les cinq extensions sont présentées ensemble, avec la procédure d'installation et de remplacement, dans [8 — Extensions GNOME](08-gnome-extensions.md). Leurs archives et sources sont dans [Ressources — Extensions GNOME](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/). Les anciennes extensions remplacées sont conservées dans [les archives](../Ressources/Archives/Extensions%20GNOME/).
+Les cinq extensions sont présentées ensemble, avec la procédure d'installation et de remplacement, dans [8 — Extensions GNOME](08-gnome-extensions.md). Leurs archives et sources sont dans [Ressources — Extensions GNOME](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/). Les anciennes extensions remplacées ne sont plus archivées dans le dépôt (décembre 2026) : elles restent dans l'historique git et en sauvegarde locale, en dernier recours.
 
 ## 01 — Multimédia
 
@@ -1014,7 +1014,7 @@ sudo pacman -Rns snapper-gtk4
 
 Extension GNOME Shell maison **50 et 51** pour l'énergie : réglages automatiques sur secteur et sur batterie, et **Caféine**, qui empêche la mise en veille. UUID : `energie@ogu`. Anciennement Power Total (`power-total@ogu`).
 
-**Version : 1.0.** Archive : `energie-1.0.zip`, sources dans `energie-sources-1.0.tar.gz` ([dossier Energie](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Energie/)).
+**Version : 1.1.** Archive : `energie-1.1.zip`, sources dans `energie-sources-1.1.tar.gz` ([dossier Energie](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Energie/)).
 
 #### Caféine
 
@@ -1039,12 +1039,12 @@ Chaque réglage a son interrupteur, une valeur sur secteur et une sur batterie :
 - thème clair ou sombre ;
 - rétroéclairage du clavier.
 
-Options : mémoriser les changements manuels, respecter l'économie à batterie faible, se protéger d'un chargeur trop faible (expérimental), couper les animations en mode Économie.
+Options : respecter l'économie à batterie faible, couper les animations en mode Économie. (La protection contre un chargeur insuffisant et la mémorisation du mode choisi à la main sont retirées depuis la 1.1.)
 
 #### Installation
 
 ```fish
-gnome-extensions install --force energie-1.0.zip
+gnome-extensions install --force energie-1.1.zip
 ```
 
 Se déconnecter puis se reconnecter, activer :
@@ -1070,7 +1070,7 @@ Voir aussi [coordination des profils avec TuneD/SCX](05-performance-tuning.md#51
 
 Extension GNOME Shell maison **50 et 51** pour la barre du haut et le menu de l'horloge. UUID : `topbar@ogu`. Anciennement Widget Topbar (`widget-topbar@ogu`).
 
-**Version : 1.0.** Archive : `topbar-1.0.zip`, sources dans `topbar-sources-1.0.tar.gz` ([dossier Topbar](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Topbar/)).
+**Version : 1.1.** Archive : `topbar-1.1.zip`, sources dans `topbar-sources-1.1.tar.gz` ([dossier Topbar](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Topbar/)).
 
 #### Barre du haut
 
@@ -1096,7 +1096,7 @@ Page « Barre » des préférences, un interrupteur par fonction. Tout est activ
 #### Installation
 
 ```fish
-gnome-extensions install --force topbar-1.0.zip
+gnome-extensions install --force topbar-1.1.zip
 ```
 
 Se déconnecter puis se reconnecter, activer :
@@ -1120,9 +1120,9 @@ gnome-extensions uninstall topbar@ogu
 
 Extension GNOME Shell maison **50 et 51** pour la zone des Quick Settings : tuiles, menu et icônes à droite de la barre du haut. UUID : `quick-settings@ogu`, inchangé. Les réglages sont conservés.
 
-**Version : v51.** Archive : `quick-settings-51.zip`, sources dans `quick-settings-sources-51.tar.gz` ([dossier Quick Settings](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Quick%20Settings/)).
+**Version : v53.** Archive : `quick-settings-53.zip`, sources dans `quick-settings-sources-53.tar.gz` ([dossier Quick Settings](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Quick%20Settings/)).
 
-La **v51** attend que GNOME ait créé ses tuiles au démarrage : activée trop tôt, la v50 perdait jusqu'à huit fonctions (textes de la batterie, boutons scindés, « Énergie », Clavier, Éclairage nocturne…). Les barres de progression sont corrigées. Depuis la v47, l'anneau des transferts est dans la zone des Quick Settings et les tuiles Ne pas déranger et Mode avion sont masquées par défaut (reprises d'UI Management).
+La **v53** ajoute un seul réglage, `hide-screenshot`, qui masque « Capture d'écran » dans les Quick Settings et dans le menu des fenêtres ; « Limiter la charge » et la bulle « Charge arrêtée » sont retirés, la batterie ne gère pas de limite. La **v52** a retiré la tuile Projecteur et la liste des applis à garder — « Tout fermer » ferme toutes les fenêtres. La **v51** attend que GNOME ait créé ses tuiles au démarrage : activée trop tôt, la v50 perdait jusqu'à huit fonctions (textes de la batterie, boutons scindés, « Énergie », Clavier, Éclairage nocturne…). Depuis la v47, l'anneau des transferts est dans la zone des Quick Settings et les tuiles Ne pas déranger et Mode avion sont masquées par défaut (reprises d'UI Management).
 
 #### Anneau des transferts
 
@@ -1135,7 +1135,7 @@ La **v51** attend que GNOME ait créé ses tuiles au démarrage : activée trop 
 #### Installation
 
 ```fish
-gnome-extensions install --force quick-settings-51.zip
+gnome-extensions install --force quick-settings-53.zip
 ```
 
 Se déconnecter puis se reconnecter, activer :
@@ -1157,7 +1157,7 @@ gnome-extensions uninstall quick-settings@ogu
 
 Extension GNOME Shell maison **50 et 51** qui réunit tout ce qui touche aux fenêtres et à la vue d'ensemble. UUID : `fenetres@ogu`. Tout est activé par défaut, avec les réglages utilisés en décembre 2026 : rien à régler après une réinstallation.
 
-**Version : 1.2.** Archive : `fenetres-1.2.zip`, sources dans `fenetres-sources-1.2.tar.gz` ([dossier Fenêtres](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Fenêtres/)).
+**Version : 1.4.** Archive : `fenetres-1.4.zip`, sources dans `fenetres-sources-1.4.tar.gz` ([dossier Fenêtres](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Fenêtres/)).
 
 #### Remplace
 
@@ -1189,7 +1189,6 @@ Chacune a son interrupteur. Si l'une échoue au démarrage, les autres fonctionn
 | Vignettes masquées | `hide-workspace-thumbnails` | Sans vignettes d'espaces de travail |
 | Espaces voisins masqués | `hide-neighbour-workspaces` | Rien sur les côtés |
 | Focus | `focus-demanding-windows` | Une fenêtre qui demande l'attention prend le focus |
-| Menu des fenêtres | `hide-window-menu-screenshot` | Sans « Capture d'écran » |
 | Ondulation masquée | `hide-ripples` | Coins actifs et localisation du pointeur |
 
 #### Session
@@ -1203,7 +1202,7 @@ Chacune a son interrupteur. Si l'une échoue au démarrage, les autres fonctionn
 #### Installation
 
 ```fish
-gnome-extensions install --force fenetres-1.2.zip
+gnome-extensions install --force fenetres-1.4.zip
 ```
 
 Se déconnecter puis se reconnecter, activer :
@@ -1227,7 +1226,7 @@ gnome-extensions uninstall fenetres@ogu
 
 Extension GNOME Shell maison **50 et 51** : historique du presse-papiers. UUID : `clipboard@ogu`. Anciennement Copyous (multiclipboard), `copyous-multiclipboard@shogu`.
 
-**Version : 1.0.** Archive : `clipboard-1.0.zip`, sources dans `clipboard-sources-1.0.tar.gz` ([dossier Clipboard](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Clipboard/)).
+**Version : 1.1.** Archive : `clipboard-1.1.zip`, sources dans `clipboard-sources-1.1.tar.gz` ([dossier Clipboard](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Clipboard/)). La **1.1** est une version allégée (16 005 → 10 145 lignes de JavaScript) : préférences réduites à une page, retirés le son et les notifications à la copie, les thèmes Yaru, contraste élevé et couleurs personnalisées, les profils, l'historique au format JSON, la commande D-Bus, les mesures de diagnostic, les anciennes migrations, la modification d'un élément ou de son titre (les titres existants restent affichés) et les applis exclues. L'historique et les réglages de la 1.0 sont repris tels quels.
 
 #### Utilisation
 
@@ -1255,7 +1254,7 @@ Dépendance : `libgda6`, pour garder l'historique. Sans elle, il est désactivé
 
 ```fish
 sudo pacman -S --needed libgda6
-gnome-extensions install --force clipboard-1.0.zip
+gnome-extensions install --force clipboard-1.1.zip
 ```
 
 Se déconnecter puis se reconnecter, activer :

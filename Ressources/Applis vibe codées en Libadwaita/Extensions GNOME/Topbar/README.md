@@ -1,4 +1,4 @@
-# Topbar v1.0
+# Topbar v1.1
 
 Extension GNOME Shell 50 et 51 pour la barre du haut et le menu de l'horloge.
 

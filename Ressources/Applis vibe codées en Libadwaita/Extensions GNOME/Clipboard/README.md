@@ -1,4 +1,4 @@
-# Clipboard v1.0
+# Clipboard v1.1
 
 Extension GNOME Shell 50 et 51 : historique du presse-papiers.
 
@@ -24,7 +24,7 @@ Installation, reprise des réglages et suppression des anciennes extensions : vo
 
 ## Dépendance
 
-`libgda6`, pour garder l'historique. Sans elle, il est désactivé.
+`libgda6`, pour garder l'historique. Sans elle, un message prévient et les copies ne durent que le temps de la session.
 
 ## Données
 
@@ -32,12 +32,13 @@ Installation, reprise des réglages et suppression des anciennes extensions : vo
 |---|---|
 | `~/.local/share/clipboard@ogu/clipboard.db` | Historique |
 | `~/.local/share/clipboard@ogu/images/` | Images copiées |
-| `~/.local/share/clipboard@ogu/highlight.min.js` | Coloration du code, facultatif |
+| `~/.local/share/clipboard@ogu/highlight.min.js` | Coloration du code, facultatif. Langages en plus : `languages/*.min.js`. Lus à l'ouverture de session |
 
 L'historique enregistre le chemin complet des images. Si ce dossier change de nom, il faut corriger ces chemins dans la base, comme le fait la reprise décrite dans le README général.
 
 ## Versions
 
+- **1.1** : version allégée, de 16 005 à 10 145 lignes de JavaScript. Préférences réduites à une page. Retirés : son et notifications à la copie, thèmes Yaru, contraste élevé et couleurs personnalisées, profils, historique au format JSON, commande D-Bus, mesures de diagnostic, anciennes migrations, modification d'un élément ou de son titre (les titres existants restent affichés), applis exclues. Les copies signalées secrètes par un gestionnaire de mots de passe restent ignorées. L'historique et les réglages de la 1.0 sont repris tels quels.
 - **1.0** : Copyous (multiclipboard) devient Clipboard. Réglages de décembre 2026 par défaut. Seule la traduction française est conservée. Feuille de style des préférences de nouveau chargée : son chemin était faux.
 
 ## Origine du code

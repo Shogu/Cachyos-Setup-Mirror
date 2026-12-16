@@ -63,7 +63,7 @@ journalctl --user -b -o cat /usr/bin/gnome-shell | grep -E "JS ERROR|Quick Setti
 
 Attendu : état ACTIVE, la version du tableau de `README.md`, et aucune ligne « Quick Settings : … » dans le journal depuis la dernière connexion. Donne-lui les lignes complètes, sans en résumer la cause.
 
-Quick Settings doit être en **v51** : la v50 perdait jusqu'à huit fonctions si elle s'activait avant que GNOME ait créé ses tuiles.
+Quick Settings doit être en **v53** (au moins v51 : la v50 perdait jusqu'à huit fonctions si elle s'activait avant que GNOME ait créé ses tuiles).
 
 Messages sans gravité : `highlight.min.js` introuvable (coloration du code, facultative) et « St.ButtonMask … is deprecated ».
 

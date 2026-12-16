@@ -1,4 +1,4 @@
-# Fenêtres v1.2
+# Fenêtres v1.4
 
 Extension GNOME Shell 50 et 51 qui réunit tout ce qui touche aux fenêtres et à la vue d'ensemble.
 
@@ -12,7 +12,7 @@ UUID : `fenetres@ogu`. Tout est activé par défaut, avec les réglages utilisé
 | `always-on-top-always-on-top@localhost` | Toujours au premier plan |
 | `overview-window-big-icon@localhost` | Grosse icône |
 | `session-keeper@altlinux.org` | Session |
-| `ui-management@ogu`, fonctions de fenêtres et de vue d'ensemble | Les 10 autres fonctions |
+| `ui-management@ogu`, fonctions de fenêtres et de vue d'ensemble | Les 9 autres fonctions |
 
 À la première connexion, rien n'est restauré : Session part d'un enregistrement neuf. Elle fonctionne dès la connexion suivante.
 
@@ -36,7 +36,6 @@ Chacune a son interrupteur. Si l'une échoue au démarrage, les autres fonctionn
 | Vignettes masquées | `hide-workspace-thumbnails` | Sans vignettes d'espaces de travail |
 | Espaces voisins masqués | `hide-neighbour-workspaces` | Rien sur les côtés |
 | Focus | `focus-demanding-windows` | Une fenêtre qui demande l'attention prend le focus |
-| Menu des fenêtres | `hide-window-menu-screenshot` | Sans « Capture d'écran » |
 | Ondulation masquée | `hide-ripples` | Coins actifs et localisation du pointeur |
 
 ### Réglages de Tiling
@@ -73,7 +72,7 @@ GNOME prépare sa propre restauration de session. Elle est désactivée dans GNO
 
 ### Réglages de la grosse icône
 
-`big-icon-size` (128), `big-icon-horizontal` et `big-icon-vertical` (`center`), `big-icon-idle-opacity` (80), `big-icon-hover-opacity` (100).
+`big-icon-size` (128). L'icône est toujours au centre et opaque.
 
 ## Fichiers
 
@@ -84,7 +83,7 @@ GNOME prépare sa propre restauration de session. Elle est désactivée dans GNO
 | `lib/session/` | Enregistrement, restauration et tuile Session |
 | `lib/premierPlan/` | Toujours au premier plan |
 | `lib/vueEnsemble/` | Grosse icône, bord actif, fermeture rapide, éléments masqués |
-| `lib/fenetres/` | Focus, menu des fenêtres, ondulation |
+| `lib/fenetres/` | Focus, ondulation |
 | `prefs/` | Liste d'applis des préférences |
 
 ## Tests

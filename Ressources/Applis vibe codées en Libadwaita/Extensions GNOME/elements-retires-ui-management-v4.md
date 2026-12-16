@@ -1,8 +1,12 @@
-# UI Management v4 : ce qui a été retiré et comment le retrouver
+# UI Management : éléments retirés et où les retrouver
+
+> **État — décembre 2026.** UI Management (v3) est **désinstallée** du setup. Toutes ses fonctions ou réglages sont repris par les extensions maison **Fenêtres**, **Topbar** et **Quick Settings** (voir [8 — Extensions GNOME](08-gnome-extensions.md)), ou retirés parce qu'ils ne servaient plus.
+>
+> Les interrupteurs correspondants vivent maintenant dans Fenêtres, Topbar et Quick Settings. Le zip de la v3 (`UI-Management-3.zip`) n'est plus archivé dans le dépôt depuis décembre 2026 : il reste dans l'historique git, comme filet de sécurité.
 
 Version 3 → version 4, décembre 2026. Environ 6 500 lignes → moins de 700 (code, styles et réglages).
 
-La version 3 est la dernière à contenir tout ce qui est listé ici. **Garder son zip (`ui-management.zip`) dans le dépôt** : c'est le filet de sécurité.
+La version 3 est la dernière à contenir tout ce qui est listé ici.
 
 ## 1. Toujours appliqué, sans rien régler
 
@@ -19,7 +23,7 @@ Ces comportements sont activés par défaut dans l'extension. Après une réinst
 | `hide-workspace-thumbnails` | Pas de vignettes d'espaces de travail | Fenêtres |
 | `hide-neighbour-workspaces` | Espaces de travail voisins non visibles sur les côtés | Fenêtres |
 | `hide-ripples` | Pas d'ondulation | Fenêtres |
-| `hide-window-menu-screenshot` | Pas de « Capture d'écran » dans le menu des fenêtres | Fenêtres |
+| `hide-window-menu-screenshot` | Pas de « Capture d'écran » dans le menu des fenêtres | Quick Settings (v53, `hide-screenshot`) |
 | `hide-activities-button` | Bouton Activités masqué | Topbar |
 | `hide-keyboard-layout` | Disposition du clavier masquée | Topbar |
 | `hide-accessibility-menu` | Menu Accessibilité masqué | Topbar |
@@ -28,18 +32,12 @@ Ces comportements sont activés par défaut dans l'extension. Après une réinst
 | `hide-do-not-disturb-tile` | Tuile Ne pas déranger masquée | Quick Settings |
 | `hide-airplane-mode-tile` | Tuile Mode avion masquée | Quick Settings |
 
-Revenir à ces valeurs en cas de doute :
-
-```
-dconf reset -f /org/gnome/shell/extensions/ui-management/
-```
-
 ## 2. Retiré, mais réglé autrement que par défaut dans la v3
 
 | Réglage v3 | Valeur | Pourquoi il n'est plus nécessaire |
 |---|---|---|
 | `quick-settings-night-light` | `false` | Quick Settings remplace déjà la tuile native (`night-light-split`, actif par défaut) |
-| `invert-calendar-column-items` | `true` | Ne déplaçait plus que la date sous le calendrier, que Widget Topbar masque déjà (`hide-today-date`, actif par défaut) |
+| `invert-calendar-column-items` | `true` | Ne déplaçait plus que la date sous le calendrier, que Topbar masque déjà (`hide-today-date`, actif par défaut) |
 | `panel-in-overview` | `false` | Sans effet tant que le panneau est affiché (`panel` = `true`) |
 
 À savoir : si `night-light-split` ou `hide-today-date` est désactivé un jour, l'élément natif réapparaît.
@@ -67,7 +65,7 @@ Aucun effet visible, puisqu'ils ne changeaient rien.
 | `osd-position` | « Centre » affichait l'OSD en haut |
 | `notification-banner-position` | Deux positions sur six fausses |
 
-Les animations se règlent maintenant uniquement dans GNOME (Paramètres → Accessibilité) ou dans Power Total.
+Les animations se règlent maintenant uniquement dans GNOME (Paramètres → Accessibilité) ou dans [Energie](11-applications-vibe-coded.md#1145--energie).
 
 ## 5. Retiré : réglages fins, devenus des valeurs fixes
 
@@ -81,7 +79,7 @@ Tous étaient à leur valeur par défaut.
 
 ## 6. Revenir à la version 3
 
-1. `gnome-extensions install --force ui-management.zip`
+1. `gnome-extensions install --force UI-Management-3.zip` (l'archive n'est plus dans le dépôt : la récupérer dans l'historique git).
 2. Fermer la session et la rouvrir.
 3. Remettre les trois valeurs de la partie 2 dans les préférences, si besoin.
 

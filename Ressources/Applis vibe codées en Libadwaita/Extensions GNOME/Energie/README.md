@@ -1,4 +1,4 @@
-# Energie v1.0
+# Energie v1.1
 
 Extension GNOME Shell 50 et 51 qui gère l'énergie : réglages automatiques sur secteur et sur batterie, et **Caféine**, qui empêche la mise en veille.
 
@@ -34,7 +34,7 @@ Chaque réglage a son interrupteur, une valeur sur secteur et une sur batterie :
 - thème clair ou sombre ;
 - rétroéclairage du clavier.
 
-Options : mémoriser les changements manuels, respecter l'économie à batterie faible, se protéger d'un chargeur trop faible (expérimental), couper les animations en mode Économie.
+Options : respecter l'économie à batterie faible, couper les animations en mode Économie.
 
 ## Après une réinstallation du système
 
@@ -82,6 +82,7 @@ dconf load /org/gnome/shell/extensions/ < reglages-extensions.txt
 
 ## Versions
 
+- **1.1** : retirés, la protection contre un chargeur insuffisant et la mémorisation du mode choisi à la main.
 - **1.0** : Power Total devient Energie. Les réglages de décembre 2026 sont les valeurs par défaut.
 - **0.4.0** : Caféine intégrée.
 - **0.3.0** : profils par application retirés.

@@ -1,4 +1,4 @@
-# Quick Settings v51
+# Quick Settings v53
 
 Extension GNOME Shell 50 et 51 pour la zone des Quick Settings : tuiles, menu et icônes à droite de la barre du haut.
 
@@ -9,6 +9,8 @@ UUID : `quick-settings@ogu`, inchangé. Les réglages sont conservés.
 - **L'anneau des transferts rejoint la zone des Quick Settings**, tout à gauche. Même taille que les icônes voisines, qui ne bougent pas quand il apparaît.
 - **Tuiles masquées** : Ne pas déranger et Mode avion, reprises d'UI Management. Chacune a son interrupteur.
 - **Réglages par défaut** : ceux de décembre 2026, ordre des tuiles compris.
+- **v53** : un seul réglage, `hide-screenshot`, masque « Capture d'écran » dans Quick Settings et dans le menu des fenêtres. Retirés : « Limiter la charge » et la bulle « Charge arrêtée », la batterie ne gère pas de limite.
+- **v52** : retirés, la tuile Projecteur et la liste des applis à garder. « Tout fermer » ferme toutes les fenêtres.
 - **v51** : l'extension attend que GNOME ait créé ses tuiles. Activée trop tôt à la connexion, la v50 perdait jusqu'à huit fonctions (textes de la batterie, boutons scindés, « Énergie », Clavier, Éclairage nocturne…).
 - **Barres de progression** : corrigées, elles pouvaient afficher une mauvaise longueur à la réouverture du détail.
 

@@ -2,7 +2,7 @@
 
 > **État — décembre 2026.** UI Management (v3) est **désinstallée** du setup. Toutes ses fonctions ou réglages sont repris par les extensions maison **Fenêtres**, **Topbar** et **Quick Settings** (voir [8 — Extensions GNOME](08-gnome-extensions.md)), ou retirés parce qu'ils ne servaient plus.
 >
-> Les interrupteurs correspondants vivent maintenant dans Fenêtres, Topbar et Quick Settings. Le zip de la v3 (`UI-Management-3.zip`) est conservé dans [les archives — UI Management](../Ressources/Archives/Extensions%20GNOME/UI%20Management/) comme filet de sécurité.
+> Les interrupteurs correspondants vivent maintenant dans Fenêtres, Topbar et Quick Settings. Le zip de la v3 (`UI-Management-3.zip`) n'est plus archivé dans le dépôt depuis décembre 2026 : il reste dans l'historique git, comme filet de sécurité.
 
 Version 3 → version 4, décembre 2026. Environ 6 500 lignes → moins de 700 (code, styles et réglages).
 
@@ -23,7 +23,7 @@ Ces comportements sont activés par défaut dans l'extension. Après une réinst
 | `hide-workspace-thumbnails` | Pas de vignettes d'espaces de travail | Fenêtres |
 | `hide-neighbour-workspaces` | Espaces de travail voisins non visibles sur les côtés | Fenêtres |
 | `hide-ripples` | Pas d'ondulation | Fenêtres |
-| `hide-window-menu-screenshot` | Pas de « Capture d'écran » dans le menu des fenêtres | Fenêtres |
+| `hide-window-menu-screenshot` | Pas de « Capture d'écran » dans le menu des fenêtres | Quick Settings (v53, `hide-screenshot`) |
 | `hide-activities-button` | Bouton Activités masqué | Topbar |
 | `hide-keyboard-layout` | Disposition du clavier masquée | Topbar |
 | `hide-accessibility-menu` | Menu Accessibilité masqué | Topbar |
@@ -79,7 +79,7 @@ Tous étaient à leur valeur par défaut.
 
 ## 6. Revenir à la version 3
 
-1. `gnome-extensions install --force UI-Management-3.zip` (archive conservée dans [les archives](../Ressources/Archives/Extensions%20GNOME/UI%20Management/)).
+1. `gnome-extensions install --force UI-Management-3.zip` (l'archive n'est plus dans le dépôt : la récupérer dans l'historique git).
 2. Fermer la session et la rouvrir.
 3. Remettre les trois valeurs de la partie 2 dans les préférences, si besoin.
 
