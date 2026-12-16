@@ -76,7 +76,11 @@ systemctl is-enabled pamac-cleancache.timer pamac-cleancache.service pamac-offli
 
 Le daemon peut être actif pendant une opération Pamac : cela ne signifie pas qu'il tourne en permanence au démarrage.
 
-L'extension GNOME `pamac-updates@manjaro.org` est fournie par le paquet, mais reste désactivée si elle n'est pas présente dans la liste `org.gnome.shell enabled-extensions`. Ses fichiers ne doivent pas être supprimés manuellement puisqu'ils appartiennent au paquet.
+L'extension GNOME `pamac-updates@manjaro.org` est fournie par le paquet, mais reste désactivée si elle n'est pas présente dans la liste `org.gnome.shell enabled-extensions`. Ses fichiers ne doivent pas être supprimés manuellement puisqu'ils appartiennent au paquet. Pour empêcher son installation, ajouter cette règle `NoExtract` dans la section `[options]` de `/etc/pacman.conf` (en conservant les autres règles existantes) :
+
+```ini
+NoExtract = usr/share/gnome-shell/extensions/pamac-updates@manjaro.org/*
+```
 
 **Désactivation du tray Pamac :** Pamac installe des fichiers d'autostart pour son applet dans les dossiers systemd/XDG. Les supprimer empêche le tray de se relancer au démarrage de session :
 
