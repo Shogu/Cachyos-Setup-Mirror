@@ -781,7 +781,7 @@ sudo pacman -Rns synapse-ogu
 
 ### 11.28 — Vidange
 
-**Vidange 1.4.2-1** est une application GTK4/libadwaita en Python pour nettoyer CachyOS sous GNOME 51. Cette version ajoute la page **« Bilan après une mise à jour »**, consultable dans l'application ou avec `vidange --bilan`. Un hook pacman affiche ce bilan après une mise à jour des paquets. Les textes de cette page sont affichés en texte brut, sans interprétation de balisage. Elle centralise les tâches d'entretien dans une fenêtre, estime l'espace récupérable avant le nettoyage et affiche un récapitulatif final.
+**Vidange 1.5.1-1** est une application GTK4/libadwaita en Python pour nettoyer CachyOS sous GNOME 51. La page **« Bilan après une mise à jour »** est accessible dans l'application ou avec `vidange --bilan` ; un hook pacman l'affiche après une mise à jour des paquets. Les textes de cette page sont affichés en texte brut, sans interprétation de balisage. Elle centralise les tâches d'entretien dans une fenêtre, estime l'espace récupérable avant le nettoyage et affiche un récapitulatif final. Dans le groupe **Entretien**, une ligne « Vérifier l'intégrité du disque » lance un `btrfs scrub` de la racine (visible seulement si `/` est en btrfs) et signale les erreurs enregistrées via `btrfs device stats`.
 
 - **Paquets orphelins** : trois niveaux, des orphelins classiques (`pacman -Qtdq`) aux dépendances utilisées uniquement entre elles et aux paquets explicitement installés qui ne sont utilisés par aucun autre paquet.
 - **Cache pacman** : garder deux versions, retirer les versions désinstallées ou vider entièrement le cache.
@@ -804,7 +804,7 @@ else
 end
 ```
 
-Paquet de référence : `vidange-1.4.2-1-any.pkg.tar.zst`. Les détails internes du helper ne sont pas nécessaires pour l’installation.
+Paquet de référence : `vidange-1.5.1-1-any.pkg.tar.zst`. Les détails internes du helper ne sont pas nécessaires pour l’installation.
 
 ---
 
