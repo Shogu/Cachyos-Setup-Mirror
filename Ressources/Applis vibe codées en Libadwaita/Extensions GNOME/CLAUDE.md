@@ -2,7 +2,7 @@
 
 Chaque sous-dossier = une extension : ZIP d'installation (`gnome-extensions install`), archive de sources (`<nom>-sources-<ver>.tar.gz`) et `README.md`. Voir aussi le `CLAUDE.md` du dossier parent. Les cinq extensions actuelles n'ont pas de `CLAUDE.md` propre : leur `README.md` fait foi.
 
-État déc. 2026 : cinq extensions maison, une par zone — **Energie** v1.1 (`energie@ogu`), **Topbar** v1.1 (`topbar@ogu`), **Quick Settings** v53 (`quick-settings@ogu`), **Fenêtres** v1.4 (`fenetres@ogu`), **Clipboard** v1.1 (`clipboard@ogu`). Toutes déclarent GNOME Shell 50 et 51 (`shell-version: ["50", "51"]`), testées ensemble dans GNOME 51.2.
+État déc. 2026 : cinq extensions maison, une par zone — **Energie** v1.1 (`energie@ogu`), **Topbar** v1.1 (`topbar@ogu`), **Quick Settings** v54 (`quick-settings@ogu`), **Fenêtres** v1.4 (`fenetres@ogu`), **Clipboard** v1.2 (`clipboard@ogu`). Toutes déclarent GNOME Shell 50 et 51 (`shell-version: ["50", "51"]`), testées ensemble dans GNOME 51.2.
 
 Les anciennes extensions remplacées (Always On top, caffeine-idle-inhibitor, Copyous, drag-n-tile-split, panel-corners-rounded, Power Total, Session Keeper, UI Management, Widget Topbar) ne sont plus archivées dans le dépôt depuis décembre 2026 : leurs zips et sources restent dans l'historique git et dans une sauvegarde locale (`/home/ogu/Projets/Sauvegardes/`), en dernier recours. La description de chaque nouvelle extension est dans `docs/11-applications-vibe-coded.md` (11.45 à 11.49) et la procédure d'installation dans `docs/08-gnome-extensions.md`.
 

@@ -1,4 +1,4 @@
-# Quick Settings v53
+# Quick Settings v54
 
 Extension GNOME Shell 50 et 51 pour la zone des Quick Settings : tuiles, menu et icônes à droite de la barre du haut.
 
@@ -9,6 +9,7 @@ UUID : `quick-settings@ogu`, inchangé. Les réglages sont conservés.
 - **L'anneau des transferts rejoint la zone des Quick Settings**, tout à gauche. Même taille que les icônes voisines, qui ne bougent pas quand il apparaît.
 - **Tuiles masquées** : Ne pas déranger et Mode avion, reprises d'UI Management. Chacune a son interrupteur.
 - **Réglages par défaut** : ceux de décembre 2026, ordre des tuiles compris.
+- **v54** : « Prévenir avant d'éteindre » (`shutdown-guard`) et ordonnanceur du processeur dans Ressources.
 - **v53** : un seul réglage, `hide-screenshot`, masque « Capture d'écran » dans Quick Settings et dans le menu des fenêtres. Retirés : « Limiter la charge » et la bulle « Charge arrêtée », la batterie ne gère pas de limite.
 - **v52** : retirés, la tuile Projecteur et la liste des applis à garder. « Tout fermer » ferme toutes les fenêtres.
 - **v51** : l'extension attend que GNOME ait créé ses tuiles. Activée trop tôt à la connexion, la v50 perdait jusqu'à huit fonctions (textes de la batterie, boutons scindés, « Énergie », Clavier, Éclairage nocturne…).
@@ -21,6 +22,14 @@ UUID : `quick-settings@ogu`, inchangé. Les réglages sont conservés.
 | Clic | Affiche le détail ; un clic sur une ligne ouvre l'appli |
 | Clic droit, un seul transfert | Ouvre l'appli : Fret, Grabber, ou le dossier Dropbox |
 | Clic droit, plusieurs transferts ou mise à jour du système | Affiche le détail |
+
+## Prévenir avant d'éteindre
+
+La fenêtre de confirmation de GNOME (Éteindre, Redémarrer, Reconnexion) signale une mise à jour ou un transfert en cours. « Annuler » est alors présélectionné, le compte à rebours de 60 secondes est coupé et le bouton devient « Éteindre quand même ».
+
+- **Mise à jour** : script de la tuile en marche, ou Pacman au travail (`/var/lib/pacman/db.lck` de moins de deux heures), même lancé depuis Pamac ou un terminal.
+- **Transfert** : Fret et Grabber. Pas Dropbox, qui reprend tout seul.
+- **Limite** : `poweroff` ou `reboot` dans un terminal n'affichent pas cette fenêtre.
 
 ## Remplace
 

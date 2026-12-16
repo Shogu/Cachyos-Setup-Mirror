@@ -33,9 +33,9 @@ Décembre 2026. Cinq extensions, une par zone, remplacent toutes les anciennes. 
 |---|---|---|---|---|
 | **Energie** | v1.1 | `energie@ogu` | Alimentation, Caféine | Power Total, Caféine (fork) |
 | **Topbar** | v1.1 | `topbar@ogu` | Barre du haut, menu de l'horloge | Widget Topbar, Panel corners rounded, UI Management (une partie) |
-| **Quick Settings** | v53 | `quick-settings@ogu` | Tuiles, anneau des transferts | Quick Settings v47 à v52, UI Management (une partie) |
+| **Quick Settings** | v54 | `quick-settings@ogu` | Tuiles, anneau des transferts | Quick Settings v47 à v52, UI Management (une partie) |
 | **Fenêtres** | v1.4 | `fenetres@ogu` | Fenêtres, Tiling, Session, vue d'ensemble | drag-n-tile-split, Always on top, grosse icône, Session Keeper, UI Management (une partie) |
-| **Clipboard** | v1.1 | `clipboard@ogu` | Presse-papiers | Copyous (multiclipboard) |
+| **Clipboard** | v1.2 | `clipboard@ogu` | Presse-papiers | Copyous (multiclipboard) |
 
 Chaque extension a son dossier dans [Ressources — Extensions GNOME](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/) : archive d'installation (zip), sources archivées et README. Les descriptions sont dans le [chapitre 11](11-applications-vibe-coded.md#extensions-gnome-shell) : [Energie](11-applications-vibe-coded.md#1145--energie), [Topbar](11-applications-vibe-coded.md#1146--topbar), [Quick Settings](11-applications-vibe-coded.md#1147--quick-settings), [Fenêtres](11-applications-vibe-coded.md#1148--fenêtres), [Clipboard](11-applications-vibe-coded.md#1149--clipboard).
 
@@ -51,9 +51,9 @@ Depuis le dossier de chaque extension :
 sudo pacman -S --needed libgda6
 gnome-extensions install --force energie-1.1.zip
 gnome-extensions install --force topbar-1.1.zip
-gnome-extensions install --force quick-settings-53.zip
+gnome-extensions install --force quick-settings-54.zip
 gnome-extensions install --force fenetres-1.4.zip
-gnome-extensions install --force clipboard-1.1.zip
+gnome-extensions install --force clipboard-1.2.zip
 ```
 
 **Se déconnecter puis se reconnecter à GNOME** — GNOME ne charge pas une nouvelle extension en cours de session. Puis activer :
@@ -95,14 +95,14 @@ cp -a ~/.local/share/gnome-shell/extensions ~/sauvegarde-extensions/
 
 ### 2. Installer les nouvelles
 
-Depuis le dossier de chaque extension (archives `energie-1.1.zip`, `topbar-1.1.zip`, `quick-settings-53.zip`, `fenetres-1.4.zip`, `clipboard-1.1.zip`) :
+Depuis le dossier de chaque extension (archives `energie-1.1.zip`, `topbar-1.1.zip`, `quick-settings-54.zip`, `fenetres-1.4.zip`, `clipboard-1.2.zip`) :
 
 ```fish
 gnome-extensions install --force energie-1.1.zip
 gnome-extensions install --force topbar-1.1.zip
-gnome-extensions install --force quick-settings-53.zip
+gnome-extensions install --force quick-settings-54.zip
 gnome-extensions install --force fenetres-1.4.zip
-gnome-extensions install --force clipboard-1.1.zip
+gnome-extensions install --force clipboard-1.2.zip
 ```
 
 ### 3. Désactiver les anciennes
