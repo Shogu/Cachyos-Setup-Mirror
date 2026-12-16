@@ -1,12 +1,12 @@
 # Valise
 
-Petit collecteur de fichiers GTK4/libadwaita : on y dépose des fichiers au fil de la navigation, puis on les ressort tous ensemble — par glisser-déposer, copier, couper ou en archive ZIP. Complément de Copyous : Copyous retient ce qu'on copie, Valise retient ce qu'on veut emporter ailleurs.
+Petit collecteur de fichiers GTK4/libadwaita : on y dépose des fichiers au fil de la navigation, puis on les ressort tous ensemble — par glisser-déposer, copier, couper ou en archive ZIP. Complément de Clipboard : Clipboard retient ce qu'on copie, Valise retient ce qu'on veut emporter ailleurs.
 
 **Usage strictement personnel, non diffusé.**
 
 ## Fonctions
 
-- **Ajouter** : glisser-déposer dans la fenêtre, **Ctrl+V** (fichiers copiés dans Fichiers ou choisis dans Copyous) ou bouton **+**. Fichiers et dossiers ; les doublons sont ignorés.
+- **Ajouter** : glisser-déposer dans la fenêtre, **Ctrl+V** (fichiers copiés dans Fichiers ou choisis dans Clipboard) ou bouton **+**. Fichiers et dossiers ; les doublons sont ignorés.
 - **Sélection** : un cercle par élément, coché par défaut. Menu : « Tout sélectionner » (**Ctrl+A**) / « Tout désélectionner » (**Ctrl+Maj+A**).
 - **Actions sur les éléments cochés** (barre du bas) :
   - Copier (**Ctrl+C**) et Couper (**Ctrl+X**), à coller dans Fichiers — Couper déplace les originaux ;
@@ -20,7 +20,7 @@ Petit collecteur de fichiers GTK4/libadwaita : on y dépose des fichiers au fil 
 
 ## Toujours au premier plan
 
-Sous Wayland, une application ne peut pas se mettre elle-même au premier plan. L'extension maison « Always on top, always on top » (v31 et plus) s'en charge : Valise figure par défaut dans sa liste « Au premier plan dès l'ouverture » (préférences de l'extension).
+Sous Wayland, une application ne peut pas se mettre elle-même au premier plan. L'extension maison **Fenêtres** s'en charge (fonction « Toujours au premier plan ») : Valise figure par défaut dans sa liste « Au premier plan dès l'ouverture » (préférences de l'extension).
 
 ## Installation
 
@@ -68,6 +68,6 @@ PKGEXT=.pkg.tar.zst makepkg -f
 
 1. Glisser des fichiers depuis Fichiers dans Valise, puis de Valise vers Fichiers, un navigateur (zone d'envoi) et un mail.
 2. Copier puis coller dans Fichiers ; Couper puis coller → fichiers déplacés, lignes grisées au retour dans Valise.
-3. Ctrl+V après un Ctrl+C dans Fichiers, et depuis le picker de Copyous.
+3. Ctrl+V après un Ctrl+C dans Fichiers, et depuis le sélecteur d'historique de Clipboard.
 4. Miniatures dans la liste pour les images déjà vues dans Fichiers.
-5. Ouverture au premier plan avec l'extension Always on top v31+.
+5. Ouverture au premier plan avec l'extension Fenêtres.

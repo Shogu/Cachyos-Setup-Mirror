@@ -15,6 +15,7 @@ Ce chapitre regroupe les alternatives écartées et les pistes optionnelles, pou
 - [Ciné : réglages optionnels](#ciné--réglages-optionnels)
 - [Extensions Vivaldi optionnelles](#extensions-vivaldi-optionnelles)
 - [Extensions GNOME optionnelles](#extensions-gnome-optionnelles)
+- [Anciennes extensions GNOME du setup](#anciennes-extensions-gnome-du-setup)
 
 ## Conserver Plymouth (alternative non retenue)
 
@@ -158,6 +159,10 @@ Activer les options **focus** et **toujours afficher les boutons de titre**. Ins
 - [Slider percentages](https://extensions.gnome.org/extension/10125/slider-percentages/)
 - [Windows Rounded Corners](https://extensions.gnome.org/extension/7048/rounded-window-corners-reborn/)
 - [Lilypad Topbar Organizer](https://extensions.gnome.org/extension/7266/lilypad/)
+
+## Anciennes extensions GNOME du setup
+
+Les dix anciennes extensions remplacées par les cinq nouvelles ([8 — Extensions GNOME](08-gnome-extensions.md)) sont conservées avec leurs zips, sources et readmes dans [Ressources/Archives/Extensions GNOME](../Ressources/Archives/Extensions%20GNOME/) : Always On top, caffeine-idle-inhibitor, Copyous, drag-n-tile-split, panel-corners-rounded, Power Total, Session Keeper, UI Management, Widget Topbar et l'ancienne version de Quick Settings (v46). Dernier recours pour un retour en arrière.
 
 ---
 

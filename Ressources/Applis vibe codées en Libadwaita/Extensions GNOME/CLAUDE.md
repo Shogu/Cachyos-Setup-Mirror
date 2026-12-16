@@ -1,8 +1,10 @@
 # Extensions GNOME Shell — consignes communes
 
-Chaque sous-dossier = une extension (ZIP `gnome-extensions install` ou paquet pacman, parfois avec une archive de sources) + readme. Voir aussi le `CLAUDE.md` du dossier parent. Copyous, Quick Settings et Widget Topbar n'ont pas de `CLAUDE.md` propre : leur `README.md` fait foi.
+Chaque sous-dossier = une extension : ZIP d'installation (`gnome-extensions install`), archive de sources (`<nom>-sources-<ver>.tar.gz`) et `README.md`. Voir aussi le `CLAUDE.md` du dossier parent. Les cinq extensions actuelles n'ont pas de `CLAUDE.md` propre : leur `README.md` fait foi.
 
-État déc. 2026 : toutes les extensions documentées par un `CLAUDE.md` (Always on Top v38, Power Total 0.3.0, Session Keeper 1.3.1, UI Management v3) déclarent `"51"`. Extension Manager Ogu (ogu2) affiche un badge « Non déclarée pour GNOME 51 » pour celles qui ne le font pas.
+État déc. 2026 : cinq extensions maison, une par zone — **Energie** v1.0 (`energie@ogu`), **Topbar** v1.0 (`topbar@ogu`), **Quick Settings** v51 (`quick-settings@ogu`), **Fenêtres** v1.2 (`fenetres@ogu`), **Clipboard** v1.0 (`clipboard@ogu`). Toutes déclarent GNOME Shell 50 et 51 (`shell-version: ["50", "51"]`), testées ensemble dans GNOME 51.2.
+
+Les anciennes extensions remplacées (Always On top, caffeine-idle-inhibitor, Copyous, drag-n-tile-split, panel-corners-rounded, Power Total, Session Keeper, UI Management, Widget Topbar) sont conservées avec leurs zips dans [Ressources/Archives/Extensions GNOME](../../Archives/Extensions%20GNOME/), en dernier recours. La description de chaque nouvelle extension est dans `docs/11-applications-vibe-coded.md` (11.45 à 11.49) et la procédure d'installation dans `docs/08-gnome-extensions.md`.
 
 ## Cible et technique
 

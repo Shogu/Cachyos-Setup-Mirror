@@ -35,7 +35,7 @@
 - `gnome-calendar` : agenda GNOME.
 - **[Mail (`mail-postcard`)](#1014--messagerie--mail)** : client compilé avec Claude depuis Postcard, avec recherche, aperçu des pièces jointes à droite, vue à trois volets, sélection multiple, clic droit, purge des copies locales à la fermeture, contraste entre panneaux et francisation complète.
 - **Alexandrie** : visionneuse de Wikipédia en français pour préparer des cours, avec panier d'extraits et export de fiches PDF. Voir [11.30 — Alexandrie](11-applications-vibe-coded.md#1130--alexandrie) ; le paquet sera ajouté manuellement dans [son dossier](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/02-Bureautique-et-redaction/Alexandrie/).
-- **Grimoire** : installer [l’éditeur Markdown maison](11-applications-vibe-coded.md#113--grimoire). Ses dossiers épinglés peuvent aussi alimenter les notes du menu de l’horloge grâce à [Widget Topbar](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Widget%20Topbar/).
+- **Grimoire** : installer [l’éditeur Markdown maison](11-applications-vibe-coded.md#113--grimoire). Ses dossiers épinglés peuvent aussi alimenter les notes du menu de l’horloge grâce à [Topbar](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Topbar/).
 
 ### 10.1.5 — Visionneuse d’images : Polaroid
 
@@ -61,12 +61,12 @@ Voir [11.32 — Polaroid](11-applications-vibe-coded.md#1132--polaroid) pour les
 
 ### Audio & vidéo
 
-- **Chihiro** : ambiance de travail dans l’esprit de Lofi Girl, avec une extension GNOME Shell intégrée qui ajoute une bascule de lancement aux réglages rapides. Voir [11.35 — Chihiro](11-applications-vibe-coded.md#1135--chihiro) et la [procédure d’activation de l’extension](08-gnome-extensions.md#83--productivité).
+- **Chihiro** : ambiance de travail dans l’esprit de Lofi Girl, avec une extension GNOME Shell intégrée qui ajoute une bascule de lancement aux réglages rapides. Voir [11.35 — Chihiro](11-applications-vibe-coded.md#1135--chihiro) et les [extensions GNOME](08-gnome-extensions.md#82--les-cinq-extensions) pour la mention de son extension.
 - **SPECTACLE** : lecteur YouTube utilisable avec ou sans vidéo, avec une fonction **Rideau**. Voir [11.36 — SPECTACLE](11-applications-vibe-coded.md#1136--spectacle).
 
 - **Amplifaya** : moteur audio PipeWire sans démon ni service utilisateur depuis la v0.5.0, avec interface GTK4/libadwaita facultative et bascule casque/haut-parleurs via WirePlumber en v0.5.1. Voir [la documentation détaillée](11-applications-vibe-coded.md#1122--amplifaya--moteur-audio-pipewire). Le paquet 0.5.1 sera ajouté manuellement dans [son dossier](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/01-Multimedia/Amplifaya/).
 
-- **Semitone** : lecteur musical GTK4/libadwaita, fork de Gapless, compilé avec Claude. Il remplace `gapless` ; le paquet Arch sera ajouté manuellement dans [son dossier](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/01-Multimedia/Semitone/). Voir [11.29 — Semitone](11-applications-vibe-coded.md#1129--semitone). La version mise à jour expose le chemin du fichier local, l’identifiant du morceau, les changements d’état de l’aléatoire et le titre suivant pour enrichir l’intégration MPRIS. Pour intégrer Semitone et les autres lecteurs MPRIS au menu de l’horloge et afficher l’icône animée dans la barre supérieure, voir [Widget Topbar](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Widget%20Topbar/).
+- **Semitone** : lecteur musical GTK4/libadwaita, fork de Gapless, compilé avec Claude. Il remplace `gapless` ; le paquet Arch sera ajouté manuellement dans [son dossier](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/01-Multimedia/Semitone/). Voir [11.29 — Semitone](11-applications-vibe-coded.md#1129--semitone). La version mise à jour expose le chemin du fichier local, l’identifiant du morceau, les changements d’état de l’aléatoire et le titre suivant pour enrichir l’intégration MPRIS. Pour intégrer Semitone et les autres lecteurs MPRIS au menu de l’horloge et afficher l’icône animée dans la barre supérieure, voir [Topbar](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Topbar/).
 - **Decibel** : installer [le fork maison du lecteur audio GNOME](11-applications-vibe-coded.md#117--decibel), fourni dans le dépôt.
 - **Disquaire** : installer [l’éditeur de tags MP3/FLAC](11-applications-vibe-coded.md#1128--disquaire), qui ne conserve que les sept champs retenus.
 - [**Showtime**](https://apps.gnome.org/Showtime/) (`showtime`) : lecteur vidéo GNOME GTK4/libadwaita.
@@ -165,7 +165,7 @@ Fermer complètement l’ancienne instance, puis lancer l’application :
 extension-manager
 ```
 
-Voir [11.22 — Extension Manager](11-applications-vibe-coded.md#1122--extension-manager) pour les fonctions et [8.11 — Classer les extensions avec Extension Manager](08-gnome-extensions.md#811--classer-les-extensions-avec-extension-manager) pour l’utilisation.
+Voir [11.22 — Extension Manager](11-applications-vibe-coded.md#1122--extension-manager) pour les fonctions et [8.6 — Classer les extensions avec Extension Manager](08-gnome-extensions.md#86--classer-les-extensions-avec-extension-manager) pour l’utilisation.
 
 ### 10.1.4 — Messagerie : Mail
 

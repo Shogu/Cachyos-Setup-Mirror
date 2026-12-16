@@ -42,7 +42,7 @@ Les dépendances sont déclarées dans le paquet, dont **libadwaita ≥ 1.8**, G
 
 ## Utilisation
 
-Ouvrir **Installées**, puis le menu de classement de l’extension concernée. Choisir une catégorie, ou **Catégorie automatique** pour laisser le gestionnaire la déterminer. Par exemple, la description de Power Total 0.3.0 permet son classement dans **Système et énergie**.
+Ouvrir **Installées**, puis le menu de classement de l’extension concernée. Choisir une catégorie, ou **Catégorie automatique** pour laisser le gestionnaire la déterminer. Par exemple, la description d'Energie permet son classement dans **Système et énergie**.
 
 ## Désinstallation
 

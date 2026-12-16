@@ -2,7 +2,7 @@
 
 [Accueil](../README.md) · [Précédent](10-logiciels.md) · [Suivant](12-shell-terminal.md)
 
-> **Dans ce chapitre :** applications personnelles développées avec l'aide du Vibe Coding, principalement en GTK4/libadwaita, dont l’interface native **Perceptron** pour OpenCode, le lecteur musical **Semitone**, **Iconostase**, le gestionnaire de fichiers **Fret** et son compagnon Android TV **Quai**, ainsi que les extensions GNOME maison **Quick Settings**, **Widget Topbar**, **Session Keeper**, **Power Total** et **UI Management**.
+> **Dans ce chapitre :** applications personnelles développées avec l'aide du Vibe Coding, principalement en GTK4/libadwaita, dont l’interface native **Perceptron** pour OpenCode, le lecteur musical **Semitone**, **Iconostase**, le gestionnaire de fichiers **Fret** et son compagnon Android TV **Quai**, ainsi que les extensions GNOME maison **Energie**, **Topbar**, **Quick Settings**, **Fenêtres** et **Clipboard**.
 
 **Portage upstream adapté :** Mail (`mail-postcard`) est compilé avec Claude depuis Postcard. Ses fonctions et la procédure d’installation sont décrites dans [10.1.4 — Messagerie : Mail](10-logiciels.md#1014--messagerie--mail).
 
@@ -82,11 +82,11 @@ Pour l’utilisation dans le workflow Nautilus, voir [9.6 — Aperçu et miniatu
 
 ### 11.39 — Valise
 
-**Valise 1.0.0** est un petit collecteur de fichiers GTK4/libadwaita. On y rassemble des fichiers au fil de la navigation, puis on les récupère ensemble par glisser-déposer, copier, couper ou dans une archive ZIP. Copyous retient ce qu’on copie ; Valise retient ce qu’on veut emporter ailleurs. L’application est destinée à un usage strictement personnel et n’est pas diffusée.
+**Valise 1.0.0** est un petit collecteur de fichiers GTK4/libadwaita. On y rassemble des fichiers au fil de la navigation, puis on les récupère ensemble par glisser-déposer, copier, couper ou dans une archive ZIP. Clipboard retient ce qu'on copie ; Valise retient ce qu'on veut emporter ailleurs. L’application est destinée à un usage strictement personnel et n’est pas diffusée.
 
 #### Fonctions
 
-- Ajout par glisser-déposer, **Ctrl+V** (depuis Fichiers ou le sélecteur de Copyous) ou bouton **+** ; fichiers et dossiers acceptés, doublons ignorés.
+- Ajout par glisser-déposer, **Ctrl+V** (depuis Fichiers ou le sélecteur de Clipboard) ou bouton **+** ; fichiers et dossiers acceptés, doublons ignorés.
 - Sélection par cercle, cochée par défaut ; **Ctrl+A** sélectionne tout et **Ctrl+Maj+A** désélectionne tout.
 - Actions sur la sélection : **Ctrl+C** pour copier, **Ctrl+X** pour couper et coller dans Fichiers, création d’une archive ZIP nommée par défaut `valise-AAAA-MM-JJ.zip`, ou retrait avec **Suppr**.
 - Le glisser vers une destination extérieure (site web, pièce jointe, Fichiers…) emporte toute la sélection si la ligne saisie est cochée ; une ligne non cochée part seule.
@@ -97,7 +97,7 @@ Pour l’utilisation dans le workflow Nautilus, voir [9.6 — Aperçu et miniatu
 
 #### Toujours au premier plan
 
-Sous Wayland, une application ne peut pas demander elle-même à être placée au premier plan. L’extension GNOME Shell maison **Always on top, always on top** (v31 et versions ultérieures) s’en charge : Valise figure par défaut dans sa liste « Au premier plan dès l’ouverture ».
+Sous Wayland, une application ne peut pas demander elle-même à être placée au premier plan. L'extension GNOME Shell maison **Fenêtres** s'en charge, fonction **Toujours au premier plan** : Valise figure par défaut dans sa liste « Au premier plan dès l'ouverture ».
 
 #### Installation
 
@@ -129,7 +129,7 @@ PKGEXT=.pkg.tar.zst makepkg -f
 
 Tests déjà effectués hors session GNOME avec GTK 4.14, libadwaita 1.5 et rendu Broadway : lancement sans erreur, chargement de la liste, sélection, fichiers introuvables grisés, aperçu d’image et de texte, affichage du dossier d’origine, création d’un ZIP avec arborescence correcte et contrôle `ruff` sans erreur.
 
-À vérifier en session : glisser-déposer dans les deux sens avec Fichiers, navigateur et courriel ; copier/couper-coller vers Fichiers ; ajout par Ctrl+V depuis Fichiers et Copyous ; miniatures ; ouverture automatiquement au premier plan via l’extension Always on top.
+À vérifier en session : glisser-déposer dans les deux sens avec Fichiers, navigateur et courriel ; copier/couper-coller vers Fichiers ; ajout par Ctrl+V depuis Fichiers et Clipboard ; miniatures ; ouverture automatiquement au premier plan via l’extension Fenêtres.
 
 Le [README de Valise](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/03-Fichiers-et-telechargements/Valise/README.md) reprend les instructions de l’application.
 
@@ -164,15 +164,13 @@ Le [README de Valise](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/03
 
 ## Extensions GNOME Shell
 
-- [11.1 — Always on top, always on top](#111--always-on-top-always-on-top)
-- [11.16 — Session Keeper](#1116--session-keeper)
-- [11.17 — Quick Settings](#1117--quick-settings)
-- [11.18 — Widget Topbar](#1118--widget-topbar)
-- [11.19 — Power Total](#1119--power-total)
-- [11.20 — UI Management](#1120--ui-management)
-- [11.42 — drag-n-tile-split](#1142--drag-n-tile-split)
-- [11.43 — Caffeine Idle Inhibitor](#1143--caffeine-idle-inhibitor)
-- [11.44 — Panel corners rounded](#1144--panel-corners-rounded)
+- [11.45 — Energie](#1145--energie)
+- [11.46 — Topbar](#1146--topbar)
+- [11.47 — Quick Settings](#1147--quick-settings)
+- [11.48 — Fenêtres](#1148--fenêtres)
+- [11.49 — Clipboard](#1149--clipboard)
+
+Les cinq extensions sont présentées ensemble, avec la procédure d'installation et de remplacement, dans [8 — Extensions GNOME](08-gnome-extensions.md). Leurs archives et sources sont dans [Ressources — Extensions GNOME](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/). Les anciennes extensions remplacées sont conservées dans [les archives](../Ressources/Archives/Extensions%20GNOME/).
 
 ## 01 — Multimédia
 
@@ -353,12 +351,12 @@ Fonctions annoncées par le projet :
 - Paroles synchronisées au format LRC, avec 13 fournisseurs.
 - Égaliseur à six bandes et prise en charge de ReplayGain.
 - Gestion des playlists et intégration MPRIS avec GNOME.
-- Exposition du chemin du fichier local pour permettre « Ouvrir dans Disquaire » et « Afficher dans Fichiers » depuis Widget Topbar.
+- Exposition du chemin du fichier local pour permettre « Ouvrir dans Disquaire » et « Afficher dans Fichiers » depuis Topbar.
 - Identifiant de morceau pour un positionnement précis dans la barre de progression.
 - Signal de changement d’état de l’aléatoire : l’interface suit l’état réel, et sa désactivation restaure le tri antérieur plutôt qu’un tri par titre.
 - Exposition du titre suivant, y compris le premier morceau après le dernier avec « Tout répéter ».
 
-Le paquet Arch compilé n’est pas inclus pour le moment : il sera ajouté manuellement dans le dossier [Semitone](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/01-Multimedia/Semitone/), comme les autres paquets maison. Pour retrouver le lecteur dans le menu de l’horloge et afficher une icône musicale animée tout à gauche de la barre supérieure, voir [Widget Topbar](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Widget%20Topbar/). Les ajouts MPRIS sont destinés à l’intégration avec [Widget Topbar](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Widget%20Topbar/). La comparaison effectuée indique que les bibliothèques utilisées sont identiques à celles de l’ancien paquet et que l’interface intégrée est identique octet pour octet. Une fois le fichier `semitone-*.pkg.tar.zst` copié dans ce dossier, ouvrir un terminal dans ce dossier et installer le paquet :
+Le paquet Arch compilé n’est pas inclus pour le moment : il sera ajouté manuellement dans le dossier [Semitone](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/01-Multimedia/Semitone/), comme les autres paquets maison. Pour retrouver le lecteur dans le menu de l’horloge et afficher une icône musicale animée tout à gauche de la barre supérieure, voir [Topbar](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Topbar/). Les ajouts MPRIS sont destinés à l’intégration avec [Topbar](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Topbar/). La comparaison effectuée indique que les bibliothèques utilisées sont identiques à celles de l’ancien paquet et que l’interface intégrée est identique octet pour octet. Une fois le fichier `semitone-*.pkg.tar.zst` copié dans ce dossier, ouvrir un terminal dans ce dossier et installer le paquet :
 
 ```fish
 set paquets_semitone (find . -maxdepth 1 -type f -name 'semitone*.pkg.tar.zst')
@@ -414,11 +412,11 @@ Voir le [README de SPECTACLE](../Ressources/Applis%20vibe%20codées%20en%20Libad
 
 Éditeur Markdown local GTK4/libadwaita utilisant **GtkSourceView 5** et **WebKitGTK 6**. **Version documentée : 0.3.0.** Il permet de parcourir des dossiers de documents Markdown, d’éditer les fichiers et d’afficher leur rendu.
 
-La version 0.3.0 ajoute les actions sur les notes (renommer, dupliquer, déplacer, afficher dans Fichiers, épingler dans le widget, créer un rendez-vous et supprimer avec annulation pendant 5 secondes), le renommage des dossiers épinglés et l’accès aux notes depuis la recherche GNOME. Les notes épinglées sont également consultables dans le menu de l’horloge GNOME avec [Widget Topbar](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Widget%20Topbar/) : catégories, recherche, tâches, couleurs, rendez-vous et corbeille, avec le raccourci `Super+Alt+N`. L’icône violette est fournie à toutes les tailles, dock compris.
+La version 0.3.0 ajoute les actions sur les notes (renommer, dupliquer, déplacer, afficher dans Fichiers, épingler dans le widget, créer un rendez-vous et supprimer avec annulation pendant 5 secondes), le renommage des dossiers épinglés et l’accès aux notes depuis la recherche GNOME. Les notes épinglées sont également consultables dans le menu de l’horloge GNOME avec [Topbar](11-applications-vibe-coded.md#1146--topbar) : catégories, recherche, tâches, couleurs, rendez-vous et corbeille, avec le raccourci `Super+Alt+N`. L’icône violette est fournie à toutes les tailles, dock compris.
 
 **Paquet fourni : `grimoire-ogu-0.3.0-11-any.pkg.tar.zst`.**
 
-Pour le widget de notes dans le menu de l'horloge, installer également **Widget Topbar**. Voir les README dédiés de [Grimoire](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/02-Bureautique-et-redaction/Grimoire/readme_grimoire.md) et de [Widget Topbar](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Widget%20Topbar/).
+Pour le widget de notes dans le menu de l'horloge, installer également **Topbar**. Voir les README dédiés de [Grimoire](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/02-Bureautique-et-redaction/Grimoire/readme_grimoire.md) et de [Topbar](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Topbar/).
 
 ### Installation
 
@@ -689,7 +687,7 @@ extension-manager
 sudo pacman -R extension-manager-ogu
 ```
 
-Voir aussi [le classement dans le chapitre Extensions GNOME](08-gnome-extensions.md#811--classer-les-extensions-avec-extension-manager).
+Voir aussi [le classement dans le chapitre Extensions GNOME](08-gnome-extensions.md#86--classer-les-extensions-avec-extension-manager).
 
 Archive, métadonnées, exécutable, lanceur et icônes contrôlés. **Lancement et recherche en session GNOME réelle non testés lors de cette intégration.** Le paquet joint est conservé à l’identique ; les sources complètes sont dans `Extension Manager.zip`.
 
@@ -697,7 +695,7 @@ Archive, métadonnées, exécutable, lanceur et icônes contrôlés. **Lancement
 
 ### Captures d'écran restantes
 
-Les captures fournies avec cette mise à jour couvrent **Always on top, Grabber, Grimoire, Fret, systemd, Pacto, Radar et Silo**. Les trois applications suivantes restent volontairement sans capture afin de ne pas fabriquer une représentation de leur interface : **Decibel et Fisherman**.
+Les captures fournies avec cette mise à jour couvrent **Grabber, Grimoire, Fret, systemd, Pacto, Radar et Silo**. Les trois applications suivantes restent volontairement sans capture afin de ne pas fabriquer une représentation de leur interface : **Decibel et Fisherman**.
 
 ### 11.25 — Iconostase
 
@@ -1011,281 +1009,268 @@ sudo pacman -Rns snapper-gtk4
 
 ## Extensions GNOME Shell
 
-### 11.1 — Always on top, always on top
 
-Extension GNOME Shell libadwaita minimaliste : une icône dans la topbar bascule la fonction native de Mutter **Toujours au premier plan** sur la fenêtre active (`make_above()` / `unmake_above()`). L'extension suit la fenêtre épinglée plutôt que le focus : l'icône reste celle de l'application épinglée même lorsqu'on change de fenêtre. En présence de plusieurs fenêtres épinglées, elle représente la plus récemment épinglée.
+### 11.45 — Energie
 
-#### Icône et comportement
+Extension GNOME Shell maison **50 et 51** pour l'énergie : réglages automatiques sur secteur et sur batterie, et **Caféine**, qui empêche la mise en veille. UUID : `energie@ogu`. Anciennement Power Total (`power-total@ogu`).
 
-- Quand aucune fenêtre n'est épinglée et que l'action est possible, l'icône `aot-pin-available-symbolic` indique qu'on peut épingler.
-- Quand l'action est impossible, l'icône `aot-pin-unavailable-symbolic` l'indique sans simple grisé.
-- Quand une fenêtre est épinglée, l'icône reprend celle de l'application : variante symbolique déclarée par l'application si elle existe, sinon icône Adwaita générique pour quelques applications connues (Ptyxis, GNOME Text Editor, Nautilus, Clapper et Grimoire), puis `application-x-executable-symbolic`.
-- Une fenêtre maximisée ne peut pas être épinglée depuis le bouton ; le bouton est également inactif sans fenêtre active et pour les types dock, bureau et écran de démarrage. Une fenêtre déjà épinglée puis maximisée conserve son état ; il faut la restaurer pour la désépingler.
-- L'icône reste synchronisée si l'état est changé par le menu natif de la fenêtre ou si la fenêtre épinglée est fermée.
-- L'icône est placée avant le menu système, à l'avant-dernière position de la zone d'état droite. Cette position s'appuie sur `Main.panel._rightBox`, API privée susceptible d'évoluer.
+**Version : 1.0.** Archive : `energie-1.0.zip`, sources dans `energie-sources-1.0.tar.gz` ([dossier Energie](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Energie/)).
 
-#### Préférences et automatisation
+#### Caféine
 
-Deux réglages sont disponibles :
-- **Activer le raccourci Super+T** : désactivé par défaut. Lorsqu'il est activé, l'extension enregistre elle-même le raccourci et le libère à sa désactivation. Le bouton et le raccourci utilisent la même logique. Si l'enregistrement échoue, une notification est affichée et l'interrupteur revient à l'état désactivé.
-- **Au premier plan dès l'ouverture** : liste d'applications dont les fenêtres sont automatiquement épinglées dès leur apparition. Le bouton **+** ouvre un sélecteur avec recherche ; la corbeille retire une application. **Valise** (`io.gitlab.shogu.Valise`) est inscrite par défaut. Les identifiants de fichiers desktop sont utilisés, avec compatibilité pour les anciennes entrées.
+| Déclencheur | Mise en veille | Écran |
+|---|---|---|
+| Une appli de la liste est ouverte | Bloquée | Peut s'éteindre (réglable) |
+| Une fenêtre est en plein écran | Bloquée | Reste allumé |
+| Tuile activée à la main | Bloquée | Reste allumé |
 
-Les fenêtres maximisées ne sont pas automatiquement épinglées. Sous Wayland, l'application ne peut pas s'auto-épingler : cette extension effectue l'opération à sa place.
+- **Clic sur la tuile** : active sans limite, ou coupe. Couper marche aussi quand une appli de la liste est ouverte ; une autre appli de la liste ouverte ensuite relance Caféine.
+- **Flèche** : sans limite, 30 min, 1 h, 2 h. Le temps restant s'affiche dans la tuile et dans la barre du haut.
+- **Applis** : Préférences > Caféine, bouton +. La liste de départ (Fragments, JDownloader, HandBrake, Grabber, Fret, Nicotine+) est un simple réglage par défaut, modifiable.
+- L'activation à la main survit au verrouillage et à la reconnexion.
+- Non repris de l'ancienne extension : détection des lecteurs multimédias, pause de l'éclairage nocturne, molette sur l'icône, raccourci clavier, durées personnalisées.
 
-#### Installation et configuration
+#### Secteur et batterie
 
-L'archive v38 attendue par le README de développement est nommée `always-on-top-always-on-top@localhost-v38.zip`. Elle doit être présente dans le dossier de l'extension avant de lancer :
+Chaque réglage a son interrupteur, une valeur sur secteur et une sur batterie :
+
+- mode d'énergie ;
+- luminosité de l'écran ;
+- thème clair ou sombre ;
+- rétroéclairage du clavier.
+
+Options : mémoriser les changements manuels, respecter l'économie à batterie faible, se protéger d'un chargeur trop faible (expérimental), couper les animations en mode Économie.
+
+#### Installation
 
 ```fish
-gnome-extensions install --force "always-on-top-always-on-top@localhost-v38.zip"
-gnome-extensions enable always-on-top-always-on-top@localhost
-gnome-extensions prefs always-on-top-always-on-top@localhost
+gnome-extensions install --force energie-1.0.zip
 ```
 
-Sous Wayland, une déconnexion/reconnexion est nécessaire après installation pour que GNOME Shell recharge le code et les icônes. Sous X11, utiliser `Alt+F2`, puis `r`.
-
-Si le raccourci Super+T avait été configuré auparavant directement dans GNOME, réinitialiser l'ancienne liaison pour éviter un double déclenchement :
+Se déconnecter puis se reconnecter, activer :
 
 ```fish
-gsettings reset org.gnome.desktop.wm.keybindings always-on-top
+gnome-extensions enable energie@ogu
+gnome-extensions prefs energie@ogu
 ```
 
-La combinaison peut être modifiée dans le schéma GSettings de l'extension, puis l'interrupteur du raccourci doit être désactivé/réactivé :
+#### Désinstallation
 
 ```fish
-gsettings --schemadir "$HOME/.local/share/gnome-shell/extensions/always-on-top-always-on-top@localhost/schemas" set org.gnome.shell.extensions.always-on-top-always-on-top aot-toggle-shortcut "['<Super><Shift>t']"
+gnome-extensions uninstall energie@ogu
 ```
 
-Journal de diagnostic :
+Voir aussi [coordination des profils avec TuneD/SCX](05-performance-tuning.md#51--coordonner-tuned-les-profils-énergétiques-et-scx).
+
+**Origine du code** : Auto Power Profile, Power Switching Manager et Caffeine (GPL), réunis ; l'ensemble est distribué sous GPL-3.0.
+
+---
+
+### 11.46 — Topbar
+
+Extension GNOME Shell maison **50 et 51** pour la barre du haut et le menu de l'horloge. UUID : `topbar@ogu`. Anciennement Widget Topbar (`widget-topbar@ogu`).
+
+**Version : 1.0.** Archive : `topbar-1.0.zip`, sources dans `topbar-sources-1.0.tar.gz` ([dossier Topbar](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Topbar/)).
+
+#### Barre du haut
+
+Page « Barre » des préférences, un interrupteur par fonction. Tout est activé par défaut.
+
+| Fonction | Clé |
+|---|---|
+| Coins arrondis noirs de 12 px, sous la barre et aux angles des écrans | `rounded-corners` |
+| Bouton Activités masqué | `hide-activities-button` |
+| Disposition du clavier masquée | `hide-keyboard-layout` |
+| Menu Accessibilité masqué | `hide-accessibility-menu` |
+| Météo masquée dans le menu de l'horloge | `hide-weather` |
+| Horloges mondiales masquées dans le menu de l'horloge | `hide-world-clocks` |
+
+#### Menu de l'horloge
+
+- **Lecteur** : pochette, progression, titre défilant, menu du morceau, titre suivant.
+- **Notes** : dossiers épinglés dans Grimoire, nouvelle note avec Super+Alt+N.
+- **Notifications** : repliées sous les notes, avec le bouton Ne pas déranger.
+- **Calendrier** : rendez-vous distincts par agenda, bouton + pour en créer un.
+- **Fermeture automatique** quand le pointeur sort du menu.
+
+#### Installation
 
 ```fish
-journalctl --user -b -o cat /usr/bin/gnome-shell | grep -i "always-on-top"
+gnome-extensions install --force topbar-1.0.zip
 ```
 
-#### Compatibilité et validation
-
-Compatibilité déclarée : GNOME Shell 45 à 51 (ESM / `gi://`). GNOME 51 est la session de référence ; les versions 45 à 50 sont déclarées mais pas toutes vérifiées.
-
-Tests hors session : syntaxe JavaScript (`node --check`), compilation stricte du schéma GSettings, validation XML et `metadata.json`, recompilation du catalogue français et intégrité de l'archive. Les modules d'automatisation v31/v32 ont également passé le contrôle syntaxique et la compilation du schéma.
-
-Tests en session et retours documentés : bascule au clic, relais vers l'icône de l'application épinglée, géométrie du bouton alignée sur Copyous ; sous GNOME 51, chargement et fenêtre de préférences constatés. Le raccourci v20 avait échoué à cause d'un nom de clé déjà enregistré ; la clé a été renommée en v21. Les fonctions v32 d'épinglage automatique et la nouvelle gestion des icônes restent à vérifier en session selon la liste de contrôle du README. Depuis la **v38**, l'indicateur est basé sur `SystemIndicator` (style natif Quick Settings, comportement inchangé) : à valider en session réelle.
-
-Désinstallation :
+Se déconnecter puis se reconnecter, activer :
 
 ```fish
-gnome-extensions uninstall always-on-top-always-on-top@localhost
+gnome-extensions enable topbar@ogu
+gnome-extensions prefs topbar@ogu
+```
+
+#### Désinstallation
+
+```fish
+gnome-extensions uninstall topbar@ogu
+```
+
+**Origine du code** : Panel corners et Just Perfection (GPL), réunis ; l'ensemble est distribué sous GPL-3.0.
+
+---
+
+### 11.47 — Quick Settings
+
+Extension GNOME Shell maison **50 et 51** pour la zone des Quick Settings : tuiles, menu et icônes à droite de la barre du haut. UUID : `quick-settings@ogu`, inchangé. Les réglages sont conservés.
+
+**Version : v51.** Archive : `quick-settings-51.zip`, sources dans `quick-settings-sources-51.tar.gz` ([dossier Quick Settings](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Quick%20Settings/)).
+
+La **v51** attend que GNOME ait créé ses tuiles au démarrage : activée trop tôt, la v50 perdait jusqu'à huit fonctions (textes de la batterie, boutons scindés, « Énergie », Clavier, Éclairage nocturne…). Les barres de progression sont corrigées. Depuis la v47, l'anneau des transferts est dans la zone des Quick Settings et les tuiles Ne pas déranger et Mode avion sont masquées par défaut (reprises d'UI Management).
+
+#### Anneau des transferts
+
+| Geste | Effet |
+|---|---|
+| Clic | Affiche le détail ; un clic sur une ligne ouvre l'appli |
+| Clic droit, un seul transfert | Ouvre l'appli : Fret, Grabber, ou le dossier Dropbox |
+| Clic droit, plusieurs transferts ou mise à jour du système | Affiche le détail |
+
+#### Installation
+
+```fish
+gnome-extensions install --force quick-settings-51.zip
+```
+
+Se déconnecter puis se reconnecter, activer :
+
+```fish
+gnome-extensions enable quick-settings@ogu
+gnome-extensions prefs quick-settings@ogu
+```
+
+#### Désinstallation
+
+```fish
+gnome-extensions uninstall quick-settings@ogu
 ```
 
 ---
 
-### 11.16 — Session Keeper
+### 11.48 — Fenêtres
 
-Extension GNOME Shell de productivité destinée à sauvegarder automatiquement la session et à restaurer rapidement les applications et fenêtres après une reconnexion ou un redémarrage.
+Extension GNOME Shell maison **50 et 51** qui réunit tout ce qui touche aux fenêtres et à la vue d'ensemble. UUID : `fenetres@ogu`. Tout est activé par défaut, avec les réglages utilisés en décembre 2026 : rien à régler après une réinstallation.
 
-Cette version part de **Session Keeper 1.0.6 d’ALT Linux** et a été adaptée pour **GNOME 50**. Le moteur reste entièrement natif GNOME/Linux : GJS, Mutter, Gio et GLib, sans daemon ni outil externe.
+**Version : 1.2.** Archive : `fenetres-1.2.zip`, sources dans `fenetres-sources-1.2.tar.gz` ([dossier Fenêtres](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Fenêtres/)).
 
-**Version : 1.3.1-2.** Paquet Arch : `gnome-shell-extension-session-keeper-1.3.1-2-any.pkg.tar.zst`. UUID : `session-keeper@altlinux.org`. Le sélecteur d'applications utilise `Adw.Dialog` à la place de `Gtk.AppChooserDialog` ; les classes CSS sont appliquées avec `add_css_class()`.
+#### Remplace
 
-### Fonctions principales
+| Ancienne extension | Repris sous le nom |
+|---|---|
+| `drag-n-tile-split@localhost` (et DragnTile) | Tiling |
+| `always-on-top-always-on-top@localhost` | Toujours au premier plan |
+| `overview-window-big-icon@localhost` | Grosse icône |
+| `session-keeper@altlinux.org` | Session |
+| `ui-management@ogu`, fonctions de fenêtres et de vue d'ensemble | Les autres fonctions |
 
-- sauvegarde événementielle différée, sans polling, avec écriture atomique ;
-- restauration déclenchée dès que GNOME a terminé son démarrage, sans délai fixe inutile ;
-- lancement rapide des applications avec faible échelonnement ;
-- restauration de plusieurs fenêtres par application lorsque l’application le permet ;
-- appariement renforcé des fenêtres ;
-- restauration de la position, taille, espace de travail et écran ;
-- restauration des états maximisé, plein écran, minimisé, toujours au-dessus et tous les espaces de travail ;
-- filtrage des dialogues et des fenêtres non relançables ;
-- sauvegarde finale synchrone lors d’une fermeture GNOME propre ;
-- panneau de préférences permettant d’activer ou désactiver les principales fonctions avancées ;
-- interface et textes en français.
+À la première connexion, rien n'est restauré : Session part d'un enregistrement neuf. Elle fonctionne dès la connexion suivante.
 
-Le fichier `metadata.json` contient aussi le mot-clé `productivity` afin que **Manager Extensions** classe automatiquement l’extension dans **Productivité**, sans règle spéciale basée sur son UUID.
+#### Fonctions
 
-### Installation
+Chacune a son interrupteur. Si l'une échoue au démarrage, les autres fonctionnent quand même.
 
-Depuis la racine du dépôt, installer le paquet Arch fourni :
+| Fonction | Clé | Effet |
+|---|---|---|
+| **Tiling** | `tiling` | Dans la vue d'ensemble, glisser une fenêtre sur le bord d'une autre les met côte à côte |
+| **Session** | `session` | Retrouve les applis et les fenêtres à la connexion |
+| **Toujours au premier plan** | `always-on-top` | Icône dans la zone des Quick Settings, Super+T, applis épinglées dès l'ouverture |
+| **Grosse icône** | `big-icon` | Icône de l'appli en grand sur chaque fenêtre de la vue d'ensemble |
+| Ouverture automatique | `auto-activities` | Vue d'ensemble quand l'espace de travail est vide |
+| Bord actif | `hot-edge` | Pousser le bas de l'écran ouvre ou ferme la vue d'ensemble |
+| Fermeture rapide | `close-from-overview` | Clic du milieu ou Alt+F4 sur une miniature |
+| Recherche masquée | `hide-search-entry` | Réapparaît dès qu'on tape |
+| Grille des applis épurée | `hide-app-grid-workspaces` | Sans espaces de travail |
+| Vignettes masquées | `hide-workspace-thumbnails` | Sans vignettes d'espaces de travail |
+| Espaces voisins masqués | `hide-neighbour-workspaces` | Rien sur les côtés |
+| Focus | `focus-demanding-windows` | Une fenêtre qui demande l'attention prend le focus |
+| Menu des fenêtres | `hide-window-menu-screenshot` | Sans « Capture d'écran » |
+| Ondulation masquée | `hide-ripples` | Coins actifs et localisation du pointeur |
+
+#### Session
+
+- **Enregistrement** : continu, une seconde après chaque changement, puis une dernière fois à la fermeture de la session ou à l'arrêt.
+- **Restauration** : à la connexion. Applis, place, taille, espace de travail, fenêtre agrandie, réduite, plein écran ou au premier plan, et paire du Tiling. Le contenu des fenêtres dépend de chaque appli.
+- **Tuile « Session »** dans les Quick Settings : c'est le même réglage que l'interrupteur des préférences. Coupée, rien n'est restauré à la prochaine connexion, mais l'enregistrement continue.
+- **Fichier** : `~/.local/state/fenetres/session.json`.
+- GNOME prépare sa propre restauration de session : elle est désactivée dans GNOME 51. Le jour où elle sera activée, couper l'une des deux.
+
+#### Installation
 
 ```fish
-sudo pacman -U "./Ressources/Applis vibe codées en Libadwaita/Extensions GNOME/Session Keeper/gnome-shell-extension-session-keeper-1.3.1-2-any.pkg.tar.zst"
+gnome-extensions install --force fenetres-1.2.zip
 ```
 
-Sous Wayland, se déconnecter puis se reconnecter, puis activer l’extension :
+Se déconnecter puis se reconnecter, activer :
 
 ```fish
-gnome-extensions enable session-keeper@altlinux.org
+gnome-extensions enable fenetres@ogu
+gnome-extensions prefs fenetres@ogu
 ```
 
-Ouvrir les réglages :
+#### Désinstallation
 
 ```fish
-gnome-extensions prefs session-keeper@altlinux.org
+gnome-extensions uninstall fenetres@ogu
 ```
 
-### Désinstallation
-
-```fish
-gnome-extensions uninstall session-keeper@altlinux.org
-```
-
-### Limite
-
-Session Keeper restaure les applications et leurs fenêtres, mais pas leur contenu interne arbitraire. La restauration des onglets, documents ou sessions internes dépend donc de chaque application.
-
-
+**Origine du code** : DragnTile, WindowOverlay Icons, Just Perfection, Session Keeper, Auto Activities, Hot Edge et Quick Close in Overview, réunis ; l'ensemble est distribué sous GPL-3.0.
 
 ---
 
-### 11.17 — Quick Settings
+### 11.49 — Clipboard
 
-**Quick Settings** est l'extension GNOME Shell maison qui remplace **Focus & Boutons** et **Battery Time Compact — Ogu**. Elle regroupe les personnalisations des réglages rapides, l'affichage compact de la batterie (autonomie, pourcentage et puissance instantanée en watts) et plusieurs commandes système directement accessibles dans le panneau :
+Extension GNOME Shell maison **50 et 51** : historique du presse-papiers. UUID : `clipboard@ogu`. Anciennement Copyous (multiclipboard), `copyous-multiclipboard@shogu`.
 
-- **Mise à jour** : lancement du script de mise à jour système configuré ;
-- **Task Manager / Ressources** : accès à l'application et aux mesures système ;
-- **Fermer les applis** : fermeture des fenêtres sélectionnées après confirmation ;
-- **Dropbox** : état du client, dossier synchronisé, derniers fichiers et liens de partage, pause/reprise par arrêt et relancement du client Linux ;
-- **Éclairage nocturne** : interrupteur marche/arrêt et réglage de la température de couleur.
+**Version : 1.0.** Archive : `clipboard-1.0.zip`, sources dans `clipboard-sources-1.0.tar.gz` ([dossier Clipboard](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Clipboard/)).
 
-Chaque fonction peut être désactivée indépendamment. Voir le [README de Quick Settings](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Quick%20Settings/README.md) pour le détail des tuiles et réglages.
+#### Utilisation
 
----
+| Action | Effet |
+|---|---|
+| Super+Z, ou clic sur l'icône | Ouvre l'historique |
+| Super+V | Collage multiple : choisir plusieurs éléments, les coller d'un coup |
+| Clic droit sur l'icône | Mode Cumul, mode Incognito, Effacer, Préférences |
+| Clic du milieu sur l'icône | Préférences |
 
-### 11.18 — Widget Topbar
+- **Mode Cumul** : plusieurs copies, un seul collage.
+- **Mode Incognito** : rien n'est enregistré.
 
-**Widget Topbar** remplace l'ancienne extension **Topbar Center Widget**. Elle fournit les widgets et intégrations de la barre supérieure et du menu de l'horloge, notamment les notes épinglées de Grimoire, les informations du lecteur Semitone et les éléments d'agenda.
+#### Dépendance et données
 
-L'archive, les sources et le README de [Widget Topbar](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Widget%20Topbar/) sont disponibles dans son dossier. L'extension intègre **Semitone** pour le lecteur multimédia et **Grimoire** pour les notes.
+Dépendance : `libgda6`, pour garder l'historique. Sans elle, il est désactivé.
 
----
+| Chemin | Contenu |
+|---|---|
+| `~/.local/share/clipboard@ogu/clipboard.db` | Historique |
+| `~/.local/share/clipboard@ogu/images/` | Images copiées |
+| `~/.local/share/clipboard@ogu/highlight.min.js` | Coloration du code, facultatif |
 
-### 11.19 — Power Total
-
-Extension GNOME Shell pour **GNOME 50 et 51** fusionnant **Auto Power Profile** et **Power Switching Manager**. Version **0.3.0**, archive **Power_Total-0.3.0.zip**, UUID `power-total@ogu`. Catégorie dans Extension Manager Ogu : **Système et énergie**.
-
-### Fonctions
-
-- modes d’énergie sur secteur/batterie (tableau **Secteur et batterie**) ; profils par application retirés en 0.3.0 ;
-- mémorisation optionnelle des changements manuels, économie à batterie faible et protection expérimentale contre un chargeur insuffisant ;
-- luminosité de l’écran, thème clair/sombre et rétroéclairage du clavier selon l’alimentation ;
-- animations GNOME coupées en mode Économie, état courant et santé de la batterie ;
-- préférences Libadwaita en français, modules indépendants et import des anciens réglages.
-
-Par défaut, seul le changement de profil est activé : **Performance sur secteur**, **Équilibré sur batterie**. Aucun daemon supplémentaire n’est installé. Le service énergétique existant applique les profils ; les autres fonctions dépendent des capacités de GNOME et du matériel.
-
-### Installation
-
-Depuis la racine du dépôt, installer l’archive :
+#### Installation
 
 ```fish
-gnome-extensions install --force "Ressources/Applis vibe codées en Libadwaita/Extensions GNOME/Power Total/Power_Total-0.3.0.zip"
+sudo pacman -S --needed libgda6
+gnome-extensions install --force clipboard-1.0.zip
 ```
 
-Se déconnecter puis se reconnecter à GNOME. Désactiver les deux anciennes extensions avant d’activer Power Total :
+Se déconnecter puis se reconnecter, activer :
 
 ```fish
-gnome-extensions disable auto-power-profile@dmy3k.github.io
-gnome-extensions disable power-switching-manager@joseruibarros.com
-gnome-extensions enable power-total@ogu
-gnome-extensions prefs power-total@ogu
+gnome-extensions enable clipboard@ogu
+gnome-extensions prefs clipboard@ogu
 ```
 
-Si une ancienne extension n’est pas installée, sa commande de désactivation peut signaler qu’elle est introuvable. Le bouton **Importer** des préférences permet de récupérer ses réglages personnalisés ; les modules supplémentaires restent à activer séparément.
-
-### Désinstallation
+#### Désinstallation
 
 ```fish
-gnome-extensions disable power-total@ogu
-gnome-extensions uninstall power-total@ogu
+gnome-extensions uninstall clipboard@ogu
 ```
 
-Pour les réglages énergétiques système, voir aussi [coordination des profils avec TuneD/SCX](05-performance-tuning.md#51--coordonner-tuned-les-profils-énergétiques-et-scx).
-
-
-
----
-
-### 11.20 — UI Management
-
-Extension GNOME Shell maison regroupant les fonctions du setup auparavant réparties entre **Just Perfection**, **AutoActivities**, **Hot Edge** et **Quick Close Overview**.
-
-Nom final : **UI Management**. Catégorie Extension Manager : **Bureau et fenêtres**. La description utilisée pour la reconnaissance de catégorie contient **« Gestion du bureau et des fenêtres »**. Version actuelle : **UI Management 3**, ciblée pour **GNOME Shell 49, 50 et 51**.
-
-### Organisation des préférences
-
-- **Visibilité** — options issues de Just Perfection réellement utilisées ;
-- **Comportement** — comportements Shell retenus ;
-- **Personnaliser** — réglages visuels conservés ;
-- **Automatisation** — fonctions Auto Activities et Hot Edge ;
-- **Quick Close in Overview** reste activable indépendamment dans l’interface.
-
-### Extensions remplacées
-
-Ne plus installer séparément dans ce setup :
-
-- Just Perfection ;
-- AutoActivities ;
-- Hot Edge ;
-- Quick Close Overview / Middle Click to Close in Overview.
-
-Le but est de réduire le nombre d’extensions et les points de maintenance tout en gardant les fonctions choisies. **UI Management ne remplace pas Quick Settings, Power Total ni Session Keeper**, qui restent des extensions spécialisées séparées.
-
-Archive : **`UI-Management-3.zip`**, UUID `ui-management@ogu`.
-
-### 11.42 — drag-n-tile-split
-
-Extension GNOME Shell maison, fork corrigé de **DragnTile** (Z-oops) pour **GNOME 50 et 51**. Dans la vue d'ensemble, glisser une fenêtre sur la moitié gauche, droite, haute ou basse d'une autre fenêtre les met côte à côte ; redimensionner l'une redimensionne l'autre, et déplacer, maximiser ou fermer l'une défait la paire.
-
-**Version : 1.1.0.** UUID : `drag-n-tile-split@localhost`. Archive fournie : `drag-n-tile-split@localhost.zip`.
-
-Fonctions principales :
-
-- **Fenêtres liées** — rappeler ou réduire une fenêtre de la paire fait de même avec l'autre ;
-- **Séparateur** — poignée entre les deux fenêtres quand la paire a le focus (réglage libre par glisser, fractions 1/2, 2/3 puis 1/3 par clic) ;
-- **Aperçu en direct** — la paire apparaît en vignette animée dans la vue d'ensemble.
-
-Le code est organisé en modules (`lib/`) : contrôleur de tiling, zones de dépôt, session d'appairage, séparateur, aperçu et utilitaires fenêtres.
-
-### Installation
-
-```fish
-gnome-extensions install --force drag-n-tile-split@localhost.zip
-```
-
-Sous Wayland, se déconnecter puis se reconnecter, puis activer l'extension. Voir le [README](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/drag-n-tile-split/README.md) pour les modules et le débogage.
-
-### 11.43 — Caffeine Idle Inhibitor
-
-Extension GNOME Shell maison, fork corrigé de **Caffeine** (eonpatapon) pour **GNOME 50 et 51**. Elle permet de désactiver l'économiseur d'écran et la mise en veille automatique. Correctifs apportés : appels D-Bus **asynchrones** (moins de blocage du Shell) et **moins d'écritures dconf**.
-
-**Version : 1.** UUID : `caffeine-idle-inhibitor@localhost`. Archive fournie : `caffeine-idle-inhibitor@localhost.zip`. Réglages accessibles via `org.gnome.shell.extensions.caffeine`.
-
-### Installation
-
-```fish
-gnome-extensions install --force caffeine-idle-inhibitor@localhost.zip
-```
-
-Sous Wayland, se déconnecter puis se reconnecter, puis activer l'extension. Voir le [README](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/caffeine-idle-inhibitor/README.md).
-
-### 11.44 — Panel corners rounded
-
-Extension GNOME Shell maison, fork corrigé de **Panel corners** (aunetx, GPL-3.0) pour **GNOME Shell 46 à 51**. Ajoute des coins arrondis noirs de 12 px sous la barre supérieure et aux angles des écrans, sans réglage.
-
-**Version : 2.** UUID : `panel-corners-rounded@ogu`. Archive fournie : `panel-corners-rounded@ogu.shell-extension.zip`.
-
-Différences par rapport à l'original :
-
-- coins créés **une seule fois** (pas de destruction/recréation à chaque changement de moniteur ou de zone de travail) ;
-- **aucune allocation hors de la scène** ;
-- **tous les signaux déconnectés** dans `disable()`.
-
-### Installation
-
-```fish
-gnome-extensions install -f panel-corners-rounded@ogu.shell-extension.zip
-```
-
-Sous Wayland, se déconnecter puis se reconnecter, puis activer l'extension. Voir le [README](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/panel-corners-rounded/README.md).
-
+**Origine du code** : dérivé de Copyous, boerdereinar : https://github.com/boerdereinar/copyous
 
 ---

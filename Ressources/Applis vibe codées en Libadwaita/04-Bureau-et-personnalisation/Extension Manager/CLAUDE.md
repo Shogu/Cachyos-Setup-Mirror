@@ -28,5 +28,5 @@ ogu2 :
 ## Technique
 
 - **C**, GTK4/libadwaita ≥ 1.8, json-glib, libsoup3, libxml2, glycin + glycin-gtk4 ; build **Meson + Ninja** (Blueprint).
-- Les extensions maison s'appuient sur ce classement : leur `description` contient volontairement un mot-clé (ex. « énergie » → Système et énergie pour Power Total, « Gestion du bureau et des fenêtres » pour UI Management). Garder cette cohérence si les règles changent.
+- Les extensions maison s'appuient sur ce classement : leur `description` contient volontairement un mot-clé (ex. « énergie » → Système et énergie pour Energie, « Gestion du bureau et des fenêtres » pour Fenêtres). Garder cette cohérence si les règles changent.
 - Testé dans un affichage virtuel avec un faux service D-Bus `org.gnome.Shell.Extensions`. **Pas testé en session GNOME réelle.**
