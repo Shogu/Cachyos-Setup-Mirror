@@ -23,7 +23,7 @@ Ces comportements sont activés par défaut dans l'extension. Après une réinst
 | `hide-workspace-thumbnails` | Pas de vignettes d'espaces de travail | Fenêtres |
 | `hide-neighbour-workspaces` | Espaces de travail voisins non visibles sur les côtés | Fenêtres |
 | `hide-ripples` | Pas d'ondulation | Fenêtres |
-| `hide-window-menu-screenshot` | Pas de « Capture d'écran » dans le menu des fenêtres | Quick Settings (v60, `hide-screenshot`) |
+| `hide-window-menu-screenshot` | Pas de « Capture d'écran » dans le menu des fenêtres | Quick Settings (v61, `hide-screenshot`) |
 | `hide-activities-button` | Bouton Activités masqué | Topbar |
 | `hide-keyboard-layout` | Disposition du clavier masquée | Topbar |
 | `hide-accessibility-menu` | Menu Accessibilité masqué | Topbar |

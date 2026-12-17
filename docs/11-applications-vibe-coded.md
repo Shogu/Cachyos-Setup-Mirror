@@ -566,14 +566,14 @@ Le guide complet `docs/GUIDE.md` est fourni avec les sources et couvre les fonct
 
 Gestionnaire de fichiers GTK4/libadwaita à deux panneaux, inspiré de Nautilus. Chaque panneau peut afficher un emplacement local ou une URI GVfs telle que FTP, SFTP ou SMB. Les transferts sont effectués directement entre les deux panneaux.
 
-**Paquet fourni : `fret-0.2.0-42-any.pkg.tar.zst`.**
+**Paquet fourni : `fret-0.2.0-43-any.pkg.tar.zst`.**
 
 ![Interface de Fret](../Ressources/screenshots/vibe-coded/fret.png)
 
 ### Installation
 
 ```fish
-sudo pacman -U ./fret-0.2.0-42-any.pkg.tar.zst
+sudo pacman -U ./fret-0.2.0-43-any.pkg.tar.zst
 ```
 
 
@@ -1120,9 +1120,9 @@ gnome-extensions uninstall topbar@ogu
 
 Extension GNOME Shell maison **50 et 51** pour la zone des Quick Settings : tuiles, menu et icônes à droite de la barre du haut. UUID : `quick-settings@ogu`, inchangé. Les réglages sont conservés.
 
-**Version : v60.** Archive : `quick-settings-60.zip`, sources dans `quick-settings-sources-60.tar.gz` ([dossier Quick Settings](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Quick%20Settings/)).
+**Version : v61.** Archive : `quick-settings-61.zip`, sources dans `quick-settings-sources-61.tar.gz` ([dossier Quick Settings](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Quick%20Settings/)).
 
-La **v60** retire la bulle « Énergie · Économie » qui apparaissait quand la batterie devenait faible : GNOME affiche déjà sa notification. La **v59** ajoute le réglage `transfer-percent` pour masquer le pourcentage à côté de l'anneau. La **v58** place le pourcentage à gauche de l'anneau, qui reste ainsi immobile à côté des autres icônes. La **v57** fait prendre à l'anneau des transferts la taille des icônes voisines, même quand le texte est agrandi. La **v56** utilise les noms GNOME 51 pour `GioUnix` : plus d'avertissement dans le journal. La **v55** retire la tuile Minuteur. La **v54** ajoute « Prévenir avant d'éteindre » (`shutdown-guard`) : la fenêtre de confirmation de GNOME (Éteindre, Redémarrer, Reconnexion) signale une mise à jour ou un transfert en cours — « Annuler » est alors présélectionné, le compte à rebours de 60 secondes est coupé et le bouton devient « Éteindre quand même ». Sont détectés : la mise à jour du système (script de la tuile en marche, ou Pacman au travail, `/var/lib/pacman/db.lck` de moins de deux heures — Pamac et terminal compris) et les transferts de Fret et Grabber (pas Dropbox, qui reprend tout seul). `poweroff` et `reboot` lancés dans un terminal n'affichent pas cette fenêtre : aucun avertissement. Le détail de Ressources affiche aussi l'ordonnanceur du processeur : « lavd », « cosmos », « BORE » ou « EEVDF ». La **v53** ajoutait un seul réglage, `hide-screenshot`, qui masque « Capture d'écran » dans les Quick Settings et dans le menu des fenêtres ; « Limiter la charge » et la bulle « Charge arrêtée » ont été retirés, la batterie ne gère pas de limite. La **v52** a retiré la tuile Projecteur et la liste des applis à garder — « Tout fermer » ferme toutes les fenêtres. La **v51** attend que GNOME ait créé ses tuiles au démarrage : activée trop tôt, la v50 perdait jusqu'à huit fonctions (textes de la batterie, boutons scindés, « Énergie », Clavier, Éclairage nocturne…). Depuis la v47, l'anneau des transferts est dans la zone des Quick Settings et les tuiles Ne pas déranger et Mode avion sont masquées par défaut (reprises d'UI Management).
+La **v61** trie la tuile Dropbox par date d'arrivée (`time::changed`, le ctime) et non par date de modification : elle liste les derniers fichiers arrivés, même anciens, et un fichier renommé ou déplacé remonte aussi. La **v60** retire la bulle « Énergie · Économie » qui apparaissait quand la batterie devenait faible : GNOME affiche déjà sa notification. La **v59** ajoute le réglage `transfer-percent` pour masquer le pourcentage à côté de l'anneau. La **v58** place le pourcentage à gauche de l'anneau, qui reste ainsi immobile à côté des autres icônes. La **v57** fait prendre à l'anneau des transferts la taille des icônes voisines, même quand le texte est agrandi. La **v56** utilise les noms GNOME 51 pour `GioUnix` : plus d'avertissement dans le journal. La **v55** retire la tuile Minuteur. La **v54** ajoute « Prévenir avant d'éteindre » (`shutdown-guard`) : la fenêtre de confirmation de GNOME (Éteindre, Redémarrer, Reconnexion) signale une mise à jour ou un transfert en cours — « Annuler » est alors présélectionné, le compte à rebours de 60 secondes est coupé et le bouton devient « Éteindre quand même ». Sont détectés : la mise à jour du système (script de la tuile en marche, ou Pacman au travail, `/var/lib/pacman/db.lck` de moins de deux heures — Pamac et terminal compris) et les transferts de Fret et Grabber (pas Dropbox, qui reprend tout seul). `poweroff` et `reboot` lancés dans un terminal n'affichent pas cette fenêtre : aucun avertissement. Le détail de Ressources affiche aussi l'ordonnanceur du processeur : « lavd », « cosmos », « BORE » ou « EEVDF ». La **v53** ajoutait un seul réglage, `hide-screenshot`, qui masque « Capture d'écran » dans les Quick Settings et dans le menu des fenêtres ; « Limiter la charge » et la bulle « Charge arrêtée » ont été retirés, la batterie ne gère pas de limite. La **v52** a retiré la tuile Projecteur et la liste des applis à garder — « Tout fermer » ferme toutes les fenêtres. La **v51** attend que GNOME ait créé ses tuiles au démarrage : activée trop tôt, la v50 perdait jusqu'à huit fonctions (textes de la batterie, boutons scindés, « Énergie », Clavier, Éclairage nocturne…). Depuis la v47, l'anneau des transferts est dans la zone des Quick Settings et les tuiles Ne pas déranger et Mode avion sont masquées par défaut (reprises d'UI Management).
 
 #### Anneau des transferts
 
@@ -1135,7 +1135,7 @@ La **v60** retire la bulle « Énergie · Économie » qui apparaissait quand la
 #### Installation
 
 ```fish
-gnome-extensions install --force quick-settings-60.zip
+gnome-extensions install --force quick-settings-61.zip
 ```
 
 Se déconnecter puis se reconnecter, activer :

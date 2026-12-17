@@ -1,4 +1,4 @@
-# Quick Settings v60
+# Quick Settings v61
 
 Extension GNOME Shell 50 et 51 pour la zone des Quick Settings : tuiles, menu et icônes à droite de la barre du haut.
 
@@ -61,6 +61,7 @@ GNOME Shell 51.2, avec de fausses applis Fret et Grabber. GNOME 50 : déclaré c
 
 ## Versions
 
+- **v61** : la tuile Dropbox liste les derniers fichiers arrivés, même anciens. Un fichier renommé ou déplacé remonte aussi.
 - **v60** : plus de bulle « Énergie · Économie » quand la batterie devient faible, GNOME affiche déjà sa notification.
 - **v59** : réglage `transfer-percent`, pour masquer le pourcentage à côté de l'anneau.
 - **v58** : pourcentage à gauche de l'anneau, qui reste ainsi immobile à côté des autres icônes.
