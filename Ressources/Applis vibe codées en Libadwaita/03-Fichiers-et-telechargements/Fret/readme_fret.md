@@ -57,7 +57,7 @@ Le projet porte désormais le nom **Fret**. Le paquet Arch est prévu pour rempl
   presse-papiers classique pour les utilisateurs qui le préfèrent ; les boutons
   visibles sont, eux, des actions directes vers le panneau voisin.
 - Une ligne cochée devient une cartouche bleue remplie, dans l’esprit des
-  contrôles libadwaita ; les panneaux ne reçoivent pas de liseré bleu au focus.
+  contrôles libadwaita.
 - Clic droit sur une sélection puis « Supprimer les fichiers » : une
   confirmation est demandée et les éléments sont envoyés à la corbeille.
 - La suppression reste possible pendant un transfert. Si une source faisant
@@ -264,8 +264,7 @@ sudo pacman -R fret
    mémorisation des deux derniers emplacements.
 7. Ajout des favoris persistants et du toggle des fichiers cachés, avec une
    icône de liste distincte de l’œil de confidentialité.
-8. Remplacement de l’encadrement bleu des panneaux par une cartouche bleue
-   uniquement sur les lignes dont la case est cochée.
+8. Cartouche bleue uniquement sur les lignes dont la case est cochée.
 9. Remplacement des icônes noir et blanc par les icônes colorées de GIO et du
    thème courant.
 10. Correction des erreurs de transfert FTP et local, de l’appel GIO de lecture,
