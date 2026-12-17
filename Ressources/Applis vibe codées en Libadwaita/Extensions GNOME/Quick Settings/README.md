@@ -1,4 +1,4 @@
-# Quick Settings v57
+# Quick Settings v60
 
 Extension GNOME Shell 50 et 51 pour la zone des Quick Settings : tuiles, menu et icônes à droite de la barre du haut.
 
@@ -61,6 +61,9 @@ GNOME Shell 51.2, avec de fausses applis Fret et Grabber. GNOME 50 : déclaré c
 
 ## Versions
 
+- **v60** : plus de bulle « Énergie · Économie » quand la batterie devient faible, GNOME affiche déjà sa notification.
+- **v59** : réglage `transfer-percent`, pour masquer le pourcentage à côté de l'anneau.
+- **v58** : pourcentage à gauche de l'anneau, qui reste ainsi immobile à côté des autres icônes.
 - **v57** : L'anneau des transferts a la taille des icônes voisines, même quand le texte est agrandi.
 - **v56** : Noms GNOME 51 pour GioUnix : plus d'avertissement dans le journal.
 - **v55** : tuile Minuteur retirée.

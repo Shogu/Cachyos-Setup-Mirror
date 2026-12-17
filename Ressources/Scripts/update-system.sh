@@ -627,7 +627,7 @@ if test $std_count -gt 0
     # défaut et s'arrête : l'échec est signalé. Le filtre trace le bord gauche
     # du cadre, retire la liste et les tailles natives (déjà dans le tableau),
     # regroupe les crochets sous leur titre et colore erreurs et avertissements.
-    sudo pacman -Syu --noconfirm --color=always 2>&1 | tee -a $log_file | env UPD_PKGS=$pkgs_file UPD_CACHE=$cache_dir perl -e '
+    sudo pacman -Syu --noconfirm --color=always 2>&1 | tee -a $log_file | env UPD_PKGS=$pkgs_file UPD_CACHE=$cache_dir UPD_COLS=$COLUMNS perl -e '
         sub progress {
             my ($f, $t, $d) = @_;
             open(my $fh, ">", "$pf.tmp") or return;
@@ -641,16 +641,38 @@ if test $std_count -gt 0
             progress("-", "Préparation", "");
             $cache = $ENV{UPD_CACHE} || "";
             $cache =~ s{/+$}{};
+            $cols = $ENV{UPD_COLS} || 80;
+            $cols = 40 if $cols < 40;
+        }
+        # Largeur visible d’une chaîne (sans codes couleur).
+        sub vlen { my $s = shift; $s =~ s/\e\[[0-9;]*m//g; return length $s; }
+        # Ligne plus large que le terminal : découpée aux espaces, chaque morceau garde la barre.
+        sub out_line {
+            my ($prefix, $cont, $text) = @_;
+            my $room = $cols - vlen($prefix) - 1;
+            return print("$prefix$text\n") if vlen($text) <= $room;
+            my $plain = $text =~ s/\e\[[0-9;]*m//gr;
+            my $first = 1;
+            while (length($plain) > $room) {
+                my $cut = rindex(substr($plain, 0, $room + 1), " ");
+                $cut = $room if $cut < 1;
+                my $piece = substr($plain, 0, $cut);
+                $plain = substr($plain, $cut);
+                $plain =~ s/^\s+//;
+                print(($first ? $prefix : $cont) . $piece . "\n");
+                $first = 0;
+            }
+            print(($first ? $prefix : $cont) . $plain . "\n");
         }
         sub flush_hook {
             return unless defined $desc;
             my $text = join("", @buf);
             if ($desc =~ /sensibles/i) {
                 print "$bar\e[1;38;2;154;153;150m▸\e[0m $desc\n";
-                print "$bar   $_" for @buf;
+                for (@buf) { my $t = $_; chomp $t; out_line("$bar   ", "$bar   ", $t); }
             } elsif ($text =~ /(erreur|error|échec|fail|avertissement|warning)/i) {
                 print "$bar\e[1;31m▸ $desc ✖\e[0m\n";
-                print "$bar   $_" for @buf;
+                for (@buf) { my $t = $_; chomp $t; out_line("$bar   ", "$bar   ", $t); }
             } else {
                 print "$bar\e[1;38;2;154;153;150m▸ $desc\e[0m \e[32m✔\e[0m\n";
             }
@@ -711,9 +733,10 @@ if test $std_count -gt 0
             if ($plain =~ /^\(\s*\d+\/\s*\d+\)\s+(.*)$/) { flush_hook(); $desc = $1; next; }
             if (defined $desc) { push @buf, $_; next; }
         }
-        if ($plain =~ /^(erreur|error)\s*:/i) { print "$bar\e[1;31m$plain\e[0m\n"; next; }
-        if ($plain =~ /^(avertissement|warning)\s*:/i) { print "$bar\e[1;33m$plain\e[0m\n"; next; }
-        print $bar . $_;
+        if ($plain =~ /^(erreur|error)\s*:/i) { out_line($bar, "$bar   ", "\e[1;31m$plain\e[0m"); next; }
+        if ($plain =~ /^(avertissement|warning)\s*:/i) { out_line($bar, "$bar   ", "\e[1;33m$plain\e[0m"); next; }
+        my $t = $_; chomp $t;
+        out_line($bar, "$bar   ", $t);
         }
         }
         # Pac-Man (clin d’œil à ILoveCandy). Pacman n’affiche aucune barre quand sa sortie passe par
@@ -850,7 +873,10 @@ if test $std_count -gt 0
                 $pos = $ap;
                 $text = "Téléchargement…";
             }
-            $text = substr($text, 0, 55) . "…" if length($text) > 56;
+            # Largeur restante après la barre et la ligne Pac-Man : le texte ne déborde jamais.
+            my $maxt = $cols - 2 * $aw - 10;
+            $maxt = 12 if $maxt < 12;
+            $text = substr($text, 0, $maxt - 1) . "…" if length($text) > $maxt;
             my $mouth = ($tick % 2) ? " c" : " C";
             my $left = "  " x $pos;
             my $right = " o" x ($aw - $pos - 1);

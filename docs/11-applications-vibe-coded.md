@@ -1014,7 +1014,7 @@ sudo pacman -Rns snapper-gtk4
 
 Extension GNOME Shell maison **50 et 51** pour l'énergie : réglages automatiques sur secteur et sur batterie, et **Caféine**, qui empêche la mise en veille. UUID : `energie@ogu`. Anciennement Power Total (`power-total@ogu`).
 
-**Version : 1.1.** Archive : `energie-1.1.zip`, sources dans `energie-sources-1.1.tar.gz` ([dossier Energie](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Energie/)).
+**Version : 1.4.** Archive : `energie-1.4.zip`, sources dans `energie-sources-1.4.tar.gz` ([dossier Energie](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Energie/)).
 
 #### Caféine
 
@@ -1025,7 +1025,7 @@ Extension GNOME Shell maison **50 et 51** pour l'énergie : réglages automatiqu
 | Tuile activée à la main | Bloquée | Reste allumé |
 
 - **Clic sur la tuile** : active sans limite, ou coupe. Couper marche aussi quand une appli de la liste est ouverte ; une autre appli de la liste ouverte ensuite relance Caféine.
-- **Flèche** : sans limite, 30 min, 1 h, 2 h. Le temps restant s'affiche dans la tuile et dans la barre du haut.
+- **Flèche** : « Sans limite, écran actif » (la tuile affiche « Écran actif »), « Sans limite, l'écran peut s'éteindre » (« Écran auto »), 30 min, 1 h, 2 h (écran actif). Le temps restant s'affiche dans la tuile et dans la barre du haut.
 - **Applis** : Préférences > Caféine, bouton +. La liste de départ (Fragments, JDownloader, HandBrake, Grabber, Fret, Nicotine+) est un simple réglage par défaut, modifiable.
 - L'activation à la main survit au verrouillage et à la reconnexion.
 - Non repris de l'ancienne extension : détection des lecteurs multimédias, pause de l'éclairage nocturne, molette sur l'icône, raccourci clavier, durées personnalisées.
@@ -1044,7 +1044,7 @@ Options : respecter l'économie à batterie faible, couper les animations en mod
 #### Installation
 
 ```fish
-gnome-extensions install --force energie-1.1.zip
+gnome-extensions install --force energie-1.4.zip
 ```
 
 Se déconnecter puis se reconnecter, activer :
@@ -1120,9 +1120,9 @@ gnome-extensions uninstall topbar@ogu
 
 Extension GNOME Shell maison **50 et 51** pour la zone des Quick Settings : tuiles, menu et icônes à droite de la barre du haut. UUID : `quick-settings@ogu`, inchangé. Les réglages sont conservés.
 
-**Version : v57.** Archive : `quick-settings-57.zip`, sources dans `quick-settings-sources-57.tar.gz` ([dossier Quick Settings](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Quick%20Settings/)).
+**Version : v60.** Archive : `quick-settings-60.zip`, sources dans `quick-settings-sources-60.tar.gz` ([dossier Quick Settings](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Quick%20Settings/)).
 
-La **v57** fait prendre à l'anneau des transferts la taille des icônes voisines, même quand le texte est agrandi. La **v56** utilise les noms GNOME 51 pour `GioUnix` : plus d'avertissement dans le journal. La **v55** retire la tuile Minuteur. La **v54** ajoute « Prévenir avant d'éteindre » (`shutdown-guard`) : la fenêtre de confirmation de GNOME (Éteindre, Redémarrer, Reconnexion) signale une mise à jour ou un transfert en cours — « Annuler » est alors présélectionné, le compte à rebours de 60 secondes est coupé et le bouton devient « Éteindre quand même ». Sont détectés : la mise à jour du système (script de la tuile en marche, ou Pacman au travail, `/var/lib/pacman/db.lck` de moins de deux heures — Pamac et terminal compris) et les transferts de Fret et Grabber (pas Dropbox, qui reprend tout seul). `poweroff` et `reboot` lancés dans un terminal n'affichent pas cette fenêtre : aucun avertissement. Le détail de Ressources affiche aussi l'ordonnanceur du processeur : « lavd », « cosmos », « BORE » ou « EEVDF ». La **v53** ajoutait un seul réglage, `hide-screenshot`, qui masque « Capture d'écran » dans les Quick Settings et dans le menu des fenêtres ; « Limiter la charge » et la bulle « Charge arrêtée » ont été retirés, la batterie ne gère pas de limite. La **v52** a retiré la tuile Projecteur et la liste des applis à garder — « Tout fermer » ferme toutes les fenêtres. La **v51** attend que GNOME ait créé ses tuiles au démarrage : activée trop tôt, la v50 perdait jusqu'à huit fonctions (textes de la batterie, boutons scindés, « Énergie », Clavier, Éclairage nocturne…). Depuis la v47, l'anneau des transferts est dans la zone des Quick Settings et les tuiles Ne pas déranger et Mode avion sont masquées par défaut (reprises d'UI Management).
+La **v60** retire la bulle « Énergie · Économie » qui apparaissait quand la batterie devenait faible : GNOME affiche déjà sa notification. La **v59** ajoute le réglage `transfer-percent` pour masquer le pourcentage à côté de l'anneau. La **v58** place le pourcentage à gauche de l'anneau, qui reste ainsi immobile à côté des autres icônes. La **v57** fait prendre à l'anneau des transferts la taille des icônes voisines, même quand le texte est agrandi. La **v56** utilise les noms GNOME 51 pour `GioUnix` : plus d'avertissement dans le journal. La **v55** retire la tuile Minuteur. La **v54** ajoute « Prévenir avant d'éteindre » (`shutdown-guard`) : la fenêtre de confirmation de GNOME (Éteindre, Redémarrer, Reconnexion) signale une mise à jour ou un transfert en cours — « Annuler » est alors présélectionné, le compte à rebours de 60 secondes est coupé et le bouton devient « Éteindre quand même ». Sont détectés : la mise à jour du système (script de la tuile en marche, ou Pacman au travail, `/var/lib/pacman/db.lck` de moins de deux heures — Pamac et terminal compris) et les transferts de Fret et Grabber (pas Dropbox, qui reprend tout seul). `poweroff` et `reboot` lancés dans un terminal n'affichent pas cette fenêtre : aucun avertissement. Le détail de Ressources affiche aussi l'ordonnanceur du processeur : « lavd », « cosmos », « BORE » ou « EEVDF ». La **v53** ajoutait un seul réglage, `hide-screenshot`, qui masque « Capture d'écran » dans les Quick Settings et dans le menu des fenêtres ; « Limiter la charge » et la bulle « Charge arrêtée » ont été retirés, la batterie ne gère pas de limite. La **v52** a retiré la tuile Projecteur et la liste des applis à garder — « Tout fermer » ferme toutes les fenêtres. La **v51** attend que GNOME ait créé ses tuiles au démarrage : activée trop tôt, la v50 perdait jusqu'à huit fonctions (textes de la batterie, boutons scindés, « Énergie », Clavier, Éclairage nocturne…). Depuis la v47, l'anneau des transferts est dans la zone des Quick Settings et les tuiles Ne pas déranger et Mode avion sont masquées par défaut (reprises d'UI Management).
 
 #### Anneau des transferts
 
@@ -1135,7 +1135,7 @@ La **v57** fait prendre à l'anneau des transferts la taille des icônes voisine
 #### Installation
 
 ```fish
-gnome-extensions install --force quick-settings-57.zip
+gnome-extensions install --force quick-settings-60.zip
 ```
 
 Se déconnecter puis se reconnecter, activer :

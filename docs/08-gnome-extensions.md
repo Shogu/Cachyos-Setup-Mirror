@@ -31,9 +31,9 @@ Décembre 2026. Cinq extensions, une par zone, remplacent toutes les anciennes. 
 
 | Extension | Version | UUID | Zone | Remplace |
 |---|---|---|---|---|
-| **Energie** | v1.1 | `energie@ogu` | Alimentation, Caféine | Power Total, Caféine (fork) |
+| **Energie** | v1.4 | `energie@ogu` | Alimentation, Caféine | Power Total, Caféine (fork) |
 | **Topbar** | v1.4 | `topbar@ogu` | Barre du haut, menu de l'horloge | Widget Topbar, Panel corners rounded, UI Management (une partie) |
-| **Quick Settings** | v57 | `quick-settings@ogu` | Tuiles, anneau des transferts | Quick Settings v47 à v52, UI Management (une partie) |
+| **Quick Settings** | v60 | `quick-settings@ogu` | Tuiles, anneau des transferts | Quick Settings v47 à v52, UI Management (une partie) |
 | **Fenêtres** | v1.5 | `fenetres@ogu` | Fenêtres, Tiling, Session, vue d'ensemble | drag-n-tile-split, Always on top, grosse icône, Session Keeper, UI Management (une partie) |
 | **Clipboard** | v1.5 | `clipboard@ogu` | Presse-papiers | Copyous (multiclipboard) |
 
@@ -49,9 +49,9 @@ Depuis le dossier de chaque extension :
 
 ```fish
 sudo pacman -S --needed libgda6
-gnome-extensions install --force energie-1.1.zip
+gnome-extensions install --force energie-1.4.zip
 gnome-extensions install --force topbar-1.4.zip
-gnome-extensions install --force quick-settings-57.zip
+gnome-extensions install --force quick-settings-60.zip
 gnome-extensions install --force fenetres-1.5.zip
 gnome-extensions install --force clipboard-1.5.zip
 ```
@@ -95,12 +95,12 @@ cp -a ~/.local/share/gnome-shell/extensions ~/sauvegarde-extensions/
 
 ### 2. Installer les nouvelles
 
-Depuis le dossier de chaque extension (archives `energie-1.1.zip`, `topbar-1.4.zip`, `quick-settings-57.zip`, `fenetres-1.5.zip`, `clipboard-1.5.zip`) :
+Depuis le dossier de chaque extension (archives `energie-1.4.zip`, `topbar-1.4.zip`, `quick-settings-60.zip`, `fenetres-1.5.zip`, `clipboard-1.5.zip`) :
 
 ```fish
-gnome-extensions install --force energie-1.1.zip
+gnome-extensions install --force energie-1.4.zip
 gnome-extensions install --force topbar-1.4.zip
-gnome-extensions install --force quick-settings-57.zip
+gnome-extensions install --force quick-settings-60.zip
 gnome-extensions install --force fenetres-1.5.zip
 gnome-extensions install --force clipboard-1.5.zip
 ```
