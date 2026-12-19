@@ -11,7 +11,7 @@ JDownloader 2. Elle ne cherche pas à reproduire l'interface Java ni ses
 milliers de réglages : son objectif est de trouver des liens, choisir les
 fichiers utiles, les télécharger et suivre la file.
 
-Version documentée : 0.15.5 (AppImage fournie : Grabber.AppImage ; sources Python dans grabber-0.15.5-sources.zip, package jd_adwaita seul, sans tests ni script de build).
+Version documentée : 0.15.6 (AppImage fournie : Grabber.AppImage ; sources Python dans grabber-0.15.6-sources.zip, package jd_adwaita seul, sans tests ni script de build).
 
 Ce que fait Grabber
 Interface et identité GNOME
@@ -197,6 +197,8 @@ que le paquet contient :
   par Trieur.path) ;
 - paquet qui ne contient que de la musique : Téléchargements/Audio pour un
   titre seul, Téléchargements/Audio/<nom du paquet> pour un album ;
+- `download_dir` est le dossier de base ; le sous-dossier (VDH ou Audio) n'est
+  ajouté que s'il n'y est pas déjà — jamais de `VDH/VDH` (`content_dir`).
 - paquet mixte : sous-dossier par nom de paquet dans Téléchargements, comme
   avant ;
 - les téléchargements yt-dlp suivent le dossier du paquet, donc les mêmes
