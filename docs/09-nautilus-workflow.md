@@ -90,7 +90,7 @@ Rouvrir Nautilus et vérifier la présence des deux modèles dans le menu de cr�
 Le script `trieur` range les téléchargements. Il est déclenché de deux façons :
 
 - **`Trieur.path`** surveille `~/Téléchargements` et `~/Téléchargements/VDH` : dès qu'un fichier arrive ou change dans l'un des deux, il déclenche le service.
-- **`Trieur.timer`** (**nouveau**) repasse toutes les **2 minutes** : filet de sécurité pour répéter correctement le travail quand un fichier n'a pas pu être déplacé tout de suite (paquets mixtes créés par JDownloader, ou si Grabber n'a pas pu choisir le dossier).
+- **`Trieur.timer`** (**nouveau**) repasse toutes les **15 minutes** : filet de sécurité pour répéter correctement le travail quand un fichier n'a pas pu être déplacé tout de suite (paquets mixtes créés par JDownloader, ou si Grabber n'a pas pu choisir le dossier).
 
 `Trieur.service` attend **2 secondes** puis exécute le script. Tous les fichiers sont numérotés `nom (2).ext` si le nom est déjà pris : rien n'est jamais écrasé.
 
@@ -134,8 +134,8 @@ Unit=Trieur.service
 
 ```ini
 [Timer]
-OnStartupSec=2min
-OnUnitActiveSec=2min
+OnStartupSec=15min
+OnUnitActiveSec=15min
 Unit=Trieur.service
 ```
 

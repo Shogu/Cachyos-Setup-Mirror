@@ -2,8 +2,8 @@
 Description=Passage régulier du trieur (sous-dossiers créés par JDownloader)
 
 [Timer]
-OnStartupSec=2min
-OnUnitActiveSec=2min
+OnStartupSec=15min
+OnUnitActiveSec=15min
 Unit=Trieur.service
 
 [Install]
