@@ -59,13 +59,17 @@ Depuis la version 0.4.0, l'extension retouche aussi le menu du clic droit de Nau
 
 **Extraire vers…** garde l'ancien sélecteur : Nautilus n'expose aucune interface pour lancer une extraction depuis l'extension.
 
-### Afficher par type (0.10.5)
+### Filtres de recherche unifiés (0.10.6)
 
-Un bouton dans la barre de chemin, juste avant ⋮ (même icône que le filtre natif de la recherche), propose **Documents, PDF, Images, Vidéos, Audio, Archives, Images ISO** et **Paquets Arch**. Un clic ouvre la recherche du dossier courant, texte vide et filtre posé : on voit tous les fichiers du type, sous-dossiers compris. Échap ou la croix du champ ramène la vue normale.
+Un seul panneau, celui de la recherche de Nautilus (complété), est partagé entre le bouton de la barre de chemin (juste avant ⋮) et le filtre de la recherche (`Ctrl+F`).
+
+- **Types de fichiers** : Ebooks (epub, mobi, azw, fb2, bandes dessinées cbz/cbr), Code (scripts, configuration, Markdown, texte brut), Archives, Images ISO et Paquets Arch. Ils se rangent par ordre alphabétique parmi ceux de Nautilus et se combinent avec eux et avec la date de modification.
+- Feuilles de calcul, Texte (remplacé par Code) et la section « Correspondance de texte » ont été retirés.
+- Depuis la barre de chemin : la recherche s'ouvre texte vide sur le dossier courant, panneau déplié. Les fichiers des types choisis apparaissent depuis tous les sous-dossiers. Échap ou la croix du champ ramène la vue normale et les choix sont remis à zéro.
 
 À savoir : la recherche de Nautilus 51 parcourt aussi les dossiers cachés (nom en `.` ou listés dans `.hidden`). Leur contenu apparaît donc dans les résultats.
 
-Les `.pkg.tar.zst` ont maintenant leur propre type de fichier, « Paquet Arch Linux » (`application/x-alpm-package`), qui hérite des archives tar.zst. Ils s'ouvrent donc avec les mêmes applis qu'avant.
+Les `.pkg.tar.zst` gardent leur propre type de fichier, « Paquet Arch Linux » (`application/x-alpm-package`), qui hérite des archives tar.zst. Ils s'ouvrent donc avec les mêmes applis qu'avant.
 
 ## Pourquoi « Copier vers… » utilisait l'ancien sélecteur
 
