@@ -1,0 +1,10 @@
+[Unit]
+Description=Surveille Téléchargements et Téléchargements/VDH
+
+[Path]
+PathChanged=%h/Téléchargements
+PathChanged=%h/Téléchargements/VDH
+Unit=Trieur.service
+
+[Install]
+WantedBy=default.target

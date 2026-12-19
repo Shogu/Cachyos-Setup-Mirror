@@ -1,0 +1,7 @@
+[Unit]
+Description=Tri de Téléchargements
+
+[Service]
+Type=oneshot
+ExecStartPre=/usr/bin/sleep 2
+ExecStart=%h/.local/bin/trieur

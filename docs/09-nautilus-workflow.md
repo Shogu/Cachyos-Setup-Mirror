@@ -87,128 +87,89 @@ Rouvrir Nautilus et vérifier la présence des deux modèles dans le menu de cr�
 
 ## 9.5 — Trieur automatique de Téléchargements
 
-`Trieur.path` surveille `~/Téléchargements` ; `Trieur.service` attend **2 secondes**, exécute le script, puis s'arrête. Le script ne parcourt que les fichiers à la racine : dossiers extraits, vidéos et formats inconnus restent en place.
+Le script `trieur` range les téléchargements. Il est déclenché de deux façons :
 
-- `Archives/` : zip, 7z, rar, tar, gz, xz, zst et paquets Arch `.pkg.tar.*` (y compris les doublons renommés en `.pkg (1).tar.zst`).
+- **`Trieur.path`** surveille `~/Téléchargements` et `~/Téléchargements/VDH` : dès qu'un fichier arrive ou change dans l'un des deux, il déclenche le service.
+- **`Trieur.timer`** (**nouveau**) repasse toutes les **2 minutes** : filet de sécurité pour répéter correctement le travail quand un fichier n'a pas pu être déplacé tout de suite (paquets mixtes créés par JDownloader, ou si Grabber n'a pas pu choisir le dossier).
+
+`Trieur.service` attend **2 secondes** puis exécute le script. Tous les fichiers sont numérotés `nom (2).ext` si le nom est déjà pris : rien n'est jamais écrasé.
+
+Rangement à la **racine** de `~/Téléchargements` :
+
+- `Archives/` : zip, 7z, rar, tar, gz, xz, zst, paquets Arch `.pkg.tar.*`, **AppImage, deb, rpm** (y compris les doublons renommés en `.pkg (1).tar.zst`).
 - `Audio/` : mp3, flac, opus, ogg, m4a, wav…
 - `Code/` : md, json, yaml, sh, fish, py, js, conf…
 - `Documents/` : pdf, odt, docx, xlsx, pptx, txt et ebooks (epub, mobi, azw3, cbz, cbr…).
 - `Pictures/` : jpg, png, webp, avif, svg…
 - `ISOs/` : iso, img et fichiers associés.
-- `Packages/` : AppImage, deb et rpm.
+
+Rangement des **vidéos** (mp4, mkv, avi, mov, flv, wmv, mpeg, mpg, webm, m4v, ogv) : toute vidéo terminée trouvée dans `~/Téléchargements` (racine, `VDH/`, sous-dossiers JDownloader) part dans le **dossier-cache** `~/.local/share/.media-index`, caché d'Internet et hors de `~/Vidéos`. En arrivant, son nom prend un point devant : `Film.mp4` devient `.Film.mp4` (les points/soulignés de tête sont retirés d'abord, pour ne jamais produire un `._` ignoré par le lecteur de la TV). Les fichiers et sous-dossiers déposés dans ce dossier par un autre chemin reçoivent le même point au passage suivant. Après un départ, les dossiers vidés sont supprimés en remontant jusqu'à `Téléchargements` (`Téléchargements` et `VDH` sont toujours gardés).
+
+Sont ignorées pendant le tri : fichiers modifiés depuis moins d'une minute (encore en écriture), fichiers accompagnés d'un `.part` ou `.ytdl`, morceaux intermédiaires de yt-dlp (`.f137.mp4`, `.part-Frag…`), fichiers cachés.
 
 ### Installation
 
-Les blocs suivants utilisent la syntaxe **Bash** (`EOF`, accolades). Depuis Fish, lancer `bash` une fois, exécuter les blocs dans l'ordre, puis revenir à Fish avec `exit`.
-
-```fish
-bash
-```
-
-Créer les dossiers (sans modifier ceux qui existent déjà) :
+Copier le script et créer les trois unités utilisateur :
 
 ```bash
-mkdir -p "$HOME/Téléchargements"/{Archives,Audio,Code,Documents,Pictures,ISOs,Packages}
-mkdir -p "$HOME/.local/bin" "$HOME/.config/systemd/user"
-```
-
-Copier le script conservé dans [`Ressources/Scripts/trieur`](../Ressources/Scripts/trieur)) :
-
-
-Créer les deux unités utilisateur :
-
-```bash
-cat > "$HOME/.config/systemd/user/Trieur.service" <<'EOF'
-[Unit]
-Description=Trieur automatique du dossier Téléchargements
-
-[Service]
-Type=oneshot
-ExecStartPre=/usr/bin/sleep 2
-ExecStart=%h/.local/bin/trieur
-EOF
-
-cat > "$HOME/.config/systemd/user/Trieur.path" <<'EOF'
-[Unit]
-Description=Surveillance du dossier Téléchargements pour Trieur
-
-[Path]
-PathChanged=%h/Téléchargements
-Unit=Trieur.service
-
-[Install]
-WantedBy=default.target
-EOF
+install -Dm755 "$REPO/Ressources/Scripts/trieur" "$HOME/.local/bin/trieur"
+install -Dm644 Trieur.path Trieur.service Trieur.timer -t "$HOME/.config/systemd/user"
 
 systemctl --user daemon-reload
-systemctl --user enable --now Trieur.path
-exit
+systemctl --user enable --now Trieur.path Trieur.timer
+```
+
+Les trois unités sont fournies dans le dépôt : [`Scripts/Trieur.path`](../Ressources/Scripts/Trieur.path), [`Scripts/Trieur.service`](../Ressources/Scripts/Trieur.service), [`Scripts/Trieur.timer`](../Ressources/Scripts/Trieur.timer).
+
+`Trieur.path` (surveille Téléchargements et VDH) :
+
+```ini
+[Path]
+PathChanged=%h/Téléchargements
+PathChanged=%h/Téléchargements/VDH
+Unit=Trieur.service
+```
+
+`Trieur.timer` (filet de sécurité) :
+
+```ini
+[Timer]
+OnStartupSec=2min
+OnUnitActiveSec=2min
+Unit=Trieur.service
 ```
 
 ### Migration d'une installation existante
 
-Dans Fish, corriger le script installé, déplacer les fichiers déjà rangés dans `Ebooks/` vers `Documents/` sans écraser les doublons, puis supprimer `Ebooks/` une fois vide :
+Le dossier historique `~/Vidéos/.DEV` (vidéos déjà rangées) : le déplacer une fois à la main vers `~/.local/share/.media-index`, puis supprimer `~/Vidéos/.DEV`. Le trieur ajoute ensuite le point aux noms qui ne l'ont pas.
 
 ```fish
-python3 -c '
-from pathlib import Path
-import shutil
-import subprocess
-
-home = Path.home()
-script = home / ".local/bin/trieur"
-source = script.read_text()
-old = "move_file \"$file\" \"$DOWNLOADS/Ebooks\""
-new = "move_file \"$file\" \"$DOWNLOADS/Documents\""
-if old in source:
-    updated = source.replace(old, new, 1)
-    check = subprocess.run(["bash", "-n"], input=updated, text=True, capture_output=True)
-    if check.returncode:
-        raise SystemExit(check.stderr)
-    script.write_text(updated)
-elif new not in source:
-    raise SystemExit("Règle Ebooks introuvable : script inchangé")
-
-downloads = home / "Téléchargements"
-ebooks = downloads / "Ebooks"
-documents = downloads / "Documents"
-if ebooks.is_dir():
-    documents.mkdir(exist_ok=True)
-    for item in ebooks.iterdir():
-        target = documents / item.name
-        number = 2
-        while target.exists() or target.is_symlink():
-            target = documents / f"{item.stem} ({number}){item.suffix}"
-            number += 1
-        shutil.move(str(item), str(target))
-    ebooks.rmdir()
-print("Ebooks fusionné dans Documents.")
-'
+mkdir -p ~/.local/share/.media-index
+mv ~/Vidéos/.DEV/* ~/Vidéos/.DEV/.* ~/.local/share/.media-index/ 2>/dev/null; or true
+rmdir ~/Vidéos/.DEV
 ```
-
-Le service prendra en compte le script modifié au prochain déclenchement.
 
 ### Vérification et gestion
 
 Ces commandes fonctionnent directement dans Fish :
 
 ```fish
-systemctl --user status Trieur.path
+systemctl --user status Trieur.path Trieur.timer
 journalctl --user -u Trieur.service
 ```
 
-État attendu : `Trieur.path` est `active (waiting)`. Pour arrêter puis réactiver Trieur :
+États attendus : `Trieur.path` `active (waiting)`, `Trieur.timer` `active (running)`. Pour arrêter puis réactiver :
 
 ```fish
-systemctl --user disable --now Trieur.path
-systemctl --user enable --now Trieur.path
+systemctl --user disable --now Trieur.path Trieur.timer
+systemctl --user enable --now Trieur.path Trieur.timer
 ```
 
 Après modification d'une unité :
 
 ```fish
 systemctl --user daemon-reload
-systemctl --user restart Trieur.path
+systemctl --user restart Trieur.path Trieur.timer
 ```
 
 Attribuer manuellement les icônes **Teal** aux dossiers Archives, Audio, Code, Documents, Images, ISOs et Packages.

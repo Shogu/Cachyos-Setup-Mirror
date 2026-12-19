@@ -1,18 +1,31 @@
 #!/usr/bin/env bash
+# Trie ~/Téléchargements. Lancé par Trieur.path (nouveau fichier dans Téléchargements ou VDH)
+# et par Trieur.timer (toutes les 2 minutes, pour les sous-dossiers créés par JDownloader).
+
+shopt -s extglob
 
 DOWNLOADS="$HOME/Téléchargements"
+VDH="$DOWNLOADS/VDH"
+# Dossier des vidéos rangées : caché, hors de Vidéos, hors du cache
+DEV="$HOME/.local/share/.media-index"
+VIDEO_EXT='mp4|mkv|avi|mov|flv|wmv|mpeg|mpg|webm|m4v|ogv'
 
+# Un seul tri à la fois (Trieur.path et Trieur.timer peuvent se croiser)
+exec 9>"${XDG_RUNTIME_DIR:-/tmp}/trieur.lock"
+flock -n 9 || exit 0
+
+# move_file FICHIER DOSSIER [NOM] : déplace sans écraser, « nom (2).ext » si le nom est pris
 move_file() {
     local file="$1"
     local destination="$2"
-    local name target base ext n
+    local name="${3:-${file##*/}}"
+    local target base ext n
 
-    name="${file##*/}"
     mkdir -p "$destination"
     target="$destination/$name"
 
     if [[ -e "$target" ]]; then
-        if [[ "$name" == *.* ]]; then
+        if [[ "$name" == ?*.* ]]; then
             base="${name%.*}"
             ext=".${name##*.}"
         else
@@ -30,6 +43,47 @@ move_file() {
     mv -- "$file" "$target"
 }
 
+# « Film.mp4 » → « .Film.mp4 ». Les points et soulignés de tête sont retirés d'abord :
+# un nom en « ._ » serait pris pour un doublon macOS par le lecteur de la TV.
+dot_name() {
+    local name="${1##+([._])}"
+    printf '.%s' "${name:-$1}"
+}
+
+# Retire les dossiers vidés par le départ d'une vidéo, en remontant jusqu'à Téléchargements
+# (Téléchargements et VDH sont gardés)
+prune_dirs() {
+    local dir="$1"
+    while [[ "$dir" == "$DOWNLOADS"/* && "$dir" != "$VDH" ]]; do
+        rmdir -- "$dir" 2>/dev/null || break
+        dir="${dir%/*}"
+    done
+}
+
+# 1. Vidéos terminées, dans tout Téléchargements : VDH, dossiers JDownloader, racine.
+#    Ignorées : fichiers cachés, fichiers modifiés depuis moins d'une minute (encore en écriture),
+#    fichiers accompagnés d'un .part ou .ytdl, morceaux intermédiaires de yt-dlp.
+find "$DOWNLOADS" -regextype posix-extended -type f ! -name '.*' \
+    -iregex ".*\.($VIDEO_EXT)" ! -newermt '60 seconds ago' -print0 |
+while IFS= read -r -d '' file; do
+    name="${file##*/}"
+    [[ -e "$file.part" || -e "$file.ytdl" ]] && continue
+    [[ "$name" =~ \.f[0-9]+\.[A-Za-z0-9]+$ || "$name" == *.part-Frag* ]] && continue
+    move_file "$file" "$DEV" "$(dot_name "$name")"
+    prune_dirs "${file%/*}"
+done
+
+# 2. Ce qui arrive dans le dossier des vidéos par un autre chemin (copie à la main…) prend aussi le point :
+#    fichiers vidéo et sous-dossiers, du plus profond au moins profond.
+if [[ -d "$DEV" ]]; then
+    find "$DEV" -mindepth 1 -depth -regextype posix-extended ! -name '.*' \
+        \( -type d -o \( -type f -iregex ".*\.($VIDEO_EXT)" \) \) -print0 |
+    while IFS= read -r -d '' item; do
+        move_file "$item" "${item%/*}" "$(dot_name "${item##*/}")"
+    done
+fi
+
+# 3. Le reste, à la racine de Téléchargements seulement
 find "$DOWNLOADS" -maxdepth 1 -type f -print0 |
 while IFS= read -r -d '' file; do
     name="${file##*/}"

@@ -1,0 +1,10 @@
+[Unit]
+Description=Passage régulier du trieur (sous-dossiers créés par JDownloader)
+
+[Timer]
+OnStartupSec=2min
+OnUnitActiveSec=2min
+Unit=Trieur.service
+
+[Install]
+WantedBy=timers.target
