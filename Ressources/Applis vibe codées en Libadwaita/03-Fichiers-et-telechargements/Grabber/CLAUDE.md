@@ -6,13 +6,13 @@ Frontend GTK4/libadwaita minimal pour **JDownloader 2** : trouver des liens (Lin
 
 ## Fichiers du dossier
 
-- `Grabber.AppImage` : livrable actuel (version **0.11.10**).
-- `grabber-0.11.10-sources.zip` : package `jd_adwaita/` seul (pas de `tests/`, `pyproject.toml` ni `scripts/`). Version dans `jd_adwaita/__init__.py` (`__version__`).
-- Le readme, `docs/11` §11.2 et `docs/13` citent 0.11.10 et le nom exact de l'AppImage.
+- `Grabber.AppImage` : livrable actuel (version **0.15.5**).
+- `grabber-0.15.5-sources.zip` : package `jd_adwaita/` seul (pas de `tests/`, `pyproject.toml` ni `scripts/`). Version dans `jd_adwaita/__init__.py` (`__version__`).
+- Le readme, `docs/11` §11.2 et `docs/13` citent 0.15.5 et le nom exact de l'AppImage.
 
 ## Technique
 
-- **Python / PyGObject**, package `jd_adwaita/` : app, ui, rows, settings, config, paths, api, process, clipboard, clipboard_utils, domains, formatting, favicons, uri, maintenance, transfer_progress, **ytdlp** (yt-dlp), **video_import** (import de vidéos). App id `com.ogu.Grabber`, classe de fenêtre `Grabber`.
+- **Python / PyGObject**, package `jd_adwaita/` : app, ui, rows, settings, config, api, process, clipboard, clipboard_utils, domains, formatting, favicons, uri, maintenance, transfer_progress, **ytdlp** (yt-dlp). L'export vidéo a été retiré (`video_import.py`, `paths.py` supprimés). App id `com.ogu.Grabber`, classe de fenêtre `Grabber`.
 - Pilote une JVM JDownloader headless lancée et possédée par l'app (`java -Djava.awt.headless=true -jar JDownloader.jar -norestart`) via l'API locale **http://127.0.0.1:3128** (non authentifiée, ne jamais l'exposer).
 - AppImage : embarque JRE Temurin 17 + JDownloader + frontend ; GTK4/libadwaita/Python/PyGObject viennent de l'hôte. Build d'origine : `./scripts/build-appimage.sh` → `dist/grabber-VERSION-x86_64.AppImage` (script absent de l'archive de sources).
 - Données : `~/.config/jd-adwaita/config.json`, `~/.local/share/jd-adwaita/jdownloader`.

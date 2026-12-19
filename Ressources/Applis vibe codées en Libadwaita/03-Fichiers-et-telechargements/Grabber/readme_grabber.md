@@ -11,7 +11,7 @@ JDownloader 2. Elle ne cherche pas à reproduire l'interface Java ni ses
 milliers de réglages : son objectif est de trouver des liens, choisir les
 fichiers utiles, les télécharger et suivre la file.
 
-Version documentée : 0.11.10 (AppImage fournie : Grabber.AppImage ; sources Python dans grabber-0.11.10-sources.zip, package jd_adwaita seul, sans tests ni script de build).
+Version documentée : 0.15.5 (AppImage fournie : Grabber.AppImage ; sources Python dans grabber-0.15.5-sources.zip, package jd_adwaita seul, sans tests ni script de build).
 
 Ce que fait Grabber
 Interface et identité GNOME
@@ -21,7 +21,7 @@ interface GTK4/libadwaita avec boutons d'action et boutons iconiques
 compacts ;
 
 barre d'en-tête allégée : lecture/pause et confidentialité, plus un menu
-principal (préférences, mise à jour JDownloader, import vidéo, à propos) ;
+principal (préférences, mise à jour JDownloader, à propos) ;
 
 boutons iconiques plats et circulaires, aux couleurs d'Adwaita ;
 
@@ -186,6 +186,23 @@ La configuration du frontend est enregistrée dans :
 Elle contient notamment le dossier de téléchargement, le filtre du Grabber,
 la whitelist, l'état du surveillant presse-papiers et le nombre de
 téléchargements simultanés.
+
+Choix du dossier de téléchargement selon le contenu du paquet
+À l'ajout dans la file (LinkGrabber), Grabber choisit le dossier d'après ce
+que le paquet contient :
+
+- paquet qui ne contient que des vidéos : Téléchargements/VDH, sans
+  sous-dossier. Le script trieur les déplace vers
+  ~/.local/share/.media-index dès qu'elles sont terminées (VDH est surveillé
+  par Trieur.path) ;
+- paquet qui ne contient que de la musique : Téléchargements/Audio pour un
+  titre seul, Téléchargements/Audio/<nom du paquet> pour un album ;
+- paquet mixte : sous-dossier par nom de paquet dans Téléchargements, comme
+  avant ;
+- les téléchargements yt-dlp suivent le dossier du paquet, donc les mêmes
+  règles ;
+- si l'appel échoue, le paquet garde le dossier choisi par JDownloader ; les
+  vidéos sont alors récupérées par le timer du trieur.
 
 Les données mutables de JDownloader sont conservées dans :
 
