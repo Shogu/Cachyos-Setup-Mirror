@@ -31,7 +31,7 @@ sudo ufw --force enable
 sudo ufw status numbered
 ```
 
-### Client Android Perceptron
+### Client Android OpenCode
 
 Pour autoriser un client Android à se connecter au service OpenCode hébergé sur la machine, ouvrir le port TCP 49374 :
 

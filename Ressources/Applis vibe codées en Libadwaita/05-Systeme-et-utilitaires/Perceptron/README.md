@@ -1,5 +1,7 @@
 # Perceptron — interface GNOME pour OpenCode
 
+> **Status : dépréciée.** Perceptron est **remplacée par [OpenCode Desktop](https://opencode.ai)** (paquet officiel `opencode-desktop`, installé séparément). Les archives de ce dossier sont conservées à titre d’historique (dernière version 1.10.2) ; **ne plus l’installer**. L’extension compagnon Vivaldi vit désormais dans [Ressources/Logiciels/Vivaldi/Extensions Vivaldi vibe-coded/Opencode](../../../Logiciels/Vivaldi/Extensions%20Vivaldi%20vibe-coded/Opencode/README.md) (« Envoyer vers OpenCode »).
+
 **Perceptron** est une interface GTK4/libadwaita pour [OpenCode](https://opencode.ai). L’application démarre `opencode serve`, effectue l’appairage avec `opencode pair`, puis affiche l’interface web d’OpenCode dans une vue **WebKitGTK 6.0**. OpenCode doit être installé séparément et accessible dans le `PATH` : Perceptron fournit une fenêtre GNOME native, tandis que les modèles, les conversations et les sessions restent gérés par OpenCode.
 
 Version fournie : `1.9.7-1` (paquet `perceptron-1.9.7-1-any.pkg.tar.zst` et sources `perceptron-1.9.7-sources.tar.gz`).
@@ -59,7 +61,7 @@ sudo pacman -Rns perceptron
 
 ## Extension compagnon Vivaldi
 
-L’extension compagnon permet d’envoyer l’URL de l’onglet courant ou une sélection de texte vers **une nouvelle session dédiée dans Perceptron** (bouton de la barre d’outils, ou menu contextuel **Analyser la page avec Perceptron** / **Envoyer la sélection vers Perceptron**). Les fichiers et la notice d’installation sont regroupés dans [Ressources/Logiciels/Vivaldi/Extensions Vivaldi vibe-coded/Perceptron](../../../Logiciels/Vivaldi/Extensions%20Vivaldi%20vibe-coded/Perceptron/README.md).
+L’extension compagnon permettant d’envoyer l’URL de l’onglet ou une sélection de texte vers une nouvelle session **OpenCode Desktop** (bouton de la barre d’outils, ou menu contextuel **Analyser la page avec OpenCode** / **Envoyer la sélection vers OpenCode**) est documentée dans [Ressources/Logiciels/Vivaldi/Extensions Vivaldi vibe-coded/Opencode](../../../Logiciels/Vivaldi/Extensions%20Vivaldi%20vibe-coded/Opencode/README.md).
 
 ## Dépannage : génération automatique du titre des sessions
 

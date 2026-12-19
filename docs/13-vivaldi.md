@@ -10,7 +10,7 @@
 - [13.4 Personnaliser les icônes des extensions](#134--personnaliser-les-icônes-des-extensions)
 - [13.5 Installer les extensions et associer les liens magnet](#135--installer-les-extensions-et-associer-les-liens-magnet)
 - [13.6 CopierURL — extension Vivaldi pour Grabber](#136--copierurl--extension-vivaldi-pour-grabber)
-- [13.7 Perceptron — extension compagnon pour OpenCode](#137--perceptron--extension-compagnon-pour-opencode)
+- [13.7 Envoyer vers OpenCode — extension compagnon pour OpenCode Desktop](#137--envoyer-vers-opencode--extension-compagnon-pour-opencode-desktop)
 - [13.8 Web Panel Auto Discard — déchargement des panneaux fermés](#138--web-panel-auto-discard--déchargement-des-panneaux-fermés)
 - [13.9 Envoyer vers Spectacle — extension Vivaldi pour Spectacle](#139--envoyer-vers-spectacle--extension-vivaldi-pour-spectacle)
 
@@ -125,7 +125,7 @@ Les extensions sont regroupées ci-dessous par usage.
 ### Productivité
 
 - **CopierURL — Grabber** : extension locale documentée en [13.6](#136--copierurl--extension-vivaldi-pour-grabber), qui remplace Tab Copy/Auto Tab Copy pour la copie d’URL et ajoute l’envoi vers Grabber.
-- **Perceptron** : extension compagnon qui envoie l’URL de l’onglet ou une sélection de texte vers une nouvelle session dédiée dans Perceptron. Voir [13.7](#137--perceptron--extension-compagnon-pour-opencode).
+- **Envoyer vers OpenCode** : extension compagnon qui envoie l’URL de l’onglet ou une sélection de texte vers une nouvelle session dédiée dans OpenCode Desktop. Voir [13.7](#137--envoyer-vers-opencode--extension-compagnon-pour-opencode-desktop).
 - **Envoyer vers Spectacle** : extension qui ouvre une vidéo YouTube dans Spectacle à la même position. Voir [13.9](#139--envoyer-vers-spectacle--extension-vivaldi-pour-spectacle).
 - [Raindrop](https://chromewebstore.google.com/detail/raindropio/ldgfbffkinooeloadekpmfoklnobpien?pli=1)
 
@@ -177,15 +177,23 @@ Les URL copiées sont écrites une par ligne dans le presse-papiers. L’envoi �
 L’extension utilise les raccourcis et menus contextuels listés ci-dessus. L’envoi vers Grabber passe par le protocole `grabber://add` et peut nécessiter l’autorisation du navigateur pour ouvrir l’application externe.
 ---
 
-## 13.7 — Perceptron — extension compagnon pour OpenCode
+## 13.7 — Envoyer vers OpenCode — extension compagnon pour OpenCode Desktop
 
-L’extension Vivaldi **Perceptron** permet d’envoyer le contexte de la page consultée vers une **nouvelle session dédiée dans Perceptron** :
+L’extension Vivaldi **Envoyer vers OpenCode** (paquet `opencode-vivaldi`) permet d’envoyer le contexte de la page consultée vers une **nouvelle session dédiée dans OpenCode Desktop** :
 
 - le bouton de la barre d’outils : URL de l’onglet courant (avec la sélection de texte le cas échéant) ;
-- le menu contextuel **Analyser la page avec Perceptron** : la page consultée ;
-- le menu contextuel **Envoyer la sélection vers Perceptron** : une sélection de texte.
+- le menu contextuel **Analyser la page avec OpenCode** : la page consultée ;
+- le menu contextuel **Envoyer la sélection vers OpenCode** : une sélection de texte.
 
-L’archive [vivaldi-perceptron-1.2.zip](../Ressources/Logiciels/Vivaldi/Extensions%20Vivaldi%20vibe-coded/Perceptron/vivaldi-perceptron-1.2.zip) et sa notice sont regroupées dans [Ressources/Logiciels/Vivaldi/Extensions Vivaldi vibe-coded/Perceptron/](../Ressources/Logiciels/Vivaldi/Extensions%20Vivaldi%20vibe-coded/Perceptron/README.md). Décompresser l’archive, puis charger le dossier extrait depuis `vivaldi://extensions` en mode développeur.
+Elle remplace l’ancienne extension **Perceptron** ([11.33 — Perceptron](11-applications-vibe-coded.md#1133--perceptron--interface-gnome-pour-opencode), dépréciée).
+
+Deux éléments sont regroupés dans [Ressources/Logiciels/Vivaldi/Extensions Vivaldi vibe-coded/Opencode](../Ressources/Logiciels/Vivaldi/Extensions%20Vivaldi%20vibe-coded/Opencode/). Installer le **host** avec le paquet Arch `opencode-vivaldi` :
+
+```fish
+sudo pacman -U ./opencode-vivaldi-1.0-1-any.pkg.tar.zst
+```
+
+puis décompresser l’archive `vivaldi-opencode-1.0.zip` et charger le dossier extrait `vivaldi-opencode/` depuis `vivaldi://extensions` en **mode développeur**. L’extension crée la session OpenCode via l’API (`opencode pair`) et l’ouvre dans OpenCode Desktop par le lien `opencode://session/<id>`. Consulter le [README du dossier](../Ressources/Logiciels/Vivaldi/Extensions%20Vivaldi%20vibe-coded/Opencode/README.md) pour le détail.
 
 
 ---

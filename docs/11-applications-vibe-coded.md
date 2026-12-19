@@ -2,7 +2,7 @@
 
 [Accueil](../README.md) · [Précédent](10-logiciels.md) · [Suivant](12-shell-terminal.md)
 
-> **Dans ce chapitre :** applications personnelles développées avec l'aide du Vibe Coding, principalement en GTK4/libadwaita, dont l’interface native **Perceptron** pour OpenCode, le lecteur musical **Semitone**, **Iconostase**, le gestionnaire de fichiers **Fret** et son compagnon Android TV **Quai**, ainsi que les extensions GNOME maison **Energie**, **Topbar**, **Quick Settings**, **Fenêtres** et **Clipboard**.
+> **Dans ce chapitre :** applications personnelles développées avec l'aide du Vibe Coding, principalement en GTK4/libadwaita, dont **OpenCode Desktop** (qui remplace l’ancienne interface Perceptron, dépréciée), le lecteur musical **Semitone**, **Iconostase**, le gestionnaire de fichiers **Fret** et son compagnon Android TV **Quai**, ainsi que les extensions GNOME maison **Energie**, **Topbar**, **Quick Settings**, **Fenêtres** et **Clipboard**.
 
 **Portage upstream adapté :** Mail (`mail-postcard`) est compilé avec Claude depuis Postcard. Ses fonctions et la procédure d’installation sont décrites dans [10.1.4 — Messagerie : Mail](10-logiciels.md#1014--messagerie--mail).
 
@@ -711,7 +711,9 @@ Le sous-dossier `Backup icones` contient également le kit `icones-dossiers-kit_
 
 ### 11.33 — Perceptron — interface GNOME pour OpenCode
 
-**Perceptron** est une interface GTK4/libadwaita pour [OpenCode](https://opencode.ai). Elle démarre `opencode serve`, effectue l’appairage avec `opencode pair`, puis affiche l’interface web d’OpenCode dans une vue **WebKitGTK 6.0**. OpenCode doit être installé séparément et accessible dans le `PATH`. Les modèles, les conversations et les sessions restent gérés par OpenCode.
+> **Status : dépréciée.** Perceptron est **remplacée par [OpenCode Desktop](https://opencode.ai)** (paquet officiel `opencode-desktop`). Cette section est conservée à titre d’historique ; voir [10.8 — OpenCode](#108--opencode) pour la version actuelle.
+
+**Perceptron** était une interface GTK4/libadwaita pour [OpenCode](https://opencode.ai). Elle démarrait `opencode serve`, effectuait l’appairage avec `opencode pair`, puis affichait l’interface web d’OpenCode dans une vue **WebKitGTK 6.0**. OpenCode doit être installé séparément et accessible dans le `PATH`.
 
 **Dépendances système :** `python`, `python-gobject`, `gtk4`, `libadwaita` et `webkitgtk-6.0`. Le binaire `opencode` est indispensable, mais doit être installé séparément.
 
@@ -738,7 +740,7 @@ opencode --version
 
 ### Extension compagnon pour Vivaldi
 
-Une extension compagnon Vivaldi permet d’envoyer l’URL de l’onglet courant ou une sélection de texte vers **une nouvelle session dédiée dans Perceptron** (bouton de la barre d’outils, ou menu contextuel **Analyser la page avec Perceptron** / **Envoyer la sélection vers Perceptron**). Les fichiers de l’extension et sa notice sont regroupés dans [Ressources/Logiciels/Vivaldi/Extensions Vivaldi vibe-coded/Perceptron](../Ressources/Logiciels/Vivaldi/Extensions%20Vivaldi%20vibe-coded/Perceptron/README.md).
+Une extension compagnon Vivaldi, **Envoyer vers OpenCode**, permet d’envoyer l’URL de l’onglet courant ou une sélection de texte vers **une nouvelle session dédiée dans OpenCode Desktop** et remplace l’ancienne extension Perceptron. Le host (paquet Arch `opencode-vivaldi`) et l’archive `vivaldi-opencode-*.zip` sont regroupés dans [Ressources/Logiciels/Vivaldi/Extensions Vivaldi vibe-coded/Opencode](../Ressources/Logiciels/Vivaldi/Extensions%20Vivaldi%20vibe-coded/Opencode/README.md) ([13.7 — Envoyer vers OpenCode](13-vivaldi.md#137--envoyer-vers-opencode--extension-compagnon-pour-opencode-desktop)).
 
 ### Dépannage : génération automatique du titre des sessions
 
@@ -746,9 +748,9 @@ Si OpenCode ne génère plus automatiquement de titre pour les nouvelles session
 
 Cette correction ne renomme pas rétroactivement les sessions existantes. Elles peuvent être renommées manuellement avec `Ctrl+R`. Le modèle de génération peut être épinglé dans la configuration ; la variable `OPENCODE_TITLE_MODEL` avait notamment été utilisée avec `albert/gpt-oss-120b`.
 
-Pour les dépendances, l’installation, l’extension compagnon et les notes de dépannage, voir le [README de Perceptron](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/05-Systeme-et-utilitaires/Perceptron/README.md).
+Pour le dépannage de la génération automatique des titres de sessions et l’historique des nouveautés, voir le [README de Perceptron](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/05-Systeme-et-utilitaires/Perceptron/README.md) (déprécié).
 
-**Désinstallation :**
+**Désinstallation (si encore présente) :**
 
 ```fish
 sudo pacman -Rns perceptron
