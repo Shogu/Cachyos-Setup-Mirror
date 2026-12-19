@@ -63,7 +63,10 @@ prune_dirs() {
 # 1. Vidéos terminées, dans tout Téléchargements : VDH, dossiers JDownloader, racine.
 #    Ignorées : fichiers cachés, fichiers modifiés depuis moins d'une minute (encore en écriture),
 #    fichiers accompagnés d'un .part ou .ytdl, morceaux intermédiaires de yt-dlp.
+#    Audio/ est exclu : c'est Grabber qui y range la musique (album inclus), le trieur n'y
+#    revient jamais (une vidéo égarée dans Audio reste où elle est).
 find "$DOWNLOADS" -regextype posix-extended -type f ! -name '.*' \
+    ! -path "$DOWNLOADS/Audio" ! -path "$DOWNLOADS/Audio/*" \
     -iregex ".*\.($VIDEO_EXT)" ! -newermt '60 seconds ago' -print0 |
 while IFS= read -r -d '' file; do
     name="${file##*/}"
