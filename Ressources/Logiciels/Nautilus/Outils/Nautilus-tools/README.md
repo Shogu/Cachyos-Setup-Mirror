@@ -59,6 +59,14 @@ Depuis la version 0.4.0, l'extension retouche aussi le menu du clic droit de Nau
 
 **Extraire vers…** garde l'ancien sélecteur : Nautilus n'expose aucune interface pour lancer une extraction depuis l'extension.
 
+### Afficher par type (0.10.5)
+
+Un bouton dans la barre de chemin, juste avant ⋮ (même icône que le filtre natif de la recherche), propose **Documents, PDF, Images, Vidéos, Audio, Archives, Images ISO** et **Paquets Arch**. Un clic ouvre la recherche du dossier courant, texte vide et filtre posé : on voit tous les fichiers du type, sous-dossiers compris. Échap ou la croix du champ ramène la vue normale.
+
+À savoir : la recherche de Nautilus 51 parcourt aussi les dossiers cachés (nom en `.` ou listés dans `.hidden`). Leur contenu apparaît donc dans les résultats.
+
+Les `.pkg.tar.zst` ont maintenant leur propre type de fichier, « Paquet Arch Linux » (`application/x-alpm-package`), qui hérite des archives tar.zst. Ils s'ouvrent donc avec les mêmes applis qu'avant.
+
 ## Pourquoi « Copier vers… » utilisait l'ancien sélecteur
 
 Depuis GNOME 47, le sélecteur de fichiers moderne est fourni par Nautilus lui-même, via le portail `xdg-desktop-portal-gnome`. Les autres applications (Éditeur de texte, etc.) l'obtiennent en passant par ce portail. Nautilus, lui, désactive le portail de sélection de fichiers pour son propre processus (`gtk_disable_portal_interfaces`), afin de ne pas s'appeler lui-même. Ses propres boîtes de dialogue retombent donc sur l'ancien `GtkFileChooser`. L'extension contourne ce blocage en appelant le portail directement par D-Bus.

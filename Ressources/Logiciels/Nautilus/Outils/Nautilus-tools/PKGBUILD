@@ -1,0 +1,31 @@
+# Mes ajouts à Nautilus, basé sur ShellMan (https://github.com/scresto09/shellman)
+# Remplace aussi nautilus-open-any-terminal (Ptyxis), nautilus-admin et nautilus-bookmark-icons
+pkgname=nautilus-tools-ogu
+pkgver=0.10.5
+pkgrel=1
+pkgdesc="Nautilus : terminal intégré (profil Ptyxis), vue divisée, affichage par type (sous-dossiers compris), actions du clic droit (Ptyxis, administrateur, copier le chemin), OpenCode, menu allégé (Copier/Déplacer vers… avec le sélecteur Nautilus), onglet Paquet dans les Propriétés, icônes des favoris et dossiers récents et fréquents sous la recherche (zoxide)"
+arch=('x86_64')
+url="https://github.com/Shogu/Cachyos-Setup-Mirror/tree/Main/Ressources/Logiciels/Nautilus/Outils/Nautilus-tools"
+license=('GPL-3.0-or-later' 'MIT')
+depends=('nautilus' 'vte4' 'gtk4' 'libadwaita' 'glibc' 'gcc-libs' 'xdg-desktop-portal-gnome' 'libarchive' 'pacman' 'shared-mime-info')
+makedepends=('cargo' 'gettext')
+optdepends=('ptyxis: profil Ptyxis, « Ouvrir dans Ptyxis »'
+            'gvfs: « Ouvrir / Modifier en tant qu’administrateur » (admin://)'
+            'opencode: « Ouvrir dans OpenCode »'
+            'zoxide: suggestions « Fréquents » sous la recherche, Nautilus alimente zoxide')
+provides=("shellman=$pkgver")
+conflicts=('shellman' 'shellman-ogu' 'nautilus-ptyxis-root' 'nautilus-bookmark-icons')
+replaces=('shellman-ogu' 'nautilus-ptyxis-root' 'nautilus-bookmark-icons')
+source=()
+
+build() {
+  cd "$startdir/../.."
+  make SHELLMAN_LOCALEDIR=/usr/share/locale
+}
+
+package() {
+  cd "$startdir/../.."
+  make install DESTDIR="$pkgdir" PREFIX=/usr EXTENSIONDIR=/usr/lib/nautilus/extensions-4
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 LICENSE-nautilus-my-computer "$pkgdir/usr/share/licenses/$pkgname/LICENSE-nautilus-my-computer"
+}
