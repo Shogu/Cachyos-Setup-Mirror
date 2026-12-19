@@ -3,11 +3,11 @@ Fret  - appli perso libadwaita type Nautilus pour transfert locaux et ftp, avec 
 
 ![Interface de Fret](../../screenshots/vibe-coded/fret.png)
 
-Version du paquet actuellement fourni : `0.2.0-43`.
+Version du paquet actuellement fourni : `0.2.0-44`.
 
 Installation : 
 ```fish
-sudo pacman -U ./fret-0.2.0-43-any.pkg.tar.zst
+sudo pacman -U ./fret-0.2.0-44-any.pkg.tar.zst
 ```
 
 
@@ -78,7 +78,7 @@ sont encore accessibles. Chaque emplacement possède aussi un bouton étoile pou
 être ajouté aux favoris. Un bouton étoile toujours visible dans la barre
 supérieure ouvre directement la liste des favoris, sans passer par le menu
 hamburger ni par un sous-menu. Le clic ouvre l’emplacement dans le panneau actif.
-Le menu hamburger reste réservé aux options d’import et aux informations sur
+Le menu hamburger reste réservé au mode Œil et aux informations sur
 l’application.
 
 L’ancien réglage d’interface « Récents » a été retiré. Une éventuelle clé
@@ -138,32 +138,7 @@ dialogue libadwaita propose :
 Le choix ne modifie pas les fichiers sources et ne s’applique pas aux prochains
 lancements.
 
-## 7. Bouton `Import videos`
-
-Le bouton reprend le comportement du script `transfert_videos.sh`, mais avec le
-même moteur de transfert que le reste de l’application. Par défaut, il déplace
-les vidéos de `~/Téléchargements` vers `~/Vidéos/.DEV`, récursivement, en
-recherchant :
-
-```text
-.mp4 .mkv .avi .mov .flv .wmv .mpeg .mpg .webm
-```
-
-Son menu permet de configurer :
-
-- chemin source ;
-- chemin destination ;
-- déplacer ou copier ;
-- extensions ;
-- recherche récursive ou limitée au dossier ;
-- nettoyage des dossiers vides ;
-- conservation du dossier `VDH`.
-
-Les réglages sont conservés dans `locations.json`. Le scan et le transfert
-utilisent la même progression, la même gestion des doublons et les mêmes états
-que Copier/Couper/Coller.
-
-## 8. Mode Œil
+## 7. Mode Œil
 
 Le bouton Œil masque l’interface de navigation et affiche un écran opaque avec
 un bouton pour la réafficher. Un transfert en cours continue en arrière-plan ;
@@ -171,7 +146,7 @@ ce mode ne suspend ni ne supprime les données.
 
 L’icône d’application représente un conteneur orange entrouvert laissant apparaître un média vidéo. Elle est utilisée par le lanceur, le menu des applications et la boîte À propos.
 
-## 9. Dépendances d’exécution — CachyOS / Arch Linux
+## 8. Dépendances d’exécution — CachyOS / Arch Linux
 
 Fret est écrit en Python et ne demande aucun paquet de compilation pour
 être exécuté :
@@ -191,7 +166,7 @@ dont FTP et SFTP sur une installation Arch standard. Les backends disponibles
 peuvent varier selon la distribution. SFTP est recommandé lorsque le serveur
 le permet, car FTP ne chiffre pas les données.
 
-## 10. Installation utilisateur
+## 9. Installation utilisateur
 
 Le script installe le code dans `~/.local/share/fret`, le lanceur dans
 `~/.local/bin`, le fichier `.desktop` et l’icône dans les répertoires de données
@@ -213,7 +188,7 @@ Ce script ne supprime ni les dépendances, ni les fichiers personnels, ni le
 dossier du projet. Il retire seulement les fichiers installés par
 `install.sh`.
 
-## 11. Paquet Arch pilotable avec pacman
+## 10. Paquet Arch pilotable avec pacman
 
 La construction nécessite uniquement les outils de build Arch :
 
@@ -225,7 +200,7 @@ sudo pacman -S --needed base-devel
 La version actuellement produite est :
 
 ```bash
-sudo pacman -U ./fret-0.2.0-43-any.pkg.tar.zst
+sudo pacman -U ./fret-0.2.0-44-any.pkg.tar.zst
 ```
 
 Le paquet installe le programme dans `/usr/lib/fret`, le lanceur dans
@@ -239,7 +214,7 @@ sudo pacman -R fret
 ```
 
 
-## 12. Fichiers du projet
+## 11. Fichiers du projet
 
 - `fret.py` : application GTK4/libadwaita et moteur de transfert ;
 - `bin/fret` : lanceur adapté à l’installation utilisateur ou système ;
@@ -249,7 +224,7 @@ sudo pacman -R fret
 - `PKGBUILD` / `build-pkg.sh` : paquet Arch ;
 - `check.sh` : vérifications de syntaxe, scripts, icône et fonctions clés.
 
-## 13. Historique des demandes intégrées
+## 12. Historique des demandes intégrées
 
 1. Création d’un gestionnaire libadwaita à deux emplacements, avec choix des
    chemins et support FTP/GVfs.
@@ -290,6 +265,12 @@ sudo pacman -R fret
 22. Accès direct aux favoris par un bouton étoile visible, sans sous-menu du
     hamburger ; actions de transfert réduites à des icônes, avec infobulles et
     état bleu lorsqu’elles sont disponibles.
+23. Retrait de `Import videos` (bouton « Importer les vidéos », entrées du menu,
+    raccourci Ctrl+I, analyse des vidéos et page « Import vidéo » des
+    préférences) ; la fenêtre des préférences ne garde que la page « Panneaux »
+    et l’action `win.configure-import` devient `win.preferences` (toujours
+    Ctrl+,). Le rangement des vidéos de `~/Téléchargements` est délégué au
+    script `trieur`.
 
 ## Maintenance
 
