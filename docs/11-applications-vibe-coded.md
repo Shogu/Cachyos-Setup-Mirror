@@ -715,6 +715,8 @@ Le sous-dossier `Backup icones` contient également le kit `icones-dossiers-kit_
 
 **Dépendances système :** `python`, `python-gobject`, `gtk4`, `libadwaita` et `webkitgtk-6.0`. Le binaire `opencode` est indispensable, mais doit être installé séparément.
 
+**Nouveautés 1.9.7** — Navigation interne dans l’interface web d’OpenCode (routeur Solid) sans recharger toute la « fenêtre WebKit » : quand OpenCode est déjà chargé, la nouvelle page est poussée dans l’historique (`history.pushState`) puis déclenchée par un évènement `popstate`, au lieu d’un rechargement complet de l’interface.
+
 **Nouveautés 1.9.4-2** — Les animations de la page (spinner « occupé », transitions) sont figées quand la fenêtre est cachée (réduite, autre espace de travail, entièrement recouverte) et reprennent au retour : WebKit et GNOME Shell ne redessinent plus d'images invisibles. Le PKGBUILD compile les `.pyc` (`python -m compileall`).
 
 Le dossier [Perceptron](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/05-Systeme-et-utilitaires/Perceptron/) conserve l’archive de la variante WebKit. Le paquet Arch compilé est ajouté séparément ; lorsqu’il est présent dans le dossier, installer l’unique paquet correspondant :
