@@ -14,7 +14,7 @@ dossier :
 - `Trieur.path` surveille `~/Téléchargements` **et** `~/Téléchargements/VDH`.
   Dès qu'un fichier y est posé ou modifié, il déclenche `Trieur.service`.
 - `Trieur.service` attend **2 secondes** puis exécute le script.
-- `Trieur.timer` repasse toutes les **15 minutes** pour rattraper les cas qui
+- `Trieur.timer` repasse toutes les **2 minutes** pour rattraper les cas qui
   échappent à `.path` : les vidéos tombées dans un sous‑dossier de paquet créé
   par JDownloader (`.path` ne voit que la racine et VDH), ou un paquet où
   Grabber n'a pas pu choisir le dossier de destination.
@@ -31,7 +31,7 @@ continue pour la racine et `VDH` ; seuls les cas « sous‑dossier JDownloader �
 et « dossier non choisi » ne sont plus rattrapés.
 
 **Coût** : négligeable. Entre deux exécutions le timer est inactif (aucun
-process). Toutes les 15 minutes il lance le script, qui se termine en quelques
+process). Toutes les 2 minutes il lance le script, qui se termine en quelques
 millisecondes s'il n'y a rien à trier. Le script est protégé par un verrou
 (`flock`) : si `.path` et le timer se croisent, un seul effectue le tri.
 
