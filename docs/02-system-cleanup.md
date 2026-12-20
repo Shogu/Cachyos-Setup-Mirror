@@ -407,6 +407,19 @@ sudo pacman -Rns ufw-extras systemd-resolvconf glib2-devel dbus-units
 - `dbus-units` : méta-paquet vide (0 octet) — le paquet `dbus-broker-units` fournit le virtuel `dbus-units` requis par systemd.
 - `ufw-extras` : règles UFW pour Dropbox — `ufw` reste installé et fonctionnel.
 
+Les dépendances Python suivantes ont été vérifiées et peuvent être retirées :
+
+```
+sudo pacman -Rddn --noconfirm python-secretstorage python-jeepney
+```
+
+- `python-secretstorage` : accès au trousseau GNOME par l'API D-Bus **Secret Service** (module Python `SecretStorage`) — installé en utilisant `SecretStorage` plutôt que **libsecret (GLib)** ; aucun paquet ne le requiert et aucune des applis vibe coded du dépôt ne l'importe (elles passent par `libsecret`).
+- `python-jeepney` : implémentation Python des messages D-Bus — sa seule dépendante, `python-secretstorage`, a été retirée.
+
+Vérification préalable effectuée (décembre 2026) : aucun `import secretstorage` ni `import jeepney` dans les applis maison (`/usr/lib/*`, `~/.local/`), les scripts (`~/bin`, `~/Projets`, `~/Gitlab`), les crons/timers, hooks pacman ou fonctions Fish ; seules des occurrences de *code généré* dans les journaux OpenCode (non exécutées). La suppression a créé des snapshots Snapper `root` (pre/post) permettant un retour en arrière.
+
+> Note : `-Rddn` est utilisé car `python-secretstorage` était marqué « explicitement installé » (donc pas un orphelin `-Qtd`) — le `-dd` contourne la vérification des dépendances entre les deux paquets retirés ensemble.
+
 ## 2.3 — Conserver les firmwares nécessaires
 
 ```
