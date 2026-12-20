@@ -36,7 +36,7 @@ Décembre 2026. Six extensions remplacent toutes les anciennes. Compatibilité d
 | **Quick Settings** | v61 | `quick-settings@ogu` | Tuiles, anneau des transferts | Quick Settings v47 à v52, UI Management (une partie) |
 | **Fenêtres** | v1.5 | `fenetres@ogu` | Fenêtres, Tiling, Session, vue d'ensemble | drag-n-tile-split, Always on top, grosse icône, Session Keeper, UI Management (une partie) |
 | **Clipboard** | v1.6 | `clipboard@ogu` | Presse-papiers | Copyous (multiclipboard) |
-| **Window Visibility** | v1.3 | `window-visibility@ogu` | Cacher / verrouiller des fenêtres (Super+Q) | — |
+| **Window Visibility** | v1.4 | `window-visibility@ogu` | Cacher / verrouiller des fenêtres (Super+Q) | — |
 
 Chaque extension a son dossier dans [Ressources — Extensions GNOME](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/) : archive d'installation (zip), sources archivées et README. Les descriptions sont dans le [chapitre 11](11-applications-vibe-coded.md#extensions-gnome-shell) : [Energie](11-applications-vibe-coded.md#1145--energie), [Topbar](11-applications-vibe-coded.md#1146--topbar), [Quick Settings](11-applications-vibe-coded.md#1147--quick-settings), [Fenêtres](11-applications-vibe-coded.md#1148--fenêtres), [Clipboard](11-applications-vibe-coded.md#1149--clipboard), [Window Visibility](11-applications-vibe-coded.md#1150--window-visibility).
 
@@ -55,7 +55,7 @@ gnome-extensions install --force topbar-1.4.zip
 gnome-extensions install --force quick-settings-61.zip
 gnome-extensions install --force fenetres-1.5.zip
 gnome-extensions install --force clipboard-1.6.zip
-gnome-extensions install --force window-visibility-1.3.zip
+gnome-extensions install --force window-visibility-1.4.zip
 ```
 
 **Se déconnecter puis se reconnecter à GNOME** — GNOME ne charge pas une nouvelle extension en cours de session. Puis activer :

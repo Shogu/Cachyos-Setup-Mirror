@@ -1,4 +1,4 @@
-# Window Visibility v1.3
+# Window Visibility v1.4
 
 Extension GNOME Shell 50/51. Le raccourci **Super+Q** :
 

@@ -2,7 +2,7 @@
 
 [Accueil](../README.md) · [Précédent](10-logiciels.md) · [Suivant](12-shell-terminal.md)
 
-> **Dans ce chapitre :** applications personnelles développées avec l'aide du Vibe Coding, principalement en GTK4/libadwaita, dont **OpenCode Desktop** (qui remplace l’ancienne interface Perceptron, dépréciée), le lecteur musical **Semitone**, **Iconostase**, le gestionnaire de fichiers **Fret** et son compagnon Android TV **Quai**, ainsi que les extensions GNOME maison **Energie**, **Topbar**, **Quick Settings**, **Fenêtres**, **Clipboard** et **Window Visibility**.
+> **Dans ce chapitre :** applications personnelles développées avec l'aide du Vibe Coding, principalement en GTK4/libadwaita, dont **OpenCode Desktop** (qui remplace l’ancienne interface Perceptron, dépréciée), le lecteur musical **Semitone**, **Iconostase**, le gestionnaire de fichiers **Fret** et son compagnon Android TV **Quai**, le contrôle à distance du laptop depuis un téléphone **zenbook-control-android** (service + APK Zenbook), ainsi que les extensions GNOME maison **Energie**, **Topbar**, **Quick Settings**, **Fenêtres**, **Clipboard** et **Window Visibility**.
 
 **Portage upstream adapté :** Mail (`mail-postcard`) est compilé avec Claude depuis Postcard. Ses fonctions et la procédure d’installation sont décrites dans [10.1.4 — Messagerie : Mail](10-logiciels.md#1014--messagerie--mail).
 
@@ -170,6 +170,7 @@ Le [README de Valise](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/03
 - [11.48 — Fenêtres](#1148--fenêtres)
 - [11.49 — Clipboard](#1149--clipboard)
 - [11.50 — Window Visibility](#1150--window-visibility)
+- [11.51 — zenbook-control-android](#1151--zenbook-control-android)
 
 Les six extensions sont présentées ensemble, avec la procédure d'installation et de remplacement, dans [8 — Extensions GNOME](08-gnome-extensions.md). Leurs archives et sources sont dans [Ressources — Extensions GNOME](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/). Les anciennes extensions remplacées ne sont plus archivées dans le dépôt (décembre 2026) : elles restent dans l'historique git et en sauvegarde locale, en dernier recours.
 
@@ -1284,7 +1285,7 @@ gnome-extensions uninstall clipboard@ogu
 
 Extension GNOME Shell maison **50 et 51** : masque les fenêtres des applis choisies. UUID : `window-visibility@ogu`. Raccourci par défaut : **Super+Q**.
 
-**Version : 1.3.** Archive : `window-visibility-1.3.zip`, sources dans `window-visibility-sources-1.3.tar.gz` ([dossier Window Visibility](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Window%20Visibility/)).
+**Version : 1.4.** Archive : `window-visibility-1.4.zip`, sources dans `window-visibility-sources-1.4.tar.gz` ([dossier Window Visibility](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Window%20Visibility/)). En 1.4, l'extension expose une interface D-Bus `org.gnome.Shell.Extensions.WindowVisibility` utilisée par le service **zenbook-control-android** (voir [11.51](#1151--zenbook-control-android)).
 
 Super+Q **cache** les fenêtres des applis choisies (sans les déplacer ni les minimiser) et les **verrouille** : impossible de les rappeler par le dock, Alt+Tab, la vue d'ensemble, Super+1…9 ou une notification. Il laisse ouvrir de **nouvelles fenêtres** de ces applis pour faire illusion, ouvre au premier plan les **applis de vitrine**, met en **pause** ce qui joue (lecteurs MPRIS, Vivaldi compris), **coupe les bulles** de notification et affiche une petite icône d'écran dans les Quick Settings. Un second Super+Q **restaure** tout : fenêtres, focus, notifications ; referme les applis de vitrine lancées pour l'occasion ; peut relancer la lecture (désactivé par défaut). Le mode reste actif pendant le verrouillage de l'écran.
 
@@ -1295,7 +1296,7 @@ Super+Q **cache** les fenêtres des applis choisies (sans les déplacer ni les m
 #### Installation
 
 ```fish
-gnome-extensions install --force window-visibility-1.3.zip
+gnome-extensions install --force window-visibility-1.4.zip
 ```
 
 Fermer et rouvrir la session (Wayland), puis :
@@ -1303,5 +1304,53 @@ Fermer et rouvrir la session (Wayland), puis :
 ```fish
 gnome-extensions enable window-visibility@ogu
 ```
+
+### 11.51 — zenbook-control-android
+
+Service utilisateur systemd, commandé à distance par l'APK Android **Zenbook**, en Wi-Fi comme en 5G. Dossier : [zenbook-control-android](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/05-Systeme-et-utilitaires/zenbook-control-android/) (paquet `zenbook-control-android-1.0-1-any.pkg.tar.zst`, archive de sources `zenbook-control-android-1.0-sources.tar.gz`, flottant **Zenbook.apk**).
+
+- **Transport** : [ntfy](https://ntfy.sh) (`https://ntfy.sh` par défaut, réglable). Le portable garde une connexion
+  HTTPS sortante ouverte sur un sujet de commandes ; l'APK publie dessus et lit l'état sur un sujet d'état.
+- **Sécurité** : clé de 32 octets partagée par QR code. Les noms des sujets dérivent de la clé (HMAC-SHA256) ; chaque
+  message est chiffré et authentifié en AES-256-GCM. Les messages illisibles, signés avec une autre clé, rejoués ou
+  vieux de plus de 2 minutes sont ignorés.
+- **Actions** : D-Bus (ScreenSaver, SessionManager, logind, MPRIS, interface
+  `org.gnome.Shell.Extensions.WindowVisibility` de `window-visibility@ogu` ≥ 1.4), `wpctl` pour le son,
+  `gio trash --empty` pour la corbeille.
+- **Vivaldi** : `zenbook-bridge.js`, injecté dans `window.html`, interroge le service en long-polling sur
+  `127.0.0.1:47823` (fermer les onglets des espaces listés dans `/etc/zenbook-control-android.conf`, quitter Vivaldi,
+  compter les onglets). Repli : fermeture par le Shell si Vivaldi tourne encore 5 s après.
+
+**Commandes** : `status`, `lock`, `logout`, `poweroff`, `toggle-hide`, `mute` (bascule ; coupe et met en pause),
+`close:showtime`, `close:nautilus`, `close:vivaldi`, `close:fret`, `close:grabber`, `close-dev`, `empty-trash`,
+`close-all` (onglets DEV, Vivaldi, applis, corbeille, puis verrouillage).
+
+#### Installation
+
+```fish
+sudo pacman -U zenbook-control-android-1.0-1-any.pkg.tar.zst
+gnome-extensions install --force window-visibility@ogu.shell-extension.zip   # 1.4, avec l'interface D-Bus
+zenbook-control-android pair
+```
+
+`pair` crée la clé (`~/.config/zenbook-control-android/key`), affiche le QR code et active le service. Scanner le QR
+code avec l'appareil photo du téléphone (ouvre l'APK), ou coller le lien affiché dans l'APK. `pair --new` change la clé
+et désappaire l'ancien téléphone. Redémarrer Vivaldi après l'installation pour activer le pont.
+
+Journal : `journalctl --user -u zenbook-control-android -f`.
+
+**Réglages facultatifs** (`~/.config/zenbook-control-android/config.json`) :
+
+```json
+{"server": "https://ntfy.sh", "apps": {"fret": "identifiant.de.fret.desktop"}}
+```
+
+Sans identifiant, une appli est retrouvée par son nom affiché (Fret, Grabber…).
+
+**Application Android** : `Zenbook.apk` est le client (packager depuis `zenbook-apk/` dans l'archive de sources, avec
+les paquets `android-sdk-platform-*`, `aapt`, `dalvik-exchange`, `zipalign`, `apksigner` et `build.sh`). Il se jumelle
+à la clé du service (« Pairage » depuis le téléphone : scanner le QR code affiché par `zenbook-control-android pair`,
+ou coller le lien).
+
 
 

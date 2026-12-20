@@ -41,6 +41,11 @@ sudo ufw allow 49374/tcp comment 'opencode service'
 
 Après l’ajout de la règle, relancer l’appairage avec `opencode-pair`.
 
+**Contrôle à distance du laptop (zenbook-control-android)** : le service user systemd `zenbook-control-android`
+(voir [11.51 — zenbook-control-android](11-applications-vibe-coded.md#1151--zenbook-control-android)) est commandé
+par l'APK Android **Zenbook** via [ntfy](https://ntfy.sh) en connexion HTTPS **sortante** uniquement. Aucune ouverture
+de port de la box n'est donc nécessaire (en Wi-Fi domestique comme en 5G) ; seul un accès HTTPS sortant est requis.
+
 Dans Nicotine : sélectionner `wlan0` et le port 2234.
 
 Régler Nicotine et Fragments pour qu'ils utilisent les ports correspondants à UFW — 🔗 voir aussi leur configuration applicative dans [Logiciels](10-logiciels.md#104--téléchargement--grabber-et-fragments).

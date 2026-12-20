@@ -1,6 +1,6 @@
 # Applis vibe codées en Libadwaita — consignes communes
 
-Chaque sous-dossier = un projet. Lire aussi le `CLAUDE.md` du sous-dossier concerné quand il existe (certains projets récents — Carrousel, Chihiro, Disquaire, Polaroid, Semitone, SPECTACLE, Alexandrie, Casier, Livrets, Maquette, Quai, Valise, Iconostase, Perceptron, Synapse, Energie, Topbar, Quick Settings, Fenêtres, Clipboard — n'ont que leur `README.md` ; Livrets n'a ni readme ni `CLAUDE.md`, seulement `livret-1.2.0-1-any.pkg.tar.zst` + archive de sources et `screens/`).
+Chaque sous-dossier = un projet. Lire aussi le `CLAUDE.md` du sous-dossier concerné quand il existe (certains projets récents — Carrousel, Chihiro, Disquaire, Polaroid, Semitone, SPECTACLE, Alexandrie, Casier, Livrets, Maquette, Quai, Valise, Iconostase, Perceptron, Synapse, Energie, Topbar, Quick Settings, Fenêtres, Clipboard, zenbook-control-android — n'ont que leur `README.md` ; Livrets n'a ni readme ni `CLAUDE.md`, seulement `livret-1.2.0-1-any.pkg.tar.zst` + archive de sources et `screens/`).
 
 ## Nature de ce dossier
 
