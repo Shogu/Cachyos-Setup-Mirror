@@ -1,5 +1,7 @@
 [Unit]
 Description=Tri de Téléchargements
+StartLimitIntervalSec=15s
+StartLimitBurst=100
 
 [Service]
 Type=oneshot
