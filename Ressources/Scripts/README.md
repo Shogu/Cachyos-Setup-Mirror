@@ -18,8 +18,8 @@ Il est déclenché par les unités systemd utilisateur fournies dans ce dossier,
   par yt-dlp. Si le trieur n'est pas installé, cette demande est sans effet
   (aucune erreur affichée). Cela remplace l'ancien `Trieur.timer` (filet de
   sécurité périodique toutes les 2 minutes), qui est **retiré**.
-- Enfin, le script se **relance lui-même** 70 s plus tard si une vidéo était
-  encore trop récente (modifiée il y a moins d'une minute) pour être rangée.
+- Enfin, le script se **relance lui-même** 30 s plus tard si une vidéo était
+  encore **en cours d'écriture** (détectée par la fonction `busy`, cf. plus bas).
   Une seule relance en attente à la fois (unit `trieur-relance`).
 
 ## Comment une vidéo JDownloader est rangée sans le timer
@@ -66,6 +66,24 @@ systemctl --user daemon-reload
 - **Destination** : `~/.local/share/.media-index` (variable `DEV` en tête du
   script) ; l'ancien `~/Vidéos/.DEV` y est déplacé une fois à la main.
 
+## Comment le script décide-t-il qu'une vidéo est finie ?
+
+L'heure de modification d'un fichier ne dit rien de son achèvement : un
+téléchargement lent reste en cours bien après une minute, alors qu'un petit
+fichier est complet en deux secondes. La fonction `busy` (`trieur`) décide donc
+à partir d'indices fiables :
+
+1. un fichier compagnon de téléchargement est présent (`<nom>.part`,
+   `<nom>.ytdl`, `<nom>.crdownload`) ;
+2. sinon, un processus le tient encore ouvert — détecté par `lsof` (préféré) ou
+   `fuser` ;
+3. sans `lsof` ni `fuser` : on laisse une minute aux fichiers tout frais, puis
+   on compare deux tailles à une seconde d'intervalle (une taille qui change = un
+   écrivain actif).
+
+Une vidéo jugée `busy` est laissée en place, et **une relance est programmée
+30 s plus tard** seulement pour elle.
+
 ## Gestion & vérification
 
 ```fish
@@ -75,6 +93,6 @@ journalctl --user -u Trieur.service
 ```
 
 États attendus : `Trieur.path` `active (waiting)`. La relance `trieur-relance`
-n'apparaît que lorsqu'une vidéo trop récente l'a demandée.
+n'apparaît que lorsqu'une vidéo en cours d'écriture l'a demandée.
 
 Voir aussi la doc détaillée : [`docs/09-nautilus-workflow.md`](../../docs/09-nautilus-workflow.md#95--trieur-automatique-de-téléchargements).

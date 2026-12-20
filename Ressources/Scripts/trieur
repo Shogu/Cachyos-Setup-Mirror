@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Trie ~/Téléchargements. Lancé par Trieur.path (nouveau fichier dans Téléchargements ou VDH),
 # par Grabber à la fin de chaque téléchargement (sous-dossiers créés par JDownloader, yt-dlp),
-# et par lui-même 70 s plus tard quand une vidéo était trop récente pour être rangée.
+# et par lui-même 30 s plus tard quand une vidéo était encore en cours d'écriture.
 
 shopt -s extglob
 
@@ -51,6 +51,35 @@ dot_name() {
     printf '.%s' "${name:-$1}"
 }
 
+# busy FICHIER : vrai tant que le fichier est en cours d'écriture.
+# L'âge d'un fichier ne dit rien de son achèvement : un téléchargement lent
+# reste en cours bien après une minute, et un petit fichier est complet en deux
+# secondes. Ce qui le dit vraiment : un fichier compagnon de téléchargement, ou
+# un processus qui le tient encore ouvert.
+busy() {
+    local file="$1" a b
+    [[ -e "$file.part" || -e "$file.ytdl" || -e "$file.crdownload" ]] && return 0
+    # lsof accepte « -- » ; fuser, non (il répond « No process specification
+    # given » et échoue alors toujours, faisant passer tout fichier pour libre).
+    # Les chemins viennent de find, donc absolus : rien à protéger d'un tiret.
+    if command -v lsof >/dev/null 2>&1; then
+        [[ -n "$(lsof -t -- "$file" 2>/dev/null)" ]] && return 0
+        return 1
+    fi
+    if command -v fuser >/dev/null 2>&1; then
+        fuser -s "$file" 2>/dev/null && return 0
+        return 1
+    fi
+    # Sans aucun des deux : deux mesures à une seconde d'intervalle, et on
+    # laisse une minute aux fichiers tout frais — un écrivain qui marque une
+    # pause aurait l'air d'avoir fini.
+    [[ -n "$(find "$file" -newermt '60 seconds ago' 2>/dev/null)" ]] && return 0
+    a=$(stat -c %s -- "$file" 2>/dev/null) || return 1
+    sleep 1
+    b=$(stat -c %s -- "$file" 2>/dev/null) || return 1
+    [[ "$a" != "$b" ]]
+}
+
 # Retire les dossiers vidés par le départ d'une vidéo, en remontant jusqu'à Téléchargements
 # (Téléchargements et VDH sont gardés)
 prune_dirs() {
@@ -66,16 +95,19 @@ prune_dirs() {
 #    fichiers accompagnés d'un .part ou .ytdl, morceaux intermédiaires de yt-dlp.
 #    Audio/ est exclu : c'est Grabber qui y range la musique (album inclus), le trieur n'y
 #    revient jamais (une vidéo égarée dans Audio reste où elle est).
-find "$DOWNLOADS" -regextype posix-extended -type f ! -name '.*' \
-    ! -path "$DOWNLOADS/Audio" ! -path "$DOWNLOADS/Audio/*" \
-    -iregex ".*\.($VIDEO_EXT)" ! -newermt '60 seconds ago' -print0 |
+encore_en_cours=""
 while IFS= read -r -d '' file; do
     name="${file##*/}"
-    [[ -e "$file.part" || -e "$file.ytdl" ]] && continue
     [[ "$name" =~ \.f[0-9]+\.[A-Za-z0-9]+$ || "$name" == *.part-Frag* ]] && continue
+    if busy "$file"; then
+        encore_en_cours=1
+        continue
+    fi
     move_file "$file" "$DEV" "$(dot_name "$name")"
     prune_dirs "${file%/*}"
-done
+done < <(find "$DOWNLOADS" -regextype posix-extended -type f ! -name '.*' \
+    ! -path "$DOWNLOADS/Audio" ! -path "$DOWNLOADS/Audio/*" \
+    -iregex ".*\.($VIDEO_EXT)" -print0)
 
 # 2. Ce qui arrive dans le dossier des vidéos par un autre chemin (copie à la main…) prend aussi le point :
 #    fichiers vidéo et sous-dossiers, du plus profond au moins profond.
@@ -117,12 +149,10 @@ while IFS= read -r -d '' file; do
     esac
 done
 
-# 4. Vidéo encore trop récente (modifiée il y a moins d'une minute) : nouveau passage dans 70 s.
+# 4. Une vidéo était encore en écriture : nouveau passage dans 30 s. Les autres
+#    sont déjà rangées, donc cette relance ne concerne qu'elle.
 #    Une seule relance en attente à la fois : systemd-run échoue si trieur-relance existe déjà.
-young=$(find "$DOWNLOADS" -regextype posix-extended -type f ! -name '.*' \
-    ! -path "$DOWNLOADS/Audio" ! -path "$DOWNLOADS/Audio/*" \
-    -iregex ".*\.($VIDEO_EXT)" -newermt '60 seconds ago' -print -quit)
-if [[ -n "$young" ]]; then
-    systemd-run --user --quiet --collect --unit=trieur-relance --on-active=70s \
+if [[ -n "$encore_en_cours" ]]; then
+    systemd-run --user --quiet --collect --unit=trieur-relance --on-active=30s \
         systemctl --user start Trieur.service 2>/dev/null || true
 fi

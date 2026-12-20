@@ -11,7 +11,7 @@ JDownloader 2. Elle ne cherche pas à reproduire l'interface Java ni ses
 milliers de réglages : son objectif est de trouver des liens, choisir les
 fichiers utiles, les télécharger et suivre la file.
 
-Version documentée : 0.16.2 (AppImage fournie : Grabber.AppImage ; sources Python dans grabber-0.16.2-sources.zip, package jd_adwaita seul, sans tests ni script de build).
+Version documentée : 0.16.3 (AppImage fournie : Grabber.AppImage ; sources Python dans grabber-0.16.3-sources.zip, package jd_adwaita seul, sans tests ni script de build).
 
 Ce que fait Grabber
 Interface et identité GNOME
@@ -229,6 +229,11 @@ ne retrouve plus les vidéos déplacées. Sous **Réglages → groupe Téléchar
 « Dossier après tri »**, renseigner **`~/.local/share/.media-index`** (sans
 coller le `~`, écrire le chemin complet). Sans cette valeur, « Ouvrir le dossier »
 pointe vers le dossier de téléchargement, vidé par le tri.
+
+Note **0.16.3** : ce réglage persiste désormais vraiment. Avant, `sorted_dir`,
+absent du dictionnaire des clés connues de `Config.load`, était écrit puis
+**oublié au redémarrage** — d'où un bouton Lecture qui semblait cesser de
+fonctionner après un passage. La valeur est maintenant retenue.
 
 Les données mutables de JDownloader sont conservées dans :
 

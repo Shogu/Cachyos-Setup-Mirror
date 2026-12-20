@@ -91,7 +91,7 @@ Le script `trieur` range les téléchargements. Il est déclenché de plusieurs 
 
 - **`Trieur.path`** surveille `~/Téléchargements` et `~/Téléchargements/VDH` : dès qu'un fichier arrive ou change dans l'un des deux, il déclenche le service.
 - **Grabber ≥ 0.16.2** lance `Trieur.service` dès qu'un téléchargement se termine (JDownloader **et** yt-dlp), même quand le fichier tombe dans un sous-dossier de paquet — c'est ce qui remplace l'ancien `Trieur.timer`.
-- **Le script lui-même** se relance 70 s plus tard si une vidéo était encore trop récente (moins d'une minute) pour être rangée ; une seule relance en attente à la fois (unit `trieur-relance`).
+- **Le script lui-même** se relance 30 s plus tard si une vidéo était encore en cours d'écriture (détectée par la fonction `busy`) ; une seule relance en attente à la fois (unit `trieur-relance`).
 
 `Trieur.service` attend **2 secondes** puis exécute le script. Tous les fichiers sont numérotés `nom (2).ext` si le nom est déjà pris : rien n'est jamais écrasé.
 
@@ -106,7 +106,7 @@ Rangement à la **racine** de `~/Téléchargements` :
 
 Rangement des **vidéos** (mp4, mkv, avi, mov, flv, wmv, mpeg, mpg, webm, m4v, ogv) : toute vidéo terminée trouvée dans `~/Téléchargements` (racine, `VDH/`, sous-dossiers JDownloader) part dans le **dossier-cache** `~/.local/share/.media-index`, caché d'Internet et hors de `~/Vidéos`. En arrivant, son nom prend un point devant : `Film.mp4` devient `.Film.mp4` (les points/soulignés de tête sont retirés d'abord, pour ne jamais produire un `._` ignoré par le lecteur de la TV). Les fichiers et sous-dossiers déposés dans ce dossier par un autre chemin reçoivent le même point au passage suivant. Après un départ, les dossiers vidés sont supprimés en remontant jusqu'à `Téléchargements` (`Téléchargements` et `VDH` sont toujours gardés).
 
-Sont ignorées pendant le tri : fichiers modifiés depuis moins d'une minute (encore en écriture), fichiers accompagnés d'un `.part` ou `.ytdl`, morceaux intermédiaires de yt-dlp (`.f137.mp4`, `.part-Frag…`), fichiers cachés.
+Sont ignorées pendant le tri (vidéo pas encore finie) : fichiers accompagnés d'un `.part`, `.ytdl` ou `.crdownload`, morceaux intermédiaires de yt-dlp (`.f137.mp4`, `.part-Frag…`), fichiers cachés. Le test d'écriture se fait par la fonction `busy` : filet `.part/.ytdl/.crdownload`, puis `lsof`/`fuser` (un processus tient le fichier), puis deux mesures de taille à une seconde d'intervalle. Une vidéo en cours d'écriture déclenche une relance 30 s plus tard.
 
 > **Grabber** : renseigner dans ses Réglages (groupe Téléchargements → **« Dossier après tri »**) le chemin **`/home/ogu/.local/share/.media-index`**. C'est là que le trieur range les vidéos ; sans cette valeur, Grabber utilise son défaut `~/Vidéos/.DEV` et le bouton Lecture / « Ouvrir le dossier » d'une vidéo déjà triée ne la retrouve pas.
 
@@ -163,7 +163,7 @@ systemctl --user list-timers trieur-relance --no-pager
 journalctl --user -u Trieur.service
 ```
 
-États attendus : `Trieur.path` `active (waiting)`. La relance `trieur-relance` (timer d'une seule relance) n'apparaît que lorsqu'une vidéo trop récente l'a demandée. Pour arrêter puis réactiver le tri à chaud :
+États attendus : `Trieur.path` `active (waiting)`. La relance `trieur-relance` (timer d'une seule relance) n'apparaît que lorsqu'une vidéo en cours d'écriture l'a demandée. Pour arrêter puis réactiver le tri à chaud :
 
 ```fish
 systemctl --user disable --now Trieur.path
