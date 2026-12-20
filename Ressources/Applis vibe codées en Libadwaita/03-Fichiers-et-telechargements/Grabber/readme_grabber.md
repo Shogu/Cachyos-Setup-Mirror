@@ -11,7 +11,7 @@ JDownloader 2. Elle ne cherche pas à reproduire l'interface Java ni ses
 milliers de réglages : son objectif est de trouver des liens, choisir les
 fichiers utiles, les télécharger et suivre la file.
 
-Version documentée : 0.15.6 (AppImage fournie : Grabber.AppImage ; sources Python dans grabber-0.15.6-sources.zip, package jd_adwaita seul, sans tests ni script de build).
+Version documentée : 0.16.1 (AppImage fournie : Grabber.AppImage ; sources Python dans grabber-0.16.1-sources.zip, package jd_adwaita seul, sans tests ni script de build).
 
 Ce que fait Grabber
 Interface et identité GNOME

@@ -15,6 +15,7 @@ L'extension, native (une bibliothèque `libnautilus-tools-ogu.so`), ajoute les a
 ### Icônes des favoris
 
 - **Changer l'icône des favoris** : clic droit sur un favori de la barre latérale → **Changer l'icône** pour sélectionner une icône symbolique du thème courant ; **Réinitialiser** restaure l'icône native.
+- Depuis la **0.10.8**, les icônes personnalisées des favoris s'affichent aussi dans la fenêtre **« Déplacer vers… »** / **« Copier vers… »**.
 
 ### Dossiers récents et fréquents (0.8)
 
@@ -59,13 +60,16 @@ Depuis la version 0.4.0, l'extension retouche aussi le menu du clic droit de Nau
 
 **Extraire vers…** garde l'ancien sélecteur : Nautilus n'expose aucune interface pour lancer une extraction depuis l'extension.
 
-### Filtres de recherche unifiés (0.10.6)
+### Filtres de recherche unifiés (0.10.7)
 
 Un seul panneau, celui de la recherche de Nautilus (complété), est partagé entre le bouton de la barre de chemin (juste avant ⋮) et le filtre de la recherche (`Ctrl+F`).
 
-- **Types de fichiers** : Ebooks (epub, mobi, azw, fb2, bandes dessinées cbz/cbr), Code (scripts, configuration, Markdown, texte brut), Archives, Images ISO et Paquets Arch. Ils se rangent par ordre alphabétique parmi ceux de Nautilus et se combinent avec eux et avec la date de modification.
+Depuis la **0.10.7**, les types forment une **grille de tuiles** toutes de la même taille, trois par ligne, icône au-dessus du nom. Ordre : Images, Vidéos, Audio / Documents, PDF, Ebooks / Code, Archives, ISO / Paquets, Dossiers, Autre. Les icônes sont harmonisées (même épaisseur de trait) ; Documents, PDF, Code et Archives (une boîte d'archives à poignée) sont dessinées pour l'extension, les autres viennent d'Adwaita.
+
+- **Types de fichiers** : Ebooks (epub, mobi, azw, fb2, bandes dessinées cbz/cbr), Code (scripts, configuration, Markdown, texte brut), Archives, Images ISO et Paquets Arch. Ils se rangent par ordre alphabétique parmi ceux de Nautilus et se combinent avec eux.
 - Feuilles de calcul, Texte (remplacé par Code) et la section « Correspondance de texte » ont été retirés.
-- Depuis la barre de chemin : la recherche s'ouvre texte vide sur le dossier courant, panneau déplié. Les fichiers des types choisis apparaissent depuis tous les sous-dossiers. Échap ou la croix du champ ramène la vue normale et les choix sont remis à zéro.
+- **« Date de modification »** se replie : fermée par défaut, ouverte d'office quand une date est choisie. Choix multiples, combinables avec la date.
+- Depuis la barre de chemin : la recherche s'ouvre texte vide sur le dossier courant, panneau déplié. Les fichiers des types choisis apparaissent depuis tous les sous-dossiers. **Échap** ou la croix du champ ramène la vue normale et remet les choix à zéro.
 
 À savoir : la recherche de Nautilus 51 parcourt aussi les dossiers cachés (nom en `.` ou listés dans `.hidden`). Leur contenu apparaît donc dans les résultats.
 
