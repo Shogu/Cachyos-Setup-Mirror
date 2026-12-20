@@ -621,7 +621,9 @@ Une réservation d'adresse IP dans la box facilite les connexions répétées. L
 
 Frontend GTK4/libadwaita minimaliste pour JDownloader 2. Il permet de récupérer des liens, sélectionner les fichiers utiles, les ajouter à la file de téléchargement et suivre les téléchargements. L'AppImage embarque son propre Java et JDownloader. Une extension complémentaire pour Vivaldi envoie les URL au logiciel via le protocole `grabber://`.
 
-**AppImage fournie : `Grabber.AppImage`** (version **0.16.1**). Le runtime est le runtime officiel AppImage **type 2**, compatible **FUSE 3**. Les sources Python (package `jd_adwaita/` seul) sont dans `grabber-0.16.1-sources.zip`.
+**AppImage fournie : `Grabber.AppImage`** (version **0.16.2**). Le runtime est le runtime officiel AppImage **type 2**, compatible **FUSE 3**. Les sources Python (package `jd_adwaita/` seul) sont dans `grabber-0.16.2-sources.zip`.
+
+Depuis la **0.16.2**, Grabber lance le trieur de Téléchargements (unité user `Trieur.service`) à la fin de chaque téléchargement, JDownloader **et** yt-dlp compris (module `jd_adwaita/sorter.py`). Demande sans effet ni erreur si le trieur n'est pas installé. C'est ce déclenchement qui remplace l'ancien `Trieur.timer` retiré (voir [9.5 — Trieur](../docs/09-nautilus-workflow.md#95--trieur-automatique-de-téléchargements)).
 
 ![Interface de Grabber](../Ressources/screenshots/vibe-coded/grabber.png)
 
@@ -1307,19 +1309,20 @@ gnome-extensions enable window-visibility@ogu
 
 ### 11.51 — zenbook-control-android
 
-Service utilisateur systemd, commandé à distance par l'APK Android **Zenbook**, en Wi-Fi comme en 5G. Dossier : [zenbook-control-android](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/05-Systeme-et-utilitaires/zenbook-control-android/) (paquet `zenbook-control-android-1.0-1-any.pkg.tar.zst`, archive de sources `zenbook-control-android-1.0-sources.tar.gz`, flottant **Zenbook.apk**).
+Service utilisateur systemd (**binaire Go statique**, ~10 Mo de mémoire — l'ancien service Python 1.0 est remplacé),
+commandé à distance par l'APK Android **Zenbook**, en Wi-Fi comme en 5G. Dossier : [zenbook-control-android](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/05-Systeme-et-utilitaires/zenbook-control-android/) (paquet `zenbook-control-android-2.0-1-x86_64.pkg.tar.zst`, archive de sources `zenbook-control-android-2.0-sources.tar.gz`, flottant **Zenbook.apk** inchangé).
 
 - **Transport** : [ntfy](https://ntfy.sh) (`https://ntfy.sh` par défaut, réglable). Le portable garde une connexion
   HTTPS sortante ouverte sur un sujet de commandes ; l'APK publie dessus et lit l'état sur un sujet d'état.
 - **Sécurité** : clé de 32 octets partagée par QR code. Les noms des sujets dérivent de la clé (HMAC-SHA256) ; chaque
   message est chiffré et authentifié en AES-256-GCM. Les messages illisibles, signés avec une autre clé, rejoués ou
   vieux de plus de 2 minutes sont ignorés.
-- **Actions** : D-Bus (ScreenSaver, SessionManager, logind, MPRIS, interface
+- **Actions** : D-Bus par `busctl` (ScreenSaver, SessionManager, logind, MPRIS, interface
   `org.gnome.Shell.Extensions.WindowVisibility` de `window-visibility@ogu` ≥ 1.4), `wpctl` pour le son,
   `gio trash --empty` pour la corbeille.
-- **Vivaldi** : `zenbook-bridge.js`, injecté dans `window.html`, interroge le service en long-polling sur
-  `127.0.0.1:47823` (fermer les onglets des espaces listés dans `/etc/zenbook-control-android.conf`, quitter Vivaldi,
-  compter les onglets). Repli : fermeture par le Shell si Vivaldi tourne encore 5 s après.
+- **Vivaldi** : `zenbook-bridge.js`, injecté dans `window.html`, interroge le service en long-polling (requête de
+  290 s) sur `127.0.0.1:47823` (fermer les onglets des espaces listés dans `/etc/zenbook-control-android.conf`, quitter
+  Vivaldi, compter les onglets). Repli : fermeture par le Shell si Vivaldi tourne encore 5 s après.
 
 **Commandes** : `status`, `lock`, `logout`, `poweroff`, `toggle-hide`, `mute` (bascule ; coupe et met en pause),
 `close:showtime`, `close:nautilus`, `close:vivaldi`, `close:fret`, `close:grabber`, `close-dev`, `empty-trash`,
@@ -1328,7 +1331,7 @@ Service utilisateur systemd, commandé à distance par l'APK Android **Zenbook**
 #### Installation
 
 ```fish
-sudo pacman -U zenbook-control-android-1.0-1-any.pkg.tar.zst
+sudo pacman -U zenbook-control-android-2.0-1-x86_64.pkg.tar.zst
 gnome-extensions install --force window-visibility@ogu.shell-extension.zip   # 1.4, avec l'interface D-Bus
 zenbook-control-android pair
 ```

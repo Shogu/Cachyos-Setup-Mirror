@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Trie ~/Téléchargements. Lancé par Trieur.path (nouveau fichier dans Téléchargements ou VDH)
-# et par Trieur.timer (toutes les 2 minutes, pour les sous-dossiers créés par JDownloader).
+# Trie ~/Téléchargements. Lancé par Trieur.path (nouveau fichier dans Téléchargements ou VDH),
+# par Grabber à la fin de chaque téléchargement (sous-dossiers créés par JDownloader, yt-dlp),
+# et par lui-même 70 s plus tard quand une vidéo était trop récente pour être rangée.
 
 shopt -s extglob
 
@@ -10,7 +11,7 @@ VDH="$DOWNLOADS/VDH"
 DEV="$HOME/.local/share/.media-index"
 VIDEO_EXT='mp4|mkv|avi|mov|flv|wmv|mpeg|mpg|webm|m4v|ogv'
 
-# Un seul tri à la fois (Trieur.path et Trieur.timer peuvent se croiser)
+# Un seul tri à la fois (Trieur.path, Grabber et la relance peuvent se croiser)
 exec 9>"${XDG_RUNTIME_DIR:-/tmp}/trieur.lock"
 flock -n 9 || exit 0
 
@@ -115,3 +116,13 @@ while IFS= read -r -d '' file; do
             continue ;;
     esac
 done
+
+# 4. Vidéo encore trop récente (modifiée il y a moins d'une minute) : nouveau passage dans 70 s.
+#    Une seule relance en attente à la fois : systemd-run échoue si trieur-relance existe déjà.
+young=$(find "$DOWNLOADS" -regextype posix-extended -type f ! -name '.*' \
+    ! -path "$DOWNLOADS/Audio" ! -path "$DOWNLOADS/Audio/*" \
+    -iregex ".*\.($VIDEO_EXT)" -newermt '60 seconds ago' -print -quit)
+if [[ -n "$young" ]]; then
+    systemd-run --user --quiet --collect --unit=trieur-relance --on-active=70s \
+        systemctl --user start Trieur.service 2>/dev/null || true
+fi

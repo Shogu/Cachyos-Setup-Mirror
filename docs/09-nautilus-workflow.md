@@ -87,10 +87,11 @@ Rouvrir Nautilus et vérifier la présence des deux modèles dans le menu de cr�
 
 ## 9.5 — Trieur automatique de Téléchargements
 
-Le script `trieur` range les téléchargements. Il est déclenché de deux façons :
+Le script `trieur` range les téléchargements. Il est déclenché de plusieurs façons :
 
 - **`Trieur.path`** surveille `~/Téléchargements` et `~/Téléchargements/VDH` : dès qu'un fichier arrive ou change dans l'un des deux, il déclenche le service.
-- **`Trieur.timer`** (**nouveau**) repasse toutes les **2 minutes** : filet de sécurité pour répéter correctement le travail quand un fichier n'a pas pu être déplacé tout de suite (paquets mixtes créés par JDownloader, ou si Grabber n'a pas pu choisir le dossier).
+- **Grabber ≥ 0.16.2** lance `Trieur.service` dès qu'un téléchargement se termine (JDownloader **et** yt-dlp), même quand le fichier tombe dans un sous-dossier de paquet — c'est ce qui remplace l'ancien `Trieur.timer`.
+- **Le script lui-même** se relance 70 s plus tard si une vidéo était encore trop récente (moins d'une minute) pour être rangée ; une seule relance en attente à la fois (unit `trieur-relance`).
 
 `Trieur.service` attend **2 secondes** puis exécute le script. Tous les fichiers sont numérotés `nom (2).ext` si le nom est déjà pris : rien n'est jamais écrasé.
 
@@ -109,17 +110,19 @@ Sont ignorées pendant le tri : fichiers modifiés depuis moins d'une minute (en
 
 ### Installation
 
-Copier le script et créer les trois unités utilisateur :
+Copier le script et créer les deux unités utilisateur :
 
 ```bash
 install -Dm755 "$REPO/Ressources/Scripts/trieur" "$HOME/.local/bin/trieur"
-install -Dm644 Trieur.path Trieur.service Trieur.timer -t "$HOME/.config/systemd/user"
+install -Dm644 Trieur.path Trieur.service -t "$HOME/.config/systemd/user"
 
 systemctl --user daemon-reload
-systemctl --user enable --now Trieur.path Trieur.timer
+systemctl --user enable --now Trieur.path
 ```
 
-Les trois unités sont fournies dans le dépôt : [`Scripts/Trieur.path`](../Ressources/Scripts/Trieur.path), [`Scripts/Trieur.service`](../Ressources/Scripts/Trieur.service), [`Scripts/Trieur.timer`](../Ressources/Scripts/Trieur.timer).
+Les unités sont fournies dans le dépôt : [`Scripts/Trieur.path`](../Ressources/Scripts/Trieur.path), [`Scripts/Trieur.service`](../Ressources/Scripts/Trieur.service).
+
+Installer aussi **Grabber ≥ 0.16.2** (voir [11.2](11-applications-vibe-coded.md#112--grabber)) : c'est lui qui déclenche le tri à la fin de chaque téléchargement, en remplacement de l'ancien `Trieur.timer`.
 
 `Trieur.path` (surveille Téléchargements et VDH) :
 
@@ -130,13 +133,12 @@ PathChanged=%h/Téléchargements/VDH
 Unit=Trieur.service
 ```
 
-`Trieur.timer` (filet de sécurité) :
+⚠️ **Ancien timer à retirer** (s'il est encore présent) :
 
-```ini
-[Timer]
-OnStartupSec=15min
-OnUnitActiveSec=15min
-Unit=Trieur.service
+```fish
+systemctl --user disable --now Trieur.timer
+rm ~/.config/systemd/user/Trieur.timer
+systemctl --user daemon-reload
 ```
 
 ### Migration d'une installation existante
@@ -154,22 +156,23 @@ rmdir ~/Vidéos/.DEV
 Ces commandes fonctionnent directement dans Fish :
 
 ```fish
-systemctl --user status Trieur.path Trieur.timer
+systemctl --user status Trieur.path
+systemctl --user list-timers trieur-relance --no-pager
 journalctl --user -u Trieur.service
 ```
 
-États attendus : `Trieur.path` `active (waiting)`, `Trieur.timer` `active (running)`. Pour arrêter puis réactiver :
+États attendus : `Trieur.path` `active (waiting)`. La relance `trieur-relance` (timer d'une seule relance) n'apparaît que lorsqu'une vidéo trop récente l'a demandée. Pour arrêter puis réactiver le tri à chaud :
 
 ```fish
-systemctl --user disable --now Trieur.path Trieur.timer
-systemctl --user enable --now Trieur.path Trieur.timer
+systemctl --user disable --now Trieur.path
+systemctl --user enable --now Trieur.path
 ```
 
 Après modification d'une unité :
 
 ```fish
 systemctl --user daemon-reload
-systemctl --user restart Trieur.path Trieur.timer
+systemctl --user restart Trieur.path
 ```
 
 Attribuer manuellement les icônes **Teal** aux dossiers Archives, Audio, Code, Documents, Images, ISOs et Packages.

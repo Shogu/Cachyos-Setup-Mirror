@@ -11,7 +11,7 @@ JDownloader 2. Elle ne cherche pas à reproduire l'interface Java ni ses
 milliers de réglages : son objectif est de trouver des liens, choisir les
 fichiers utiles, les télécharger et suivre la file.
 
-Version documentée : 0.16.1 (AppImage fournie : Grabber.AppImage ; sources Python dans grabber-0.16.1-sources.zip, package jd_adwaita seul, sans tests ni script de build).
+Version documentée : 0.16.2 (AppImage fournie : Grabber.AppImage ; sources Python dans grabber-0.16.2-sources.zip, package jd_adwaita seul, sans tests ni script de build).
 
 Ce que fait Grabber
 Interface et identité GNOME
@@ -204,7 +204,22 @@ que le paquet contient :
 - les téléchargements yt-dlp suivent le dossier du paquet, donc les mêmes
   règles ;
 - si l'appel échoue, le paquet garde le dossier choisi par JDownloader ; les
-  vidéos sont alors récupérées par le timer du trieur.
+  vidéos sont alors récupérées par le trieur, lancé à la fin du téléchargement.
+
+### Déclenchement du tri des vidéos
+
+Depuis la **0.16.2**, à la fin de chaque téléchargement (JDownloader **et**
+yt-dlp), Grabber demande le lancement du trieur de Téléchargements :
+
+```python
+systemctl --user start --no-block Trieur.service
+```
+
+Appel réalisé par le module `jd_adwaita/sorter.py` (`request_sort()`). Si le
+trieur n'est pas installé, la demande est silencieusement ignorée : aucune
+erreur n'est affichée. C'est ce mécanisme qui remplace l'ancien `Trieur.timer`
+(filet périodique), désormais retiré : toute vidéo terminée, même tombée dans un
+sous-dossier de paquet JDownloader, déclenche le tri dès sa fin.
 
 Les données mutables de JDownloader sont conservées dans :
 
