@@ -13,6 +13,8 @@
 - [13.7 Envoyer vers OpenCode — extension compagnon pour OpenCode Desktop](#137--envoyer-vers-opencode--extension-compagnon-pour-opencode-desktop)
 - [13.8 Web Panel Auto Discard — déchargement des panneaux fermés](#138--web-panel-auto-discard--déchargement-des-panneaux-fermés)
 - [13.9 Envoyer vers Spectacle — extension Vivaldi pour Spectacle](#139--envoyer-vers-spectacle--extension-vivaldi-pour-spectacle)
+- [13.10 Filtre d'historique des espaces de travail](#1310--filtre-dhistorique-des-espaces-de-travail)
+- [13.11 Surlignage — couleur de sélection du texte](#1311--surlignage--couleur-de-sélection-du-texte)
 
 ## 13.1 — Synchronisation, cache et réglages internes
 
@@ -30,7 +32,7 @@ Le chemin est personnel : vérifier l'UID avec `id -u` avant d'utiliser `1000`.
 
 ### Options expérimentales
 
-Dans `vivaldi://flags`, rechercher et activer les options suivantes **si elles existent dans la version installée** :
+Dans `vivaldi://flags`, rechercher et activer les options suivantes :
 
 - Smooth Scrolling.
 - Experimental QUIC.
@@ -41,7 +43,7 @@ Dans `vivaldi://flags`, rechercher et activer les options suivantes **si elles e
 - `memory-purge-on-freeze-limit`.
 - Split View.
 
-Désactiver **Touch UI Layout** si l'option est disponible. Ces choix sont ceux du mémo, pas des gains de performance mesurés pour chaque version.
+Désactiver **Touch UI Layout** si l'option est disponible. 
 
 ### Préchargement et lecture automatique
 
@@ -117,7 +119,7 @@ Les extensions sont regroupées ci-dessous par usage.
 
 - [ublock Origin](https://chromewebstore.google.com/detail/ublock-origin/cjpalhdlnbpafiamejdnhcphjbkeiagm)
 
-- [Rehistoria Auto Delete](https://chromewebstore.google.com/detail/rehistoria-auto-delete-hi/dheibmdojjjhiahbdmcnmbepnaiilloe)
+- **Filtre d'historique des espaces de travail** : mod local (paquet `vivaldi_workspace_history_filter`) qui retire de l'historique les URL des espaces choisis. Voir [13.10](#1310--filtre-dhistorique-des-espaces-de-travail). Il remplace Rehistoria Auto Delete.
 
 ### Téléchargement
 
@@ -131,14 +133,7 @@ Les extensions sont regroupées ci-dessous par usage.
 
 ### Apparence
 
-- [Stylus](https://chromewebstore.google.com/detail/stylus/clngdbkpkpeebahjckkjfobafhncgmne?hl=fr) pour la couleur de surlignage et insérer :
-
-```
-::selection {
-    color: white !important;
-    background-color: #3584e4 !important;
-}
-```
+- **Surlignage** : extension locale qui applique la couleur de sélection du texte partout (remplace l'usage qu'on faisait de Stylus). Voir [13.11 — Surlignage](#1311--surlignage--couleur-de-sélection-du-texte).
 
 ### Liens magnet
 
@@ -261,6 +256,61 @@ L'extension **Envoyer vers Spectacle** ouvre une vidéo YouTube dans **Spectacle
 L'envoi passe par `spectacle://open?url=…&t=…` : Spectacle démarre ou reçoit l'URL dans sa fenêtre déjà ouverte. L'archive [envoyer-vers-spectacle-1.3.1.zip](../Ressources/Logiciels/Vivaldi/Extensions%20Vivaldi%20vibe-coded/Envoyer%20vers%20Spectacle/envoyer-vers-spectacle-1.3.1.zip) et sa notice sont regroupées dans [Ressources/Logiciels/Vivaldi/Extensions Vivaldi vibe-coded/Envoyer vers Spectacle/](../Ressources/Logiciels/Vivaldi/Extensions%20Vivaldi%20vibe-coded/Envoyer%20vers%20Spectacle/README.md). Décompresser l'archive, puis charger le dossier extrait depuis `vivaldi://extensions` en mode développeur (le laisser en place).
 
 Au premier envoi, cocher **« toujours autoriser »** pour `spectacle://`. Nécessite **Spectacle 0.6.1** ou plus récent (voir [11.36 — SPECTACLE](11-applications-vibe-coded.md#1136--spectacle)).
+
+---
+
+## 13.10 — Filtre d'historique des espaces de travail
+
+Mod Vivaldi injecté dans `window.html`, qui remplace **Rehistoria Auto Delete**. Pour les onglets des espaces de travail listés dans `/etc/vivaldi_workspace-history-filter.conf` (par défaut : `DEV`) :
+
+- chaque URL visitée est retirée de `chrome.history` (et donc des suggestions de la barre d'adresse) ;
+- à la fermeture de l'onglet, ses URL sont retirées des sessions récemment fermées (Ctrl+Maj+T et la corbeille d'onglets ne les restaurent plus) ;
+- quand l'onglet actif est dans un de ces espaces, `U+2063` est ajouté au titre de la fenêtre — lu par `clipboard@ogu`, qui ne l'enregistre pas (voir [11.49 — Clipboard](11-applications-vibe-coded.md#1149--clipboard)).
+
+Les cookies et les sessions de connexion ne sont pas touchés.
+
+### Installation
+
+Le paquet Arch `vivaldi_workspace-history-filter` est déposé dans [Workspace History Filter](../Ressources/Logiciels/Vivaldi/Extensions%20Vivaldi%20vibe-coded/Workspace%20History%20Filter/README.md). L'installer puis redémarrer Vivaldi :
+
+```fish
+sudo pacman -U ./vivaldi_workspace-history-filter-1.0-1-any.pkg.tar.zst
+```
+
+Le hook pacman réinjecte le mod après chaque mise à jour de Vivaldi.
+
+### Changer les espaces
+
+Modifier `/etc/vivaldi_workspace-history-filter.conf` (un nom par ligne, exactement comme dans Vivaldi), puis :
+
+```fish
+sudo vivaldi_workspace-history-filter-inject
+```
+
+et redémarrer Vivaldi.
+
+### Désinstallation
+
+```fish
+sudo pacman -R vivaldi_workspace-history-filter
+```
+
+---
+
+## 13.11 — Surlignage — couleur de sélection du texte
+
+Extension Vivaldi locale (manifeste MV3, **CSS seul** sans script ni permission) qui remplace **Stylus** pour la seule chose qui servait : la couleur du texte sélectionné. Elle injecte sur toutes les pages :
+
+```css
+::selection {
+    color: white !important;
+    background-color: #3584e4 !important;
+}
+```
+
+L'archive [surlignage-1.0.zip](../Ressources/Logiciels/Vivaldi/Extensions%20Vivaldi%20vibe-coded/Surlignage/surlignage-1.0.zip) est regroupée dans [Ressources/Logiciels/Vivaldi/Extensions Vivaldi vibe-coded/Surlignage/](../Ressources/Logiciels/Vivaldi/Extensions%20Vivaldi%20vibe-coded/Surlignage/README.md). Décompresser l'archive, déplacer le dossier extrait `surlignage/` vers `~/.config/vivaldi_css/`, puis le charger depuis `vivaldi://extensions` en **mode développeur** (**Charger l'extension non empaquetée**).
+
+Pour changer la couleur de sélection, modifier `selection.css` dans le dossier chargé puis recharger l'extension.
 
 ---
 [Accueil](../README.md) · [Précédent](12-shell-terminal.md) · [Suivant](14-maintenance.md)

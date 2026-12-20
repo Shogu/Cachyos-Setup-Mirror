@@ -188,7 +188,7 @@ gsettings set org.gnome.settings-daemon.plugins.housekeeping donation-reminder-e
 
 L’extension maison **Quick Settings v61** reprend le panneau des réglages rapides : ordre des tuiles, affichage compact de la batterie (autonomie, pourcentage et puissance instantanée en watts), boutons Réglages et Power scindés, et un anneau qui suit les transferts. Les tuiles Ne pas déranger et Mode avion sont masquées par défaut, comme dans l’ancienne UI Management.
 
-Voir [Extensions GNOME — Quick Settings](08-gnome-extensions.md#82--les-cinq-extensions), [Applications Vibe Coded — Quick Settings](11-applications-vibe-coded.md#1147--quick-settings) et [son dossier](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Quick%20Settings/). Pour la barre du haut et le menu de l'horloge (bouton Activités masqué, coins arrondis, notes, lecteur, calendrier), voir [Topbar](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Topbar/).
+Voir [Extensions GNOME — Quick Settings](08-gnome-extensions.md#82--les-six-extensions), [Applications Vibe Coded — Quick Settings](11-applications-vibe-coded.md#1147--quick-settings) et [son dossier](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Quick%20Settings/). Pour la barre du haut et le menu de l'horloge (bouton Activités masqué, coins arrondis, notes, lecteur, calendrier), voir [Topbar](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Topbar/).
 
 ## 7.7 — Bouton d'alimentation, capot et veille (suspension)
 

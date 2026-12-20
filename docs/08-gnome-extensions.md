@@ -2,10 +2,10 @@
 
 [Accueil](../README.md) · [Précédent](07-gnome-ui.md) · [Suivant](09-nautilus-workflow.md)
 
-> **Dans ce chapitre :** les cinq extensions maison GNOME Shell (Energie, Topbar, Quick Settings, Fenêtres, Clipboard), leur installation, leur activation et leur remplacement des anciennes extensions du setup.
+> **Dans ce chapitre :** les six extensions maison GNOME Shell (Energie, Topbar, Quick Settings, Fenêtres, Clipboard, Window Visibility), leur installation, leur activation et leur remplacement des anciennes extensions du setup.
 
 - [8.1 Validation des versions d'extensions](#81--validation-des-versions-dextensions)
-- [8.2 Les cinq extensions](#82--les-cinq-extensions)
+- [8.2 Les six extensions](#82--les-six-extensions)
 - [8.3 Installation neuve](#83--installation-neuve)
 - [8.4 Passer des anciennes aux nouvelles](#84--passer-des-anciennes-aux-nouvelles)
 - [8.5 Éléments retirés d'UI Management](#85--éléments-retirés-dui-management)
@@ -25,9 +25,9 @@ Cela ne rend pas une extension incompatible fonctionnelle ; réactiver la valida
 gsettings set org.gnome.shell disable-extension-version-validation false
 ```
 
-## 8.2 — Les cinq extensions
+## 8.2 — Les six extensions
 
-Décembre 2026. Cinq extensions, une par zone, remplacent toutes les anciennes. Compatibilité déclarée : GNOME Shell 50 et 51. Testées ensemble dans GNOME 51.2, pas dans GNOME 50.
+Décembre 2026. Six extensions remplacent toutes les anciennes. Compatibilité déclarée : GNOME Shell 50 et 51. Testées ensemble dans GNOME 51.2, pas dans GNOME 50.
 
 | Extension | Version | UUID | Zone | Remplace |
 |---|---|---|---|---|
@@ -35,9 +35,10 @@ Décembre 2026. Cinq extensions, une par zone, remplacent toutes les anciennes. 
 | **Topbar** | v1.4 | `topbar@ogu` | Barre du haut, menu de l'horloge | Widget Topbar, Panel corners rounded, UI Management (une partie) |
 | **Quick Settings** | v61 | `quick-settings@ogu` | Tuiles, anneau des transferts | Quick Settings v47 à v52, UI Management (une partie) |
 | **Fenêtres** | v1.5 | `fenetres@ogu` | Fenêtres, Tiling, Session, vue d'ensemble | drag-n-tile-split, Always on top, grosse icône, Session Keeper, UI Management (une partie) |
-| **Clipboard** | v1.5 | `clipboard@ogu` | Presse-papiers | Copyous (multiclipboard) |
+| **Clipboard** | v1.6 | `clipboard@ogu` | Presse-papiers | Copyous (multiclipboard) |
+| **Window Visibility** | v1.3 | `window-visibility@ogu` | Cacher / verrouiller des fenêtres (Super+Q) | — |
 
-Chaque extension a son dossier dans [Ressources — Extensions GNOME](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/) : archive d'installation (zip), sources archivées et README. Les descriptions sont dans le [chapitre 11](11-applications-vibe-coded.md#extensions-gnome-shell) : [Energie](11-applications-vibe-coded.md#1145--energie), [Topbar](11-applications-vibe-coded.md#1146--topbar), [Quick Settings](11-applications-vibe-coded.md#1147--quick-settings), [Fenêtres](11-applications-vibe-coded.md#1148--fenêtres), [Clipboard](11-applications-vibe-coded.md#1149--clipboard).
+Chaque extension a son dossier dans [Ressources — Extensions GNOME](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/) : archive d'installation (zip), sources archivées et README. Les descriptions sont dans le [chapitre 11](11-applications-vibe-coded.md#extensions-gnome-shell) : [Energie](11-applications-vibe-coded.md#1145--energie), [Topbar](11-applications-vibe-coded.md#1146--topbar), [Quick Settings](11-applications-vibe-coded.md#1147--quick-settings), [Fenêtres](11-applications-vibe-coded.md#1148--fenêtres), [Clipboard](11-applications-vibe-coded.md#1149--clipboard), [Window Visibility](11-applications-vibe-coded.md#1150--window-visibility).
 
 L'extension **Chihiro — bascule de lancement dans Quick Settings** (`chihiro-quicksettings-launch-toggle@ogu`) est fournie par le paquet de [l'application Chihiro](11-applications-vibe-coded.md#1135--chihiro) et reste active à part. L'extension système `pamac-updates@manjaro.org` est exclue du paquet via `NoExtract` (voir [2 — Allégement système](02-system-cleanup.md#pamac--installation-et-configuration)).
 
@@ -53,7 +54,8 @@ gnome-extensions install --force energie-1.4.zip
 gnome-extensions install --force topbar-1.4.zip
 gnome-extensions install --force quick-settings-61.zip
 gnome-extensions install --force fenetres-1.5.zip
-gnome-extensions install --force clipboard-1.5.zip
+gnome-extensions install --force clipboard-1.6.zip
+gnome-extensions install --force window-visibility-1.3.zip
 ```
 
 **Se déconnecter puis se reconnecter à GNOME** — GNOME ne charge pas une nouvelle extension en cours de session. Puis activer :
@@ -64,10 +66,11 @@ gnome-extensions enable topbar@ogu
 gnome-extensions enable quick-settings@ogu
 gnome-extensions enable fenetres@ogu
 gnome-extensions enable clipboard@ogu
+gnome-extensions enable window-visibility@ogu
 gnome-extensions list --enabled
 ```
 
-`gnome-extensions list --enabled` doit montrer les cinq nouvelles et rien d'autre (sauf Chihiro). À la première connexion, **aucune fenêtre n'est restaurée** : c'est normal, Session part d'un enregistrement neuf et fonctionne dès la connexion suivante.
+`gnome-extensions list --enabled` doit montrer les six nouvelles et rien d'autre (sauf Chihiro). À la première connexion, **aucune fenêtre n'est restaurée** : c'est normal, Session part d'un enregistrement neuf et fonctionne dès la connexion suivante.
 
 ## 8.4 — Passer des anciennes aux nouvelles
 

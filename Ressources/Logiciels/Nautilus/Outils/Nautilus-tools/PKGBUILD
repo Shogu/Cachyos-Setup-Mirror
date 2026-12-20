@@ -1,7 +1,7 @@
 # Mes ajouts à Nautilus, basé sur ShellMan (https://github.com/scresto09/shellman)
 # Remplace aussi nautilus-open-any-terminal (Ptyxis), nautilus-admin et nautilus-bookmark-icons
 pkgname=nautilus-tools-ogu
-pkgver=0.10.8
+pkgver=0.10.9
 pkgrel=1
 pkgdesc="Nautilus : terminal intégré (profil Ptyxis), vue divisée, filtres de recherche unifiés (sous-dossiers compris), actions du clic droit (Ptyxis, administrateur, copier le chemin), OpenCode, menu allégé (Copier/Déplacer vers… avec le sélecteur Nautilus), onglet Paquet dans les Propriétés, icônes des favoris et dossiers récents et fréquents sous la recherche (zoxide)"
 arch=('x86_64')

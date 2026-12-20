@@ -1,4 +1,4 @@
-# Clipboard v1.5
+# Clipboard v1.6
 
 Extension GNOME Shell 50 et 51 : historique du presse-papiers.
 
@@ -21,6 +21,7 @@ Installation, reprise des réglages et suppression des anciennes extensions : vo
 
 - **Mode Cumul** : plusieurs copies, un seul collage.
 - **Mode Incognito** : rien n'est enregistré.
+- **Marqueur de titre** : quand le titre de la fenêtre active contient U+2063 (posé par le mod `vivaldi_workspace-history-filter`), rien n'est enregistré et l'icône passe en Incognito, sans toucher à l'interrupteur.
 
 ## Dépendance
 

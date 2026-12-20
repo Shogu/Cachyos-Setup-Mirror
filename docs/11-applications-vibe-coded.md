@@ -2,7 +2,7 @@
 
 [Accueil](../README.md) · [Précédent](10-logiciels.md) · [Suivant](12-shell-terminal.md)
 
-> **Dans ce chapitre :** applications personnelles développées avec l'aide du Vibe Coding, principalement en GTK4/libadwaita, dont **OpenCode Desktop** (qui remplace l’ancienne interface Perceptron, dépréciée), le lecteur musical **Semitone**, **Iconostase**, le gestionnaire de fichiers **Fret** et son compagnon Android TV **Quai**, ainsi que les extensions GNOME maison **Energie**, **Topbar**, **Quick Settings**, **Fenêtres** et **Clipboard**.
+> **Dans ce chapitre :** applications personnelles développées avec l'aide du Vibe Coding, principalement en GTK4/libadwaita, dont **OpenCode Desktop** (qui remplace l’ancienne interface Perceptron, dépréciée), le lecteur musical **Semitone**, **Iconostase**, le gestionnaire de fichiers **Fret** et son compagnon Android TV **Quai**, ainsi que les extensions GNOME maison **Energie**, **Topbar**, **Quick Settings**, **Fenêtres**, **Clipboard** et **Window Visibility**.
 
 **Portage upstream adapté :** Mail (`mail-postcard`) est compilé avec Claude depuis Postcard. Ses fonctions et la procédure d’installation sont décrites dans [10.1.4 — Messagerie : Mail](10-logiciels.md#1014--messagerie--mail).
 
@@ -169,8 +169,9 @@ Le [README de Valise](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/03
 - [11.47 — Quick Settings](#1147--quick-settings)
 - [11.48 — Fenêtres](#1148--fenêtres)
 - [11.49 — Clipboard](#1149--clipboard)
+- [11.50 — Window Visibility](#1150--window-visibility)
 
-Les cinq extensions sont présentées ensemble, avec la procédure d'installation et de remplacement, dans [8 — Extensions GNOME](08-gnome-extensions.md). Leurs archives et sources sont dans [Ressources — Extensions GNOME](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/). Les anciennes extensions remplacées ne sont plus archivées dans le dépôt (décembre 2026) : elles restent dans l'historique git et en sauvegarde locale, en dernier recours.
+Les six extensions sont présentées ensemble, avec la procédure d'installation et de remplacement, dans [8 — Extensions GNOME](08-gnome-extensions.md). Leurs archives et sources sont dans [Ressources — Extensions GNOME](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/). Les anciennes extensions remplacées ne sont plus archivées dans le dépôt (décembre 2026) : elles restent dans l'historique git et en sauvegarde locale, en dernier recours.
 
 ## 01 — Multimédia
 
@@ -1230,7 +1231,7 @@ gnome-extensions uninstall fenetres@ogu
 
 Extension GNOME Shell maison **50 et 51** : historique du presse-papiers. UUID : `clipboard@ogu`. Anciennement Copyous (multiclipboard), `copyous-multiclipboard@shogu`.
 
-**Version : 1.5.** Archive : `clipboard-1.5.zip`, sources dans `clipboard-sources-1.5.tar.gz` ([dossier Clipboard](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Clipboard/)). La **1.5** utilise les noms GNOME 51 pour les boutons de souris : plus d'avertissement dans le journal. La **1.4** allège encore le code (7 502 lignes contre 8 492) : seule libgda 6 est prise en charge (paquet `libgda6`), le code pour libgda 5 est retiré, format de l'historique inchangé. La **1.3** (7 697 lignes) faisait lire les couleurs par GNOME (Cogl et Pango) : `#rrggbb`, `rgb()`, `hsl()` et les 148 noms CSS, plus `hwb`, `lab`, `lch`, `oklab`, `oklch` ni `color()` ; feuilles de style réduites de 30 %, même affichage. La **1.2** allégeait encore le code (8 492 lignes contre 10 145) : 47 réglages devenus invisibles dans les préférences (position, marges, orientation, compteurs, aperçus…) sont fixés aux valeurs de décembre 2026 — le même affichage, comparé image par image avec la 1.1. La recherche est simplifiée, sans tenir compte des accents ni des majuscules. Corrigés : la flèche Bas depuis la recherche (elle revenait à la liste), et la miniature des PDF et vidéos copiés. La **1.1** avait allégé l'extension (16 005 → 10 145 lignes) et réduit les préférences à une page : retirés le son et les notifications à la copie, les thèmes Yaru, contraste élevé et couleurs personnalisées, les profils, l'historique au format JSON, la commande D-Bus, les mesures de diagnostic, les anciennes migrations, la modification d'un élément ou de son titre (les titres existants restent affichés) et les applis exclues ; l'historique et les réglages de la 1.0 étaient repris tels quels.
+**Version : 1.6.** Archive : `clipboard-1.6.zip`, sources dans `clipboard-sources-1.6.tar.gz` ([dossier Clipboard](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Clipboard/)). La **1.6** ajoute le **marqueur de titre** : quand le titre de la fenêtre active contient `U+2063` (posé par le mod Vivaldi [13.10 — Filtre d'historique des espaces de travail](13-vivaldi.md#1310--filtre-dhistorique-des-espaces-de-travail)), rien n'est enregistré et l'icône passe en Incognito, sans toucher à l'interrupteur. La **1.5** utilise les noms GNOME 51 pour les boutons de souris : plus d'avertissement dans le journal. La **1.4** allège encore le code (7 502 lignes contre 8 492) : seule libgda 6 est prise en charge (paquet `libgda6`), le code pour libgda 5 est retiré, format de l'historique inchangé. La **1.3** (7 697 lignes) faisait lire les couleurs par GNOME (Cogl et Pango) : `#rrggbb`, `rgb()`, `hsl()` et les 148 noms CSS, plus `hwb`, `lab`, `lch`, `oklab`, `oklch` ni `color()` ; feuilles de style réduites de 30 %, même affichage. La **1.2** allégeait encore le code (8 492 lignes contre 10 145) : 47 réglages devenus invisibles dans les préférences (position, marges, orientation, compteurs, aperçus…) sont fixés aux valeurs de décembre 2026 — le même affichage, comparé image par image avec la 1.1. La recherche est simplifiée, sans tenir compte des accents ni des majuscules. Corrigés : la flèche Bas depuis la recherche (elle revenait à la liste), et la miniature des PDF et vidéos copiés. La **1.1** avait allégé l'extension (16 005 → 10 145 lignes) et réduit les préférences à une page : retirés le son et les notifications à la copie, les thèmes Yaru, contraste élevé et couleurs personnalisées, les profils, l'historique au format JSON, la commande D-Bus, les mesures de diagnostic, les anciennes migrations, la modification d'un élément ou de son titre (les titres existants restent affichés) et les applis exclues ; l'historique et les réglages de la 1.0 étaient repris tels quels.
 
 #### Utilisation
 
@@ -1243,6 +1244,7 @@ Extension GNOME Shell maison **50 et 51** : historique du presse-papiers. UUID :
 
 - **Mode Cumul** : plusieurs copies, un seul collage.
 - **Mode Incognito** : rien n'est enregistré.
+- **Marqueur de titre** : quand le titre de la fenêtre active contient `U+2063` (posé par le mod Vivaldi [13.10 — Filtre d'historique](13-vivaldi.md#1310--filtre-dhistorique-des-espaces-de-travail)), rien n'est enregistré et l'icône passe en Incognito, sans toucher à l'interrupteur.
 
 #### Dépendance et données
 
@@ -1258,7 +1260,7 @@ Dépendance : `libgda6`, pour garder l'historique. Sans elle, un message prévie
 
 ```fish
 sudo pacman -S --needed libgda6
-gnome-extensions install --force clipboard-1.5.zip
+gnome-extensions install --force clipboard-1.6.zip
 ```
 
 Se déconnecter puis se reconnecter, activer :
@@ -1277,3 +1279,29 @@ gnome-extensions uninstall clipboard@ogu
 **Origine du code** : dérivé de Copyous, boerdereinar : https://github.com/boerdereinar/copyous
 
 ---
+
+### 11.50 — Window Visibility
+
+Extension GNOME Shell maison **50 et 51** : masque les fenêtres des applis choisies. UUID : `window-visibility@ogu`. Raccourci par défaut : **Super+Q**.
+
+**Version : 1.3.** Archive : `window-visibility-1.3.zip`, sources dans `window-visibility-sources-1.3.tar.gz` ([dossier Window Visibility](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Window%20Visibility/)).
+
+Super+Q **cache** les fenêtres des applis choisies (sans les déplacer ni les minimiser) et les **verrouille** : impossible de les rappeler par le dock, Alt+Tab, la vue d'ensemble, Super+1…9 ou une notification. Il laisse ouvrir de **nouvelles fenêtres** de ces applis pour faire illusion, ouvre au premier plan les **applis de vitrine**, met en **pause** ce qui joue (lecteurs MPRIS, Vivaldi compris), **coupe les bulles** de notification et affiche une petite icône d'écran dans les Quick Settings. Un second Super+Q **restaure** tout : fenêtres, focus, notifications ; referme les applis de vitrine lancées pour l'occasion ; peut relancer la lecture (désactivé par défaut). Le mode reste actif pendant le verrouillage de l'écran.
+
+- **Applis** : applis à cacher (le bouton + liste toutes les applis, même celles absentes du menu comme Showtime) et applis de vitrine (Panoptic, Livret…).
+- **Comportement** : raccourci, icône, nouvelles fenêtres, pause et reprise de la lecture, bulles de notification, fermeture des applis de vitrine.
+- **Limites connues** : le point « appli ouverte » reste visible sous l'icône du dock ; déclenchée pendant que la vue d'ensemble est ouverte, son animation peut montrer les fenêtres une fraction de seconde ; les anciennes notifications restent dans le menu de l'heure.
+
+#### Installation
+
+```fish
+gnome-extensions install --force window-visibility-1.3.zip
+```
+
+Fermer et rouvrir la session (Wayland), puis :
+
+```fish
+gnome-extensions enable window-visibility@ogu
+```
+
+

@@ -67,7 +67,7 @@ Un seul panneau, celui de la recherche de Nautilus (complété), est partagé en
 Depuis la **0.10.7**, les types forment une **grille de tuiles** toutes de la même taille, trois par ligne, icône au-dessus du nom. Ordre : Images, Vidéos, Audio / Documents, PDF, Ebooks / Code, Archives, ISO / Paquets, Dossiers, Autre. Les icônes sont harmonisées (même épaisseur de trait) ; Documents, PDF, Code et Archives (une boîte d'archives à poignée) sont dessinées pour l'extension, les autres viennent d'Adwaita.
 
 - **Types de fichiers** : Ebooks (epub, mobi, azw, fb2, bandes dessinées cbz/cbr), Code (scripts, configuration, Markdown, texte brut), Archives, Images ISO et Paquets Arch. Ils se rangent par ordre alphabétique parmi ceux de Nautilus et se combinent avec eux.
-- Feuilles de calcul, Texte (remplacé par Code) et la section « Correspondance de texte » ont été retirés.
+- Feuilles de calcul, Texte (remplacé par Code), la section « Correspondance de texte » et le bouton ⓘ « Informations de recherche » ont été retirés.
 - **« Date de modification »** se replie : fermée par défaut, ouverte d'office quand une date est choisie. Choix multiples, combinables avec la date.
 - Depuis la barre de chemin : la recherche s'ouvre texte vide sur le dossier courant, panneau déplié. Les fichiers des types choisis apparaissent depuis tous les sous-dossiers. **Échap** ou la croix du champ ramène la vue normale et remet les choix à zéro.
 
