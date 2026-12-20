@@ -11,7 +11,7 @@ JDownloader 2. Elle ne cherche pas à reproduire l'interface Java ni ses
 milliers de réglages : son objectif est de trouver des liens, choisir les
 fichiers utiles, les télécharger et suivre la file.
 
-Version documentée : 0.16.3 (AppImage fournie : Grabber.AppImage ; sources Python dans grabber-0.16.3-sources.zip, package jd_adwaita seul, sans tests ni script de build).
+Version documentée : 0.17.1 (AppImage fournie : Grabber.AppImage ; sources Python dans grabber-0.17.1-sources.zip, package jd_adwaita seul, sans tests ni script de build).
 
 Ce que fait Grabber
 Interface et identité GNOME
@@ -220,6 +220,12 @@ trieur n'est pas installé, la demande est silencieusement ignorée : aucune
 erreur n'est affichée. C'est ce mécanisme qui remplace l'ancien `Trieur.timer`
 (filet périodique), désormais retiré : toute vidéo terminée, même tombée dans un
 sous-dossier de paquet JDownloader, déclenche le tri dès sa fin.
+
+### Import de listes de liens (.txt) — 0.17.1
+
+Depuis la **0.17.1**, Grabber peut importer des URL depuis des fichiers texte :
+- action de menu **« Importer des liens depuis un fichier »** (choix d'un `.txt`) ;
+- option **« Importer les listes de liens déposées »** (Réglages → Téléchargements) : un dossier surveillé (`link_import_dir`, défaut `~/Téléchargements/Documents`) est observé ; tout `.txt` déposé/déplacé y est collecté puis supprimé s'il contenait des liens. Au démarrage (ou à l'activation), un scan unique importe aussi les `.txt` déjà présents (un seul passage différé pour le lot).
 
 ⚠️ **Rappel de configuration — champ « Dossier après tri ».** Le trieur range les
 vidéos dans `~/.local/share/.media-index`. Le bouton Lecture et « Ouvrir le

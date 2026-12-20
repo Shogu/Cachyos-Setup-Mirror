@@ -621,11 +621,11 @@ Une réservation d'adresse IP dans la box facilite les connexions répétées. L
 
 Frontend GTK4/libadwaita minimaliste pour JDownloader 2. Il permet de récupérer des liens, sélectionner les fichiers utiles, les ajouter à la file de téléchargement et suivre les téléchargements. L'AppImage embarque son propre Java et JDownloader. Une extension complémentaire pour Vivaldi envoie les URL au logiciel via le protocole `grabber://`.
 
-**AppImage fournie : `Grabber.AppImage`** (version **0.16.3**). Le runtime est le runtime officiel AppImage **type 2**, compatible **FUSE 3**. Les sources Python (package `jd_adwaita/` seul) sont dans `grabber-0.16.3-sources.zip`.
+**AppImage fournie : `Grabber.AppImage`** (version **0.17.1**). Le runtime est le runtime officiel AppImage **type 2**, compatible **FUSE 3**. Les sources Python (package `jd_adwaita/` seul) sont dans `grabber-0.17.1-sources.zip`.
 
 Depuis la **0.16.2**, Grabber lance le trieur de Téléchargements (unité user `Trieur.service`) à la fin de chaque téléchargement, JDownloader **et** yt-dlp compris (module `jd_adwaita/sorter.py`). Demande sans effet ni erreur si le trieur n'est pas installé. C'est ce déclenchement qui remplace l'ancien `Trieur.timer` retiré (voir [9.5 — Trieur](../docs/09-nautilus-workflow.md#95--trieur-automatique-de-téléchargements)).
 
-⚠️ **Renseigner le champ « Dossier après tri »** (Réglages → Téléchargements) avec **`/home/ogu/.local/share/.media-index`** : c'est là que le trieur range les vidéos. Sans cette valeur, Grabber retombe sur son défaut `~/Vidéos/.DEV` et le bouton **Lecture** / **Ouvrir le dossier** d'une vidéo déjà triée ne la retrouve plus. La **0.16.3** corrige la persistence de ce réglage (`sorted_dir` retenu au redémarrage).
+⚠️ **Renseigner le champ « Dossier après tri »** (Réglages → Téléchargements) avec **`/home/ogu/.local/share/.media-index`** : c'est là que le trieur range les vidéos. Sans cette valeur, Grabber retombe sur son défaut `~/Vidéos/.DEV` et le bouton **Lecture** / **Ouvrir le dossier** d'une vidéo déjà triée ne la retrouve plus. La **0.16.3** corrige la persistence de ce réglage (`sorted_dir` retenu au redémarrage). La **0.17.1** ajoute l'import de listes de liens `.txt` (fichier ou dossier surveillé, avec scan des `.txt` déjà présents au démarrage).
 
 ![Interface de Grabber](../Ressources/screenshots/vibe-coded/grabber.png)
 
