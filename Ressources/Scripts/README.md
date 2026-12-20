@@ -12,7 +12,9 @@ Il est déclenché par les unités systemd utilisateur fournies dans ce dossier,
 
 - `Trieur.path` surveille `~/Téléchargements` **et** `~/Téléchargements/VDH`.
   Dès qu'un fichier y est posé ou modifié, il déclenche `Trieur.service`.
-- `Trieur.service` attend **2 secondes** puis exécute le script.
+- `Trieur.service` exécute le script immédiatement (plus aucun `sleep` au
+  démarrage ; les fichiers en cours d'écriture sont gérés par la fonction
+  `busy`, cf. plus bas).
 - **Grabber ≥ 0.16.2** déclenche `Trieur.service` (`systemctl --user start --no-block
   Trieur.service`) dès qu'un téléchargement se termine, par JDownloader **et**
   par yt-dlp. Si le trieur n'est pas installé, cette demande est sans effet
