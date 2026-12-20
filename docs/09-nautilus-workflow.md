@@ -108,6 +108,8 @@ Rangement des **vidéos** (mp4, mkv, avi, mov, flv, wmv, mpeg, mpg, webm, m4v, o
 
 Sont ignorées pendant le tri : fichiers modifiés depuis moins d'une minute (encore en écriture), fichiers accompagnés d'un `.part` ou `.ytdl`, morceaux intermédiaires de yt-dlp (`.f137.mp4`, `.part-Frag…`), fichiers cachés.
 
+> **Grabber** : renseigner dans ses Réglages (groupe Téléchargements → **« Dossier après tri »**) le chemin **`/home/ogu/.local/share/.media-index`**. C'est là que le trieur range les vidéos ; sans cette valeur, Grabber utilise son défaut `~/Vidéos/.DEV` et le bouton Lecture / « Ouvrir le dossier » d'une vidéo déjà triée ne la retrouve pas.
+
 ### Installation
 
 Copier le script et créer les deux unités utilisateur :

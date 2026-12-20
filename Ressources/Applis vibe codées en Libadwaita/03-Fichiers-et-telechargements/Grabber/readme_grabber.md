@@ -221,6 +221,15 @@ erreur n'est affichée. C'est ce mécanisme qui remplace l'ancien `Trieur.timer`
 (filet périodique), désormais retiré : toute vidéo terminée, même tombée dans un
 sous-dossier de paquet JDownloader, déclenche le tri dès sa fin.
 
+⚠️ **Rappel de configuration — champ « Dossier après tri ».** Le trieur range les
+vidéos dans `~/.local/share/.media-index`. Le bouton Lecture et « Ouvrir le
+dossier » d'un téléchargement terminé regardent dans ce même dossier (`sorted_dir`).
+Si ce champ est vide, Grabber utilise son défaut `~/Vidéos/.DEV` (introuvable) et
+ne retrouve plus les vidéos déplacées. Sous **Réglages → groupe Téléchargements →
+« Dossier après tri »**, renseigner **`~/.local/share/.media-index`** (sans
+coller le `~`, écrire le chemin complet). Sans cette valeur, « Ouvrir le dossier »
+pointe vers le dossier de téléchargement, vidé par le tri.
+
 Les données mutables de JDownloader sont conservées dans :
 
 ~/.local/share/jd-adwaita/jdownloader

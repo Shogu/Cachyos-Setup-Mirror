@@ -625,6 +625,8 @@ Frontend GTK4/libadwaita minimaliste pour JDownloader 2. Il permet de récupére
 
 Depuis la **0.16.2**, Grabber lance le trieur de Téléchargements (unité user `Trieur.service`) à la fin de chaque téléchargement, JDownloader **et** yt-dlp compris (module `jd_adwaita/sorter.py`). Demande sans effet ni erreur si le trieur n'est pas installé. C'est ce déclenchement qui remplace l'ancien `Trieur.timer` retiré (voir [9.5 — Trieur](../docs/09-nautilus-workflow.md#95--trieur-automatique-de-téléchargements)).
 
+⚠️ **Renseigner le champ « Dossier après tri »** (Réglages → Téléchargements) avec **`/home/ogu/.local/share/.media-index`** : c'est là que le trieur range les vidéos. Sans cette valeur, Grabber retombe sur son défaut `~/Vidéos/.DEV` et le bouton **Lecture** / **Ouvrir le dossier** d'une vidéo déjà triée ne la retrouve plus.
+
 ![Interface de Grabber](../Ressources/screenshots/vibe-coded/grabber.png)
 
 ### Installation
