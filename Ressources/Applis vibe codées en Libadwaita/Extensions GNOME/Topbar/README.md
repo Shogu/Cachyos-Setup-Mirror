@@ -1,4 +1,4 @@
-# Topbar v1.4
+# Topbar v1.5
 
 Extension GNOME Shell 50 et 51 pour la barre du haut et le menu de l'horloge.
 
@@ -44,6 +44,7 @@ L'ensemble est distribué sous GPL-3.0. Voir `LICENSE`.
 
 ## Versions
 
+- **v1.5** : Harmonisé avec Quick Settings : gris exact des tuiles (#47474c), cartes au rayon des menus des tuiles (24 px), rangées Notes et Notifications en pilule et en blanc, panneau au rayon des réglages rapides (36 px), jours hors du mois plus pâles, horaires des rendez-vous en texte normal.
 - **v1.4** : L'icône animée du lecteur a la taille des icônes voisines, même quand le texte est agrandi.
 - **v1.3** : Noms GNOME 51 pour GioUnix et les boutons de souris : plus d'avertissement dans le journal.
 - **v1.2** : « Temps restant » retiré (« dans 25 min », « encore 6 jours »). « en cours » reste.

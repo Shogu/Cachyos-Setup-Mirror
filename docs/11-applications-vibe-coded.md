@@ -358,7 +358,7 @@ Fonctions annoncées par le projet :
 - Signal de changement d’état de l’aléatoire : l’interface suit l’état réel, et sa désactivation restaure le tri antérieur plutôt qu’un tri par titre.
 - Exposition du titre suivant, y compris le premier morceau après le dernier avec « Tout répéter ».
 
-Le paquet Arch compilé n’est pas inclus pour le moment : il sera ajouté manuellement dans le dossier [Semitone](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/01-Multimedia/Semitone/), comme les autres paquets maison. Pour retrouver le lecteur dans le menu de l’horloge et afficher une icône musicale animée tout à gauche de la barre supérieure, voir [Topbar](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Topbar/). Les ajouts MPRIS sont destinés à l’intégration avec [Topbar](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Topbar/). La comparaison effectuée indique que les bibliothèques utilisées sont identiques à celles de l’ancien paquet et que l’interface intégrée est identique octet pour octet. Une fois le fichier `semitone-*.pkg.tar.zst` copié dans ce dossier, ouvrir un terminal dans ce dossier et installer le paquet :
+Le paquet Arch compilé est inclus dans le dossier [Semitone](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/01-Multimedia/Semitone/), comme les autres paquets maison : **`semitone-1.5.1-12-x86_64.pkg.tar.zst`** (avec l'archive des sources `semitone-1.5.1-12-sources.tar.gz`). Pour retrouver le lecteur dans le menu de l'horloge et afficher une icône musicale animée tout à gauche de la barre supérieure, voir [Topbar](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Topbar/). Les ajouts MPRIS sont destinés à l’intégration avec [Topbar](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Topbar/). La comparaison effectuée indique que les bibliothèques utilisées sont identiques à celles de l’ancien paquet et que l’interface intégrée est identique octet pour octet. Une fois le fichier `semitone-*.pkg.tar.zst` copié dans ce dossier, ouvrir un terminal dans ce dossier et installer le paquet :
 
 ```fish
 set paquets_semitone (find . -maxdepth 1 -type f -name 'semitone*.pkg.tar.zst')
@@ -369,7 +369,7 @@ else
 end
 ```
 
-La procédure ci-dessus fonctionne dès qu’un unique paquet `semitone*.pkg.tar.zst` est ajouté dans le dossier Semitone. Aucun paquet compilé n’est actuellement référencé dans le dépôt.
+La procédure ci-dessus fonctionne dès qu’un unique paquet `semitone*.pkg.tar.zst` est ajouté dans le dossier Semitone. La version référencée dans le dépôt est **1.5.1-12**.
 
 
 ---
@@ -1080,7 +1080,7 @@ Voir aussi [coordination des profils avec TuneD/SCX](05-performance-tuning.md#51
 
 Extension GNOME Shell maison **50 et 51** pour la barre du haut et le menu de l'horloge. UUID : `topbar@ogu`. Anciennement Widget Topbar (`widget-topbar@ogu`).
 
-**Version : 1.4.** Archive : `topbar-1.4.zip`, sources dans `topbar-sources-1.4.tar.gz` ([dossier Topbar](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Topbar/)). La **1.4** fait prendre à l'icône animée du lecteur la taille des icônes voisines, même quand le texte est agrandi. La **1.3** utilise les noms GNOME 51 pour `GioUnix` et les boutons de souris : plus d'avertissement dans le journal. La **1.2** retire la carte autour du calendrier et « Temps restant » sur les rendez-vous (« dans 25 min », « encore 6 jours ») — seule la mention « en cours » reste.
+**Version : 1.5.** Archive : `topbar-1.5.zip`, sources dans `topbar-sources-1.5.tar.gz` ([dossier Topbar](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Topbar/)). La **1.5** harmonise le menu avec Quick Settings : gris exact des tuiles (`#47474c`), cartes au rayon des menus des tuiles (24 px), rangées Notes et Notifications en pilule et en blanc, panneau au rayon des réglages rapides (36 px), jours hors du mois plus pâles, horaires des rendez-vous en texte normal. La **1.4** fait prendre à l'icône animée du lecteur la taille des icônes voisines, même quand le texte est agrandi. La **1.3** utilise les noms GNOME 51 pour `GioUnix` et les boutons de souris : plus d'avertissement dans le journal. La **1.2** retire la carte autour du calendrier et « Temps restant » sur les rendez-vous (« dans 25 min », « encore 6 jours ») — seule la mention « en cours » reste.
 
 #### Barre du haut
 
@@ -1106,7 +1106,7 @@ Page « Barre » des préférences, un interrupteur par fonction. Tout est activ
 #### Installation
 
 ```fish
-gnome-extensions install --force topbar-1.4.zip
+gnome-extensions install --force topbar-1.5.zip
 ```
 
 Se déconnecter puis se reconnecter, activer :
@@ -1130,9 +1130,9 @@ gnome-extensions uninstall topbar@ogu
 
 Extension GNOME Shell maison **50 et 51** pour la zone des Quick Settings : tuiles, menu et icônes à droite de la barre du haut. UUID : `quick-settings@ogu`, inchangé. Les réglages sont conservés.
 
-**Version : v61.** Archive : `quick-settings-61.zip`, sources dans `quick-settings-sources-61.tar.gz` ([dossier Quick Settings](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Quick%20Settings/)).
+**Version : v62.** Archive : `quick-settings-62.zip`, sources dans `quick-settings-sources-62.tar.gz` ([dossier Quick Settings](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Quick%20Settings/)).
 
-La **v61** trie la tuile Dropbox par date d'arrivée (`time::changed`, le ctime) et non par date de modification : elle liste les derniers fichiers arrivés, même anciens, et un fichier renommé ou déplacé remonte aussi. La **v60** retire la bulle « Énergie · Économie » qui apparaissait quand la batterie devenait faible : GNOME affiche déjà sa notification. La **v59** ajoute le réglage `transfer-percent` pour masquer le pourcentage à côté de l'anneau. La **v58** place le pourcentage à gauche de l'anneau, qui reste ainsi immobile à côté des autres icônes. La **v57** fait prendre à l'anneau des transferts la taille des icônes voisines, même quand le texte est agrandi. La **v56** utilise les noms GNOME 51 pour `GioUnix` : plus d'avertissement dans le journal. La **v55** retire la tuile Minuteur. La **v54** ajoute « Prévenir avant d'éteindre » (`shutdown-guard`) : la fenêtre de confirmation de GNOME (Éteindre, Redémarrer, Reconnexion) signale une mise à jour ou un transfert en cours — « Annuler » est alors présélectionné, le compte à rebours de 60 secondes est coupé et le bouton devient « Éteindre quand même ». Sont détectés : la mise à jour du système (script de la tuile en marche, ou Pacman au travail, `/var/lib/pacman/db.lck` de moins de deux heures — Pamac et terminal compris) et les transferts de Fret et Grabber (pas Dropbox, qui reprend tout seul). `poweroff` et `reboot` lancés dans un terminal n'affichent pas cette fenêtre : aucun avertissement. Le détail de Ressources affiche aussi l'ordonnanceur du processeur : « lavd », « cosmos », « BORE » ou « EEVDF ». La **v53** ajoutait un seul réglage, `hide-screenshot`, qui masque « Capture d'écran » dans les Quick Settings et dans le menu des fenêtres ; « Limiter la charge » et la bulle « Charge arrêtée » ont été retirés, la batterie ne gère pas de limite. La **v52** a retiré la tuile Projecteur et la liste des applis à garder — « Tout fermer » ferme toutes les fenêtres. La **v51** attend que GNOME ait créé ses tuiles au démarrage : activée trop tôt, la v50 perdait jusqu'à huit fonctions (textes de la batterie, boutons scindés, « Énergie », Clavier, Éclairage nocturne…). Depuis la v47, l'anneau des transferts est dans la zone des Quick Settings et les tuiles Ne pas déranger et Mode avion sont masquées par défaut (reprises d'UI Management).
+La **v62** refait le menu Ressources : une grille de quatre jauges (processeur, graphique, mémoire, disque), orange à 80 %, rouge à 90 % — la température et la batterie passent en texte, le réseau est retiré. La **v61** trie la tuile Dropbox par date d'arrivée (`time::changed`, le ctime) et non par date de modification : elle liste les derniers fichiers arrivés, même anciens, et un fichier renommé ou déplacé remonte aussi. La **v60** retire la bulle « Énergie · Économie » qui apparaissait quand la batterie devenait faible : GNOME affiche déjà sa notification. La **v59** ajoute le réglage `transfer-percent` pour masquer le pourcentage à côté de l'anneau. La **v58** place le pourcentage à gauche de l'anneau, qui reste ainsi immobile à côté des autres icônes. La **v57** fait prendre à l'anneau des transferts la taille des icônes voisines, même quand le texte est agrandi. La **v56** utilise les noms GNOME 51 pour `GioUnix` : plus d'avertissement dans le journal. La **v55** retire la tuile Minuteur. La **v54** ajoute « Prévenir avant d'éteindre » (`shutdown-guard`) : la fenêtre de confirmation de GNOME (Éteindre, Redémarrer, Reconnexion) signale une mise à jour ou un transfert en cours — « Annuler » est alors présélectionné, le compte à rebours de 60 secondes est coupé et le bouton devient « Éteindre quand même ». Sont détectés : la mise à jour du système (script de la tuile en marche, ou Pacman au travail, `/var/lib/pacman/db.lck` de moins de deux heures — Pamac et terminal compris) et les transferts de Fret et Grabber (pas Dropbox, qui reprend tout seul). `poweroff` et `reboot` lancés dans un terminal n'affichent pas cette fenêtre : aucun avertissement. Le détail de Ressources affiche aussi l'ordonnanceur du processeur : « lavd », « cosmos », « BORE » ou « EEVDF ». La **v53** ajoutait un seul réglage, `hide-screenshot`, qui masque « Capture d'écran » dans les Quick Settings et dans le menu des fenêtres ; « Limiter la charge » et la bulle « Charge arrêtée » ont été retirés, la batterie ne gère pas de limite. La **v52** a retiré la tuile Projecteur et la liste des applis à garder — « Tout fermer » ferme toutes les fenêtres. La **v51** attend que GNOME ait créé ses tuiles au démarrage : activée trop tôt, la v50 perdait jusqu'à huit fonctions (textes de la batterie, boutons scindés, « Énergie », Clavier, Éclairage nocturne…). Depuis la v47, l'anneau des transferts est dans la zone des Quick Settings et les tuiles Ne pas déranger et Mode avion sont masquées par défaut (reprises d'UI Management).
 
 #### Anneau des transferts
 
@@ -1145,7 +1145,7 @@ La **v61** trie la tuile Dropbox par date d'arrivée (`time::changed`, le ctime)
 #### Installation
 
 ```fish
-gnome-extensions install --force quick-settings-61.zip
+gnome-extensions install --force quick-settings-62.zip
 ```
 
 Se déconnecter puis se reconnecter, activer :
