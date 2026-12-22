@@ -180,6 +180,12 @@ nowatchdog no_timer_check 8250.nr_uarts=0 initcall_blacklist=__initstub__kmod_tp
 
 La fonction fish **`tpm-check`** (voir [Ressources/Logiciels/Fish/functions/tpm-check.fish](../Ressources/Logiciels/Fish/functions/tpm-check.fish)) récupère les nouveaux noms si `/dev/tpm0` réapparaît, affiche la modification à faire, sauvegarde `/etc/default/limine`, applique le changement après confirmation et propose de lancer `sudo limine-mkinitcpio`. Le hook Pacman de la section [3.8](#38--hook-pacman--alerte-avant-la-mise-à-jour-des-paquets-sensibles) rappelle de la lancer à chaque mise à jour d'un noyau.
 
+Une **entrée d'autostart** (`TPM verif.desktop`, voir [Ressources/Scripts/autostart/TPM verif.desktop](../Ressources/Scripts/autostart/TPM%20verif.desktop)) prévient au démarrage de session si le TPM est revenu après une erreur : elle attend 15 s, puis, si `/dev/tpm0` existe, affiche une notification urgente « TPM réactivé » rappelant de lancer `tpm-check` dans un terminal puis de redémarrer. Elle se copie dans `~/.config/autostart/` :
+
+```fish
+cp "Ressources/Scripts/autostart/TPM verif.desktop" ~/.config/autostart/
+```
+
 **Sécurité et cryptographie :**
 
 ```text

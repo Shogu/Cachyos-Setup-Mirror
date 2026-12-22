@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Vérification TPM
+Comment=Prévient si le TPM est revenu après une mise à jour du noyau
+Exec=sh -c 'sleep 15; [ -e /dev/tpm0 ] && notify-send -u critical -i dialog-warning "TPM réactivé" "Lance tpm-check dans un terminal, puis redémarre."'
+Terminal=false
+NoDisplay=true
+X-GNOME-Autostart-enabled=true
