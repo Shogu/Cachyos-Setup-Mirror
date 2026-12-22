@@ -325,19 +325,19 @@ Une capture de l'interface de Decibel n'a pas été fournie dans cet envoi. Elle
 
 ### 11.27 — Disquaire
 
-**Disquaire 1.7.3** est un éditeur GTK4/libadwaita de tags MP3 et FLAC pour GNOME. Il conserve sept champs — artiste, titre, album, année, genre, pochette et paroles — et supprime les autres tags lors du nettoyage automatique ou à l’enregistrement.
+**Disquaire 1.7.5** est un éditeur GTK4/libadwaita de tags MP3 et FLAC pour GNOME. Il conserve sept éléments — artiste, titre, album, année, genre, pochette et paroles — plus les tags **ReplayGain**. Les autres tags sont supprimés lors du nettoyage automatique ou à l’enregistrement. La date est normalisée à l’année seule.
 
 La version documentée propose notamment le nettoyage automatique, la normalisation des dates et pochettes, la recherche globale avec index en cache, l’édition groupée, la mise en forme artiste/titre, la réserve de pochettes par genre, la recherche de paroles LRCLIB avec traitement en lot, la recherche floue de doublons, la conversion FLAC vers MP3 320 kb/s et l’annulation des dernières opérations.
 
 Les modifications de pochette, la mise en forme et les valeurs récupérées en ligne sont enregistrées directement. Les modifications manuelles dans les champs restent en attente, signalées par un point bleu. Le nettoyage automatique peut être désactivé dans les préférences.
 
-**Installation du paquet 1.7.3** — le fichier `disquaire-1.7.3-3-any.pkg.tar.zst` est présent dans le dossier Disquaire :
+**Installation du paquet 1.7.5** :
 
 ~~~fish
-sudo pacman -U "Ressources/Applis vibe codées en Libadwaita/01-Multimedia/Disquaire/disquaire-1.7.3-3-any.pkg.tar.zst"
+sudo pacman -U "Ressources/Applis vibe codées en Libadwaita/01-Multimedia/Disquaire/disquaire-1.7.5-1-any.pkg.tar.zst"
 ~~~
 
-Le dossier contient le paquet 1.7.3 (l’ancienne archive 1.5.2 et l’intermédiaire 1.7.1 remplacés).
+Le dossier contient le paquet 1.7.5 (et ses sources).
 
 
 
