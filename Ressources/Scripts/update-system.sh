@@ -38,6 +38,8 @@
 #              sortie de pacman en continu, par blocs, au lieu de ligne par ligne).
 #              Barres Pac-Man : recherche (estimation + coches), téléchargement (avancement réel
 #              mesuré dans le cache de pacman), installation (paquet n sur N).
+# 2026-12-22 : si le noyau est mis à jour, rappel de lancer tpm-check APRÈS le redémarrage
+#              (la fonction teste le noyau en cours : avant le redémarrage, elle ne voit rien).
 #
 # Ptyxis est lancé avec --standalone : le processus vit aussi longtemps que sa
 # fenêtre, donc ce wrappeur attend vraiment la fin de la mise à jour avant de
@@ -970,8 +972,10 @@ end
 # Fiable quel que soit le nom du paquet noyau : si les modules du noyau
 # en cours ont disparu, il a été remplacé.
 if not test -d /usr/lib/modules/$running_kernel
-    __note $RED '⚠' 'Redémarrage nécessaire' 'Le noyau a été mis à jour : redémarre pour l’utiliser.'
-    __notify normal 'Mise à jour terminée. Redémarrer pour utiliser le nouveau noyau.'
+    __note $RED '⚠' 'Redémarrage nécessaire' 'Le noyau a été mis à jour : redémarre pour l’utiliser.' \
+        '' 'Une fois redémarré, lance : tpm-check' \
+        '(le TPM peut être revenu sur le nouveau noyau ; avant le redémarrage, le test ne voit rien)'
+    __notify normal 'Mise à jour terminée. Redémarre, puis lance tpm-check.'
 else
     __notify low 'Mise à jour terminée.'
 end

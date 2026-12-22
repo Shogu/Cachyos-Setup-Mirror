@@ -39,14 +39,33 @@ function tpm-check --description "Vérifie que le TPM reste désactivé après u
         return 1
     end
 
+    # 4bis. Ménage : on garde les noms du noyau en cours + ceux des 2 entrées précédentes
+    #       (noyau de secours / instantané Snapper), le reste est retiré.
+    set -l autres
+    for n in $liste
+        contains -- $n $actuels; or set -a autres $n
+    end
+    set -l retires
+    if test (count $autres) -gt 2
+        set retires $autres[1..-3]
+        set autres $autres[-2..-1]
+    end
+    set liste $autres $actuels
+
     set -l nouvelle "initcall_blacklist="(string join , $liste)
     echo
     set_color --bold; echo "Noms à ajouter :"; set_color normal
     for n in $ajouts
         set_color green; echo "  + $n"; set_color normal
     end
+    if test (count $retires) -gt 0
+        set_color --bold; echo "Anciens noms retirés :"; set_color normal
+        for n in $retires
+            set_color yellow; echo "  - $n"; set_color normal
+        end
+    end
     echo
-    echo "Déjà présents : "(math (count $liste) - (count $ajouts))" nom(s), conservés."
+    echo "Total après modification : "(count $liste)" nom(s)."
     echo
 
     read -l -P "Modifier $conf (une sauvegarde sera faite) ? [o/N] " rep
