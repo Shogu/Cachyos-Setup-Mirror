@@ -33,6 +33,7 @@
 - `papers` : visionneuse de documents (PDF) GNOME.
 - `xournal++` : prise de notes et annotation de PDF.
 - `gnome-calendar` : agenda GNOME.
+- **Calculette** : calculatrice simple GNOME en C (GTK4/libadwaita), remplace `gnome-calculator`. Voir [11.42 — Calculette](11-applications-vibe-coded.md#1142--calculette--calculatrice-simple-gnome) ; paquet local fourni dans [son dossier](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/01-Multimedia/Calculette/).
 - **[Mail (`mail-postcard`)](#1014--messagerie--mail)** : client compilé avec Claude depuis Postcard, avec recherche, aperçu des pièces jointes à droite, vue à trois volets, sélection multiple, clic droit, purge des copies locales à la fermeture, contraste entre panneaux et francisation complète.
 - **Alexandrie** : visionneuse de Wikipédia en français pour préparer des cours, avec panier d'extraits et export de fiches PDF. Voir [11.30 — Alexandrie](11-applications-vibe-coded.md#1130--alexandrie) ; le paquet sera ajouté manuellement dans [son dossier](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/02-Bureautique-et-redaction/Alexandrie/).
 - **Grimoire** : installer [l’éditeur Markdown maison](11-applications-vibe-coded.md#113--grimoire). Ses dossiers épinglés peuvent aussi alimenter les notes du menu de l’horloge grâce à [Topbar](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Topbar/).
@@ -41,11 +42,11 @@
 
 **Polaroid** remplace la visionneuse GNOME **Loupe**. C’est un fork de Loupe en Rust, GTK4 et libadwaita, avec un éditeur intégré pour annoter les captures d’écran.
 
-Désinstaller l’ancien paquet puis installer le paquet local (à ajouter manuellement au dépôt) :
+Désinstaller l'ancien paquet puis installer le paquet local fourni au dépôt :
 
 ```fish
 sudo pacman -Rns loupe
-sudo pacman -U "Ressources/Applis vibe codées en Libadwaita/01-Multimedia/Polaroid/polaroid-51.5.0-1-x86_64.pkg.tar.zst"
+sudo pacman -U "Ressources/Applis vibe codées en Libadwaita/01-Multimedia/Polaroid/polaroid-51.5.3-1-x86_64.pkg.tar.zst"
 ```
 
 La visionneuse conserve les fonctions habituelles de Loupe (zoom, navigation dans un dossier, propriétés, impression) et ajoute flèches, formes, dessin libre, texte, recadrage, rotation, retournement et annulation/rétablissement. En cliquant sur la notification d’une capture GNOME, celle-ci s’ouvre dans Polaroid. **Remplacer** écrase le fichier avec la version annotée, copie l’image dans le presse-papiers et conserve l’original sept jours dans `~/.cache/polaroid/originals/`.

@@ -52,9 +52,10 @@ Carrousel utilise l'interface web officielle dans une vue WebKitGTK et l'habille
 - La dernière liste lue est mémorisée : la barre latérale est complète dès le lancement suivant.
 - **Recherche** dans la barre d'en-tête, qui lance la recherche intelligente de Google Photos (sujets, lieux, dates, texte dans les images).
 - **Session persistante** : on reste connecté d'un lancement à l'autre. « Se déconnecter… » efface cookies et données du site, après confirmation.
-- **Barre de sélection native pour Google** : quand des photos sont sélectionnées sur Google Photos, la barre de sélection de Google est masquée et remplacée en bas par une barre Adwaita (barre du bas d'`Adw.ToolbarView`) : nombre de photos, Télécharger les originaux dans Images (un fichier par photo, sans archive .zip ; un seul message à la fin), puis les actions de Google (Partager, Ajouter à…, Supprimer, Plus d'options…). « Commander » et l'impression sont écartés.
+- **Barre de sélection native pour Google** : quand des photos sont sélectionnées sur Google Photos, la barre de sélection de Google est masquée et remplacée en bas par une barre Adwaita (barre du bas d'`Adw.ToolbarView`) : nombre de photos, Télécharger dans Images, puis les actions de Google (Partager, Ajouter à…, Supprimer, Plus d'options…). « Commander » et l'impression sont écartés.
+- **Export fiable des sélections (photos et vidéos)** : « Télécharger » déclenche l'export de Google lui-même (bouton ou entrée du menu ⋮), qui seul connaît la sélection complète, vidéos et dossier verrouillé compris. L'archive .zip reçue est extraite automatiquement dans un sous-dossier daté d'Images (« Export Google Photos AAAA-MM-JJ HHhMM »), les fichiers techniques .json sont écartés, dates des fichiers conservées, puis l'archive est supprimée. Une archive `Photos-….zip` téléchargée depuis Google Photos est traitée de la même façon. Le dossier d'export apparaît aussitôt dans Images ; il peut être masqué dans les préférences.
 - **Clic droit sur la page** : « Modifier une copie dans Polaroid », « Télécharger l'original dans Images » sur une image, « Ouvrir le lien dans le navigateur » sur un lien ; les entrées « Ouvrir dans une nouvelle fenêtre » et les téléchargements bruts de WebKit sont retirés.
-- **Barre d'outils native sur une photo ouverte en grand** : la barre d'outils de Google est remplacée en bas par une barre Adwaita : Modifier une copie dans Polaroid, Télécharger l'original dans Images, puis les actions de Google (Partager, Zoom, Infos, Favori, Supprimer). L'étoile Favori est pleine ou vide selon l'état réel de la photo. Les boutons généraux de Google (Aide, Applications, Compte, Autres options, Créer), « Plus d'options » et « Modifier » n'y figurent pas : l'éditeur de Google Photos ne fonctionne pas dans WebKitGTK (« Problème lors de l'édition de la photo »), Polaroid le remplace. Le bouton Retour de Google reste en place.
+- **Barre d'outils native sur une photo ouverte en grand** : la barre d'outils de Google est remplacée en bas par une barre Adwaita : Modifier une copie dans Polaroid, Télécharger dans Images (via le bouton de Google, vidéos comprises), puis les actions de Google (Partager, Zoom, Infos, Favori, Supprimer). L'étoile Favori est pleine ou vide selon l'état réel de la photo. Les boutons généraux de Google (Aide, Applications, Compte, Autres options, Créer), « Plus d'options » et « Modifier » n'y figurent pas : l'éditeur de Google Photos ne fonctionne pas dans WebKitGTK (« Problème lors de l'édition de la photo »), Polaroid le remplace. Le bouton Retour de Google reste en place.
 - **Modifier une photo Google dans Polaroid** : quand une photo est ouverte, le bouton Polaroid (<kbd>Ctrl</kbd>+<kbd>E</kbd>) télécharge son original dans un dossier temporaire (`$XDG_RUNTIME_DIR/carrousel-polaroid`, vidé à la fermeture de session) et l'ouvre dans Polaroid. Rien n'arrive dans Images : pour garder la retouche, déplacer le fichier (bouton « Afficher » du message) ou le glisser sur Google Photos.
 - **Téléchargements** vers `~/Images`, sans jamais écraser un fichier existant (`photo (2).jpg`…), avec un message et un bouton « Ouvrir » à la fin.
 - **Envoi de photos** par glisser-déposer sur la fenêtre, ou par le bouton « Importer » de Google Photos, qui ouvre le sélecteur de fichiers GNOME.
@@ -90,7 +91,7 @@ Carrousel utilise l'interface web officielle dans une vue WebKitGTK et l'habille
 ### Paquet précompilé
 
 ```sh
-sudo pacman -U carrousel-1.9.2-1-any.pkg.tar.zst
+sudo pacman -U carrousel-2.0.0-1-any.pkg.tar.zst
 ```
 
 ### Depuis les sources
@@ -188,7 +189,7 @@ Vérifier qu'elle n'est pas dans un dossier caché, un dépôt Git ou un dossier
 L'éditeur intégré de Google Photos repose sur des fonctions graphiques du navigateur que WebKitGTK ne fournit pas comme Google l'attend ; il échoue dans Carrousel. Utiliser le bouton Polaroid, qui ouvre une copie de l'original.
 
 **Le bouton Télécharger ne fait rien**
-Sur une photo ouverte, Carrousel cherche l'original de l'image affichée ; à défaut, il clique sur le bouton Télécharger de Google. Sur une sélection, il repère les photos cochées dans la grille ; à défaut, il se rabat sur le téléchargement de Google (archive .zip). Si rien ne démarre au bout de quelques secondes, un message le signale : réessayer quand la page a fini de charger.
+Carrousel déclenche le téléchargement de Google (bouton, sinon entrée « Télécharger » du menu ⋮). Pour une grosse sélection, Google prépare d'abord l'archive, ce qui peut prendre du temps ; un message prévient si rien n'est arrivé au bout de deux minutes. Réessayer quand la page a fini de charger.
 
 **Un téléchargement n'apparaît pas**
 Vérifier le dossier `~/Images` et l'existence du répertoire XDG des images (`xdg-user-dir PICTURES`).
@@ -214,8 +215,7 @@ carrousel/
         ├── google_bridge.js      lecture du menu et des boutons de Google, masquage
         ├── accounts_bridge.js    saisie automatique du mot de passe sur accounts.google.com
         ├── secrets.py            mot de passe dans le trousseau GNOME (libsecret)
-        ├── original_photo.js     adresse de l'original de la photo Google affichée
-        ├── selected_originals.js adresses des originaux des photos Google sélectionnées
+        ├── original_photo.js     adresse de l'original de la photo affichée (dernier recours)
         ├── library.py            recherche des photos locales, index, filtres, déplacements
         ├── thumbnails.py         miniatures (cache freedesktop, Pillow)
         ├── localview.py          grille des photos locales, sélection, glisser-déposer
@@ -245,6 +245,7 @@ Le magasin rond d'un projecteur de diapositives, dont une diapo sortie montre un
 
 ## Historique
 
+- **2.0.0** : export fiable : téléchargement confié à Google (sélection complète, vidéos, dossier verrouillé), archive extraite automatiquement dans un dossier daté d'Images ; photo ouverte téléchargée via le bouton de Google (vidéos comprises).
 - **1.9.2** : Télécharger refait : original trouvé aussi dans les images de fond, repli sur le bouton de Google ; sélection téléchargée photo par photo (plus de .zip), message unique à la fin ; alerte si rien ne démarre.
 - **1.9.1** : un seul bouton Télécharger dans les barres de la photo et de la sélection Google (celui de Google est retiré, celui de Carrousel télécharge l'original dans Images).
 - **1.9.0** : mode confidentialité (bouton et <kbd>Ctrl</kbd>+<kbd>H</kbd>) qui floute toutes les images.
@@ -266,6 +267,10 @@ Le magasin rond d'un projecteur de diapositives, dont une diapo sortie montre un
 - **1.0.2** : masquage du menu latéral de Google Photos (option), inspecteur web via `CARROUSEL_INSPECTOR=1`.
 - **1.0.1** : entrée « Dossier verrouillé » dans la barre latérale.
 - **1.0.0** : première version.
+
+## Applications personnalisées
+
+- **Calculette** (calculette-1.0-1-x86_64.pkg.tar.zst) – Remplace l'application GNOME Calculator native. Installation : `sudo pacman -U calculette-1.0-1-x86_64.pkg.tar.zst`. Pensez à désinstaller `org.gnome.Calculator` et à mettre à jour le layout GNOME (voir `Sauvegardes/sauvegarde-extensions/reglages-shell.txt`) en remplaçant `org.gnome.Calculator.desktop` par `io.gitlab.shogu.Calculette.desktop`.
 
 ## Licence
 

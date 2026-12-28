@@ -98,9 +98,9 @@ Le SVG est redessiné à la taille demandée (rendu glycin/librsvg) : l'image re
 ## Installation et mise à jour
 
 ```
-sudo pacman -U polaroid-51.5.0-1-x86_64.pkg.tar.zst
+sudo pacman -U polaroid-51.5.3-1-x86_64.pkg.tar.zst
 pkill -x polaroid   # ferme l'ancienne version restée en mémoire
-pacman -Q polaroid  # doit afficher 51.5.0-1
+pacman -Q polaroid  # doit afficher 51.5.3-1
 ```
 
-Les sources et le PKGBUILD sont dans `sources_POLAROID-51.5.0.tar.xz`.
+Les sources et le PKGBUILD sont dans `sources_POLAROID-51.5.3.tar.xz`.

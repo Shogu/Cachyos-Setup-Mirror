@@ -22,11 +22,11 @@
 
 ## Installation
 
-Ajouter manuellement le paquet compilé `polaroid-51.5.0-1-x86_64.pkg.tar.zst` dans ce dossier. Depuis la racine du dépôt, désinstaller Loupe puis installer Polaroid :
+Ajouter manuellement le paquet compilé `polaroid-51.5.3-1-x86_64.pkg.tar.zst` dans ce dossier. Depuis la racine du dépôt, désinstaller Loupe puis installer Polaroid :
 
 ```fish
 sudo pacman -Rns loupe
-sudo pacman -U "Ressources/Applis vibe codées en Libadwaita/01-Multimedia/Polaroid/polaroid-51.5.0-1-x86_64.pkg.tar.zst"
+sudo pacman -U "Ressources/Applis vibe codées en Libadwaita/01-Multimedia/Polaroid/polaroid-51.5.3-1-x86_64.pkg.tar.zst"
 ```
 
 Lancer l’application avec `polaroid`, ou depuis la grille d’applications GNOME.

@@ -10,7 +10,7 @@
 
 Les dossiers sont classés par usage principal. Les extensions GNOME Shell restent regroupées dans [Extensions GNOME](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/).
 
-- **01 — Multimédia** : Amplifaya, Carrousel, Chihiro, Decibel, Disquaire, SPECTACLE, Semitone, Polaroid.
+- **01 — Multimédia** : Amplifaya, Calculette, Carrousel, Chihiro, Decibel, Disquaire, SPECTACLE, Semitone, Polaroid.
 - **02 — Bureautique et rédaction** : Alexandrie, Casier, Grimoire, Grille, Dactylo, Maquette.
 - **03 — Fichiers et téléchargements** : Fret, Quai, Grabber, Valise.
 
@@ -24,6 +24,7 @@ Les personnalisations propres à Nautilus sont désormais regroupées dans [Ress
 - [11.7 — Decibel](#117--decibel)
 - [11.32 — Polaroid](#1132--polaroid)
 - [11.40 — Carrousel — Google Photos dans une fenêtre GNOME](#1140--carrousel--google-photos-dans-une-fenêtre-gnome)
+- [11.42 — Calculette — calculatrice simple GNOME](#1142--calculette--calculatrice-simple-gnome)
 - [11.27 — Disquaire](#1127--disquaire)
 - [11.29 — Semitone](#1129--semitone)
 - [11.35 — Chihiro](#1135--chihiro)
@@ -248,11 +249,11 @@ Fonctions principales :
 
 #### Installation et remplacement de Loupe
 
-Le paquet Arch compilé sera ajouté manuellement dans [le dossier Polaroid](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/01-Multimedia/Polaroid/). Désinstaller d’abord Loupe, puis installer le paquet local depuis ce dossier :
+Le paquet Arch compilé est fourni dans [le dossier Polaroid](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/01-Multimedia/Polaroid/), avec les sources `sources_POLAROID-51.5.3.tar.xz`. Désinstaller d'abord Loupe, puis installer le paquet local depuis ce dossier :
 
 ```fish
 sudo pacman -Rns loupe
-sudo pacman -U ./polaroid-51.5.0-1-x86_64.pkg.tar.zst
+sudo pacman -U ./polaroid-51.5.3-1-x86_64.pkg.tar.zst
 ```
 
 Lancer ensuite Polaroid depuis la grille d’applications GNOME ou avec `polaroid`.
@@ -263,7 +264,7 @@ Licence : **GPL-3.0-or-later**, comme Loupe.
 
 ### 11.40 — Carrousel — Google Photos dans une fenêtre GNOME
 
-**Carrousel 1.9.2** enveloppe [Google Photos](https://photos.google.com) dans une véritable fenêtre GTK4/libadwaita, avec WebKitGTK, et y ajoute une bibliothèque des photos locales du disque. Il conserve l'interface et les fonctions du service web officiel tout en apportant une barre latérale et une intégration GNOME natives. Projet personnel, non affilié à Google.
+**Carrousel 2.0.0** enveloppe [Google Photos](https://photos.google.com) dans une véritable fenêtre GTK4/libadwaita, avec WebKitGTK, et y ajoute une bibliothèque des photos locales du disque. Il conserve l'interface et les fonctions du service web officiel tout en apportant une barre latérale et une intégration GNOME natives. La version 2.0.0 fiabilise l’export : téléchargement confié à Google (sélection complète, vidéos, dossier verrouillé), archive extraite automatiquement dans un dossier daté d’Images, photo ouverte téléchargée via le bouton de Google (vidéos comprises). Projet personnel, non affilié à Google.
 
 La Library API Google Photos ne donnant plus accès à l'ensemble de la photothèque des utilisateurs depuis le 31 mars 2025, Carrousel utilise le site officiel plutôt qu'un client natif indépendant.
 
@@ -287,15 +288,33 @@ La Library API Google Photos ne donnant plus accès à l'ensemble de la phototh�
 
 #### Installation
 
-Le paquet Arch précompilé `carrousel-1.9.2-1-any.pkg.tar.zst` est fourni dans [le dossier Carrousel](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/01-Multimedia/Carrousel/). Depuis la racine du dépôt :
+Le paquet Arch précompilé `carrousel-2.0.0-1-any.pkg.tar.zst` est fourni dans [le dossier Carrousel](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/01-Multimedia/Carrousel/). Depuis la racine du dépôt :
 
 ```fish
-sudo pacman -U "Ressources/Applis vibe codées en Libadwaita/01-Multimedia/Carrousel/carrousel-1.9.2-1-any.pkg.tar.zst"
+sudo pacman -U "Ressources/Applis vibe codées en Libadwaita/01-Multimedia/Carrousel/carrousel-2.0.0-1-any.pkg.tar.zst"
 ```
 
 Dépendances principales : `python`, `python-gobject`, `gtk4`, `libadwaita` (≥ 1.5) et `webkitgtk-6.0`. Le paquet configure le schéma GSettings et les caches d'icônes et de menus à l'installation.
 
 Le [README de Carrousel](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/01-Multimedia/Carrousel/README.md) détaille les raccourcis, réglages, fichiers de session, dépannage et reconstruction depuis les sources.
+
+---
+
+### 11.42 — Calculette — calculatrice simple GNOME
+
+**Calculette 1.0** est une calculatrice simple pour GNOME écrite en C, avec GTK4 et libadwaita : addition, soustraction, multiplication, division et pourcentage.
+
+Elle **remplace l'application native `gnome-calculator`**. Si celle-ci est installée, la désinstaller :
+
+```fish
+sudo pacman -Rns gnome-calculator
+```
+
+Le paquet `calculette-1.0-1-x86_64.pkg.tar.zst` et les sources `Calculette-sources.zip` sont fournis dans [le dossier Calculette](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/01-Multimedia/Calculette/). Depuis ce dossier :
+
+```fish
+sudo pacman -U ./calculette-1.0-1-x86_64.pkg.tar.zst
+```
 
 ---
 

@@ -4,6 +4,20 @@ Ce dossier accueille le paquet Arch compilé **nautilus-tools-ogu**. Déposer ic
 
 L'extension, native (une bibliothèque `libnautilus-tools-ogu.so`), ajoute les actions suivantes à Nautilus.
 
+Version fournie : **0.11.2** (paquet `nautilus-tools-ogu-0.11.2-1-x86_64.pkg.tar.zst`, sources `nautilus-tools-ogu-0.11.2-sources.tar.gz`).
+
+### Page « Outils » des Préférences (0.11.0)
+
+Une page **Outils** apparaît dans les Préférences de Nautilus (`Ctrl+,`), avec un interrupteur par fonction (tout est activé par défaut) :
+
+- **Terminal intégré** : terminal sous les fichiers, suivi du dossier du terminal, profil Ptyxis et raccourcis clavier.
+- **Navigation** : vue scindée, dossiers récents et fréquents, icônes des favoris.
+- **Recherche** : filtres en tuiles, bouton des filtres dans la barre de chemin, bouton « Informations de recherche » masqué.
+- **Menu contextuel** : Ptyxis, OpenCode, administrateur, copier le chemin, déplacer/copier vers l'autre panneau, retrait de « Courriel » et « Extraire ici ».
+- **Propriétés** : onglet « Paquet ».
+
+L'effet est immédiat (boutons masqués, terminal ou vue scindée refermés), sauf pour les filtres en tuiles qui s'appliquent aux nouveaux onglets et fenêtres. L'ancienne fenêtre « Préférences du terminal » est remplacée : son entrée dans le menu du terminal ouvre cette page.
+
 ### Actions de terminal et de fichiers
 
 - **Ouvrir dans un terminal** : lance Ptyxis dans le dossier affiché ou sélectionné.
