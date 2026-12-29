@@ -157,6 +157,16 @@ pacman -Qoq /usr/lib/python3.13
 
 Tout paquet retourné mérite une vérification et, si nécessaire, une reconstruction.
 
+**Cache Python des applis maison.** Sur une installation neuve, rediriger les caches `.pyc` vers un dossier utilisateur avant d'installer les applis Python :
+
+```fish
+mkdir -p ~/.config/environment.d
+echo 'PYTHONPYCACHEPREFIX=${HOME}/.cache/python' > ~/.config/environment.d/python.conf
+```
+
+Vérifier dans fish : `echo $PYTHONPYCACHEPREFIX` doit afficher `/home/ogu/.cache/python` (effectif après reconnexion).
+
+
 ### 14.4.4 — Les applications compilées en C
 
 Python ne concerne pas les applications compilées en C, comme Notepad. Elles dépendent des bibliothèques système. Si une bibliothèque partagée change d'ABI, le lancement peut échouer avec un message tel que :

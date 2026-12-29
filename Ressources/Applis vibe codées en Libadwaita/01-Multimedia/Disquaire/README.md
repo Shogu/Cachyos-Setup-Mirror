@@ -29,16 +29,27 @@ ne garde que l'année (« 2014-03-01 » devient « 2014 »).
 
 ## Installation
 
+### Prérequis Python — cache des fichiers compilés
+
+Avant d'installer une application Python, rediriger les caches `.pyc` de Python vers `~/.cache/python` :
+
+```fish
+mkdir -p ~/.config/environment.d
+echo 'PYTHONPYCACHEPREFIX=${HOME}/.cache/python' > ~/.config/environment.d/python.conf
+```
+
+Vérifier dans fish : `echo $PYTHONPYCACHEPREFIX` doit afficher `/home/ogu/.cache/python` (effectif après reconnexion de session).
+
 Paquet prêt :
 
 ```sh
-sudo pacman -U disquaire-1.7.5-1-any.pkg.tar.zst
+sudo pacman -U disquaire-1.7.6-1-any.pkg.tar.zst
 ```
 
 Ou depuis les sources :
 
 ```sh
-cd disquaire-1.7.5
+cd disquaire-1.7.6
 makepkg -si
 ```
 

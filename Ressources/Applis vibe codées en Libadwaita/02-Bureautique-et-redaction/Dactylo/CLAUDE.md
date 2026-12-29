@@ -4,10 +4,10 @@ Traitement de texte GNOME en Rust, GTK4/libadwaita, basé sur `letters-core` de 
 
 ## État du dossier
 
-- Paquet livré : `dactylo-0.21.1-1-x86_64.pkg.tar.zst` (`pkgname=dactylo`, `provides`/`replaces` = `samizdat`). App id `io.gitlab.shogu.Dactylo`, commande `dactylo`, URL https://gitlab.com/shogu/dactylo. Polices Luciole et OpenDyslexic embarquées dans `usr/share/fonts/dactylo/`.
-- Sources jointes : `dactylo-0.21.1-sources.tar.gz` (workspace Cargo : `crates/suite-common-core`, `crates/letters-core`, `app`).
+- Paquet livré : `dactylo-0.21.3-1-x86_64.pkg.tar.zst` (`pkgname=dactylo`, `provides`/`replaces` = `samizdat`). App id `io.gitlab.shogu.Dactylo`, commande `dactylo`, URL https://gitlab.com/shogu/dactylo. Polices Luciole et OpenDyslexic embarquées dans `usr/share/fonts/dactylo/`.
+- Sources jointes : `dactylo-0.21.3-sources.tar.gz` (workspace Cargo : `crates/suite-common-core`, `crates/letters-core`, `app`).
 - `Modeles/` : modèles de cours DOCX (archive `.tar.xz`) + leur README.
-- README et `docs/11` §11.24 alignés sur le paquet 0.21.1. Les nouveautés 0.11.1 → 0.21.1 ne sont **pas** détaillées (le metainfo ne liste que des dates) : les documenter seulement à partir des sources, sans rien inventer. Le `README.md` interne de l'archive de sources s'intitule encore « Samizdat ».
+- README et `docs/11` §11.24 alignés sur le paquet 0.21.3. Les nouveautés 0.21.2–0.21.3 sont documentées dans le README : puces personnalisées, taille des lignes vides, retrait/centrage des tableaux DOCX et fins de section continues. Le `README.md` interne de l'archive de sources s'intitule encore « Samizdat ».
 - Modèles : `~/.local/share/dactylo/modeles` (`app/src/store.rs`, `DIR = "dactylo"`).
 
 ## Architecture et compilation

@@ -13,7 +13,7 @@
 - [10.2 Puls et LeLivreScolaire](#102--puls-et-lelivrescolaire)
 - [10.3 Dropbox](#103--dropbox)
 - [10.4 Téléchargement : Grabber et Fragments](#104--téléchargement--grabber-et-fragments)
-- [10.5 Showtime](#105--showtime)
+- [10.5 Showtime-ogu](#105--showtime-ogu)
 - [10.6 Applications Vibe Coded](#106--applications-vibe-coded)
 - [10.7 Claude Code](#107--claude-code)
 - [10.8 OpenCode](#108--opencode)
@@ -21,12 +21,22 @@
 
 ## 10.1 — Logiciels à installer
 
+### Prérequis Python — cache des fichiers compilés
+
+Avant d'installer une application Python, rediriger les caches `.pyc` de Python vers `~/.cache/python` :
+
+```fish
+mkdir -p ~/.config/environment.d
+echo 'PYTHONPYCACHEPREFIX=${HOME}/.cache/python' > ~/.config/environment.d/python.conf
+```
+
+Vérifier dans fish : `echo $PYTHONPYCACHEPREFIX` doit afficher `/home/ogu/.cache/python` (effectif après reconnexion de session).
 
 ### Bureautique
 
 - **Maquette** : éditeur et outil de mise en page PDF GTK4/libadwaita pour assembler, réordonner, recadrer, annoter par ajout de texte et préparer des brochures ou livrets. Voir [11.34 — Maquette](11-applications-vibe-coded.md#1134--maquette) ; paquet local dans [son dossier](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/02-Bureautique-et-redaction/Maquette/).
 
-- **Dactylo** : installer [le traitement de texte GTK4/libadwaita](11-applications-vibe-coded.md#1124--dactylo), désormais documenté en version 0.11.0, avec aperçu paginé en direct, OCR français pour images/PDF scannés, règle graduée et export PDF. Le dossier contient encore l’ancien paquet Samizdat, qui doit être reconstruit avant toute distribution sous le nom Dactylo ; voir [l’état du paquet](11-applications-vibe-coded.md#1124--dactylo).
+- **Dactylo** : installer [le traitement de texte GTK4/libadwaita](11-applications-vibe-coded.md#1124--dactylo), en version 0.21.3 : aperçu paginé en direct, OCR français pour images/PDF scannés, règle graduée, export PDF et prise en charge des puces personnalisées et des tableaux DOCX. Voir [11.24 — Dactylo](11-applications-vibe-coded.md#1124--dactylo).
 
 - **Grille** : [visionneuse simple de fichiers tableurs, codée avec Claude](11-applications-vibe-coded.md#1123--grille).
 
@@ -46,10 +56,10 @@ Désinstaller l'ancien paquet puis installer le paquet local fourni au dépôt :
 
 ```fish
 sudo pacman -Rns loupe
-sudo pacman -U "Ressources/Applis vibe codées en Libadwaita/01-Multimedia/Polaroid/polaroid-51.5.3-1-x86_64.pkg.tar.zst"
+sudo pacman -U "Ressources/Applis vibe codées en Libadwaita/01-Multimedia/Polaroid/polaroid-51.6.0-1-x86_64.pkg.tar.zst"
 ```
 
-La visionneuse conserve les fonctions habituelles de Loupe (zoom, navigation dans un dossier, propriétés, impression) et ajoute flèches, formes, dessin libre, texte, recadrage, rotation, retournement et annulation/rétablissement. En cliquant sur la notification d’une capture GNOME, celle-ci s’ouvre dans Polaroid. **Remplacer** écrase le fichier avec la version annotée, copie l’image dans le presse-papiers et conserve l’original sept jours dans `~/.cache/polaroid/originals/`.
+La visionneuse conserve les fonctions habituelles de Loupe (zoom, navigation dans un dossier, propriétés, impression) et ajoute flèches, formes, dessin libre, texte, recadrage, rotation, retournement et annulation/rétablissement. En cliquant sur la notification d’une capture GNOME, celle-ci s’ouvre dans Polaroid. **Remplacer** écrase le fichier avec la version annotée, copie l’image dans le presse-papiers et conserve l’original **72 heures** dans `~/.cache/polaroid/originals/`. La version **51.6.0** ajoute **Copier le texte de l’image** (`Ctrl+Maj+C`, Tesseract français/anglais).
 
 Voir [11.32 — Polaroid](11-applications-vibe-coded.md#1132--polaroid) pour les fonctions complémentaires.
 
@@ -70,7 +80,7 @@ Voir [11.32 — Polaroid](11-applications-vibe-coded.md#1132--polaroid) pour les
 - **Semitone** : lecteur musical GTK4/libadwaita, fork de Gapless, compilé avec Claude. Il remplace `gapless` ; le paquet `semitone-1.5.1-12` est fourni dans [son dossier](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/01-Multimedia/Semitone/). Voir [11.29 — Semitone](11-applications-vibe-coded.md#1129--semitone). La version mise à jour expose le chemin du fichier local, l’identifiant du morceau, les changements d’état de l’aléatoire et le titre suivant pour enrichir l’intégration MPRIS. Pour intégrer Semitone et les autres lecteurs MPRIS au menu de l’horloge et afficher l’icône animée dans la barre supérieure, voir [Topbar](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Topbar/).
 - **Decibel** : installer [le fork maison du lecteur audio GNOME](11-applications-vibe-coded.md#117--decibel), fourni dans le dépôt.
 - **Disquaire** : installer [l’éditeur de tags MP3/FLAC](11-applications-vibe-coded.md#1128--disquaire), qui ne conserve que les sept champs retenus.
-- [**Showtime**](https://apps.gnome.org/Showtime/) (`showtime`) : lecteur vidéo GNOME GTK4/libadwaita.
+- [**Showtime-ogu**](#105--showtime-ogu) (`showtime-ogu`) : lecteur vidéo GNOME réécrit en C, paquet local qui remplace `showtime`.
 - `gst-thumbnailers` : génération des vignettes audio/vidéo dans Nautilus.
 
 ### Système & outils
@@ -101,7 +111,7 @@ Voir [11.32 — Polaroid](11-applications-vibe-coded.md#1132--polaroid) pour les
 Commande des paquets des dépôts (les applications maison se trouvent ci-dessous) :
 
 ```
-sudo pacman -Syu powertop gst-thumbnailers profile-cleaner seahorse fragments papers nicotine+ resources xournal++ gnome-calendar duf trash-cli libgda6 inotify-tools libnotify showtime sushi
+sudo pacman -Syu powertop gst-thumbnailers profile-cleaner seahorse fragments papers nicotine+ resources xournal++ gnome-calendar duf trash-cli libgda6 inotify-tools libnotify sushi
 ```
 
 ### 10.1.1 — dconf-editor GTK4
@@ -133,9 +143,9 @@ Depuis la racine du dépôt, installer les paquets maison fournis ci-dessus :
 
 ```fish
 sudo pacman -U \
-  "Ressources/Applis vibe codées en Libadwaita/02-Bureautique-et-redaction/Grimoire/grimoire-ogu-0.3.0-11-any.pkg.tar.zst" \
+  "Ressources/Applis vibe codées en Libadwaita/02-Bureautique-et-redaction/Grimoire/grimoire-ogu-0.3.1-1-any.pkg.tar.zst" \
   "Ressources/Applis vibe codées en Libadwaita/02-Bureautique-et-redaction/Maquette/maquette-1.1.1-1-any.pkg.tar.zst" \
-  "Ressources/Applis vibe codées en Libadwaita/03-Fichiers-et-telechargements/Fret/fret-0.2.0-44-any.pkg.tar.zst" \
+  "Ressources/Applis vibe codées en Libadwaita/03-Fichiers-et-telechargements/Fret/fret-0.2.0-47-any.pkg.tar.zst" \
   "Ressources/Applis vibe codées en Libadwaita/01-Multimedia/Decibel/decibel-49.6.1-1-any.pkg.tar.zst" \
   "Ressources/Applis vibe codées en Libadwaita/05-Systeme-et-utilitaires/systemd-gui/systemd-gui-0.4.0-12-any.pkg.tar.zst" \
   "Ressources/Applis vibe codées en Libadwaita/05-Systeme-et-utilitaires/Fisherman/fisherman-0.3.1-6-any.pkg.tar.zst" \
@@ -143,7 +153,7 @@ sudo pacman -U \
   "Ressources/Applis vibe codées en Libadwaita/05-Systeme-et-utilitaires/Radar/radar-1.6.0-1-any.pkg.tar.zst" \
   "Ressources/Applis vibe codées en Libadwaita/05-Systeme-et-utilitaires/Silo/silo-ogu-2.0.0-4-any.pkg.tar.zst" \
   "Ressources/Applis vibe codées en Libadwaita/05-Systeme-et-utilitaires/Sismographe/sismographe-1.0.0-6-any.pkg.tar.zst" \
-  "Ressources/Applis vibe codées en Libadwaita/01-Multimedia/Disquaire/disquaire-1.7.5-1-any.pkg.tar.zst"
+  "Ressources/Applis vibe codées en Libadwaita/01-Multimedia/Disquaire/disquaire-1.7.6-1-any.pkg.tar.zst"
 ```
 
 Pour **Semitone**, installer séparément le paquet Arch compilé avec Claude, après l’avoir ajouté manuellement dans son dossier de ressources ; voir [les instructions d’installation](11-applications-vibe-coded.md#1129--semitone). Pour **Grabber** (AppImage), suivre ses [instructions d’installation](11-applications-vibe-coded.md). La commande Pacman ci-dessus suppose que chaque paquet a été vérifié pour cette machine.
@@ -364,87 +374,26 @@ Aligner le port d'écoute sur les [règles du pare-feu](06-network.md#61--config
 ### Nicotine
 
 Port 2234, réglage sur wlan0, réglage de l'UI.
-## 10.5 — Showtime
+## 10.5 — Showtime-ogu
 
-[**Showtime**](https://apps.gnome.org/Showtime/) est le lecteur vidéo GNOME retenu dans ce setup. Ce setup lui applique **trois correctifs locaux** (clavier, sous-titres externes, fenêtre unique), tous conservés dans `Ressources/Logiciels/Players/Showtime/` et ré-injectables après chaque mise à jour.
+**Showtime-ogu** est le lecteur vidéo GNOME retenu par défaut dans ce setup. C'est une réécriture en C de Showtime 50.1.1, sans Python, qui remplace le paquet `showtime` : même identifiant `org.gnome.Showtime`, mêmes associations de fichiers et même historique de reprise. Les anciens correctifs locaux (`patch_showtime.py`, `window.py`, `main.py`) ont été supprimés du dépôt : fenêtre unique, sous-titres automatiques `.fr.srt`/`.srt`, sauts proportionnels et mise à la corbeille sont intégrés à l'application et survivent aux mises à jour.
 
-Installation et lancement :
+Installation du paquet local fourni dans [le dossier Showtime](../Ressources/Logiciels/Players/Showtime/) (il fournit et remplace `showtime` ; `showtime` a aussi été retiré de `IgnorePkg` dans `/etc/pacman.conf`) :
 
 ```fish
-sudo pacman -Syu --needed showtime
+sudo pacman -U "Ressources/Logiciels/Players/Showtime/showtime-ogu-1.1.0-1-x86_64.pkg.tar.zst"
 showtime
 ```
 
-Contenu du dossier des correctifs :
+Fonctions principales :
 
-| Fichier | Rôle |
-| --- | --- |
-| `window.py` | Fichier `window.py` **complet corrigé** (clavier + SRT + réarm auto-play), aligné sur la version actuellement installée. |
-| `main.py` | Fichier `main.py` **complet corrigé** (fenêtre unique), aligné sur la version actuellement installée. |
-| `patch_showtime.py` | Script de **ré-injection des trois correctifs** après une mise à jour — additif, idempotent, basé sur la version neuve du paquet. |
-| `README.md` | Mode d’emploi détaillé. |
+- **Fenêtre unique** : une nouvelle vidéo remplace la précédente ; `Ctrl+N` ouvre une vraie nouvelle fenêtre.
+- **Sous-titres** : `video.fr.srt`, sinon `video.srt`, chargés automatiquement à côté de la vidéo.
+- **Suppr** : envoie la vidéo en cours à la corbeille après confirmation.
+- **Clavier** : ← / → et boutons à l'écran = 1 % de la durée (5 s minimum) ; ↓ / ↑ = 5 % (30 s minimum) ; Maj + ← / → = 10 s ; `Ctrl+↑/↓` ou `+`/`−` = volume ; Espace, F, M = pause, plein écran, muet ; `[`/`]` = vitesse.
+- **Décodage** : `gst-plugin-va` et `gst-libav` installés d'office (puce graphique, sinon processeur) ; l'installation de codecs manquants dans l'application et le journal de débogage sont retirés.
 
-### Astuce d’interface — sauts proportionnels et suppression du fichier en cours
-
-Un petit correctif local de `window.py` personnalise le clavier : recherche proportionnelle à la durée de la vidéo et suppression du fichier en cours vers la corbeille.
-
-- **← / →** : saut d’environ **1 %** de la durée (minimum 5 s).
-- **↑ / ↓** : saut d’environ **5 %** de la durée (minimum 30 s).
-- **Maj + ← / →** : saut fixe de **10 s** pour l’ajustement fin.
-- **Supr** : déplace le fichier vidéo en cours vers la **corbeille** (dialogue de confirmation, fichiers locaux uniquement, Showtime se ferme ensuite).
-- **Volume** : déplacé sur `Ctrl + ↑ / ↓` (les flèches ↑/↓ étant réutilisées pour les sauts de 5 %).
-
-Le correctif (dans `window.py`) est conservé dans le dépôt.
-
-### Astuce — chargement automatique des sous-titres externes (SRT)
-
-Par défaut Showtime n’affiche pas les fichiers `.srt` externes dans son menu (il faut « Ajouter un fichier de sous-titres… »). Un correctif local fait que, à l’ouverture d’une vidéo `video.mp4`, Showtime charge automatiquement un fichier jumeau nommé `video.fr.srt` (prioritaire) ou `video.srt`, sans aucun menu. Pratique pour des sous-titres français générés à côté des vidéos.
-
-Le correctif (dans `window.py`) branche le fichier trouvé via `self.play.props.suburi` — le même mécanisme interne que « Ajouter un fichier de sous-titres ».
-
-### Astuce — fenêtre unique (réutilisation de la fenêtre)
-
-Par défaut, double-cliquer une 2ᵉ vidéo pendant qu’une autre est ouverte **empile une nouvelle fenêtre**. Le correctif change ce comportement :
-
-- **ouvrir une nouvelle vidéo réutilise la fenêtre déjà ouverte** : la vidéo courante est remplacée dans la même fenêtre, qui **démarre directement en lecture** (comme une fenêtre neuve, y compris la reprise si une position a été mémorisée) ;
-- une seule fenêtre reste ouverte, au même endroit / même taille ;
-- l’action **« Nouvelle fenêtre »** (Ctrl+N, clic droit sur l’icône → Nouvelle fenêtre) **continue de créer une vraie nouvelle fenêtre**, volontairement.
-
-Mécanique (deux points) :
-- dans `main.py`, `do_activate()` **réutilise la fenêtre visible** (`active_window`) au lieu d’en créer toujours une nouvelle, sauf demande explicite (`_force_new_window` via l’action « Nouvelle fenêtre ») ;
-- dans `window.py`, `play_video()` **réarme le connecteur `source-setup`** (`_pipeline_connection.connect(self.pipeline)`) avant de changer l’URI : ce connecteur est one-shot dans Showtime (il actionne le démarrage automatique), donc sans ce réarm une 2ᵉ vidéo ouverte dans la même fenêtre resterait **en pause**.
-
-> Le fichier `.desktop` garde `showtime --new-window %U` : sans cette option, Showtime **abandonne** purement et simplement le fichier quand une instance tourne déjà. Avec elle, l’invocation est transférée à l’instance principale, et le correctif « fenêtre unique » fait le reste.
-
-### Ré-injection après une mise à jour de Showtime
-
-> **⚠️** Après une mise à jour, le paquet **réécrit `window.py` ET `main.py`** et efface les correctifs. Il ne faut **pas** écrire un ancien fichier entier à la place du nouveau (risque d’incompatibilité qui empêche Showtime de se lancer). Il faut réinjecter **uniquement les blocs des correctifs** sur les fichiers neufs — fait automatiquement par le script unique :
-> ```fish
-> pkexec python3 "Ressources/Logiciels/Players/Showtime/patch_showtime.py"
-> ```
-> Il part de la **version neuve du paquet** (extraite de `/var/cache/pacman/pkg/`, sinon des fichiers installés), applique des transformations **ancrées** (chaque ancrage doit apparaître une fois, sinon il s’arrête proprement sans rien écrire), est **idempotent** (relançable), sauvegarde les originaux en `*.pre-ogu.bak`, et reproduit à l’identique les fichiers corrigés de référence. Si un ancrage échoue (version trop différente), cf. `README.md` du dossier Showtime pour re-calibrer.
-
-Reinstallation from scratch (poser les fichiers complets corrigés) :
-
-```fish
-pkexec cp "Ressources/Logiciels/Players/Showtime/window.py" (pacman -Ql showtime | string match -r '\S+/widgets/window\.py$')
-pkexec cp "Ressources/Logiciels/Players/Showtime/main.py"    (pacman -Ql showtime | string match -r '\S+/main\.py$')
-```
-
-Vérifier les fichiers installés et rechercher les correctifs :
-
-```fish
-grep -n "_try_auto_subtitles"     /usr/lib/python3.14/site-packages/showtime/widgets/window.py
-grep -n "_seek_by_percent\|_delete_current_video" /usr/lib/python3.14/site-packages/showtime/widgets/window.py
-grep -n "réarm auto-play"         /usr/lib/python3.14/site-packages/showtime/widgets/window.py
-grep -n "_open_new_window"        /usr/lib/python3.14/site-packages/showtime/main.py
-```
-
-Si le chemin change avec la version de Python ou du paquet, retrouver le chemin installé avec :
-
-```fish
-pacman -Ql showtime | string match -r '\S+/widgets/window\.py$|\S+/main\.py$'
-```
+Détails : [README Showtime-ogu](../Ressources/Logiciels/Players/Showtime/README.md).
 
 ## 10.6 — Applications Vibe Coded
 

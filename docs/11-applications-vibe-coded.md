@@ -18,6 +18,17 @@ Les personnalisations propres à Nautilus sont désormais regroupées dans [Ress
 - **04 — Bureau et personnalisation** : Extension Manager, Iconostase.
 - **05 — Système et utilitaires** : dconf-editor GTK4, Fisherman, Pacto, Perceptron, Silo, Radar, Sismographe, Snapper GTK4, systemd-gui, Vidange.
 
+### Prérequis Python — cache des fichiers compilés
+
+Avant d'installer une application Python, rediriger les caches `.pyc` de Python vers `~/.cache/python` :
+
+```fish
+mkdir -p ~/.config/environment.d
+echo 'PYTHONPYCACHEPREFIX=${HOME}/.cache/python' > ~/.config/environment.d/python.conf
+```
+
+Vérifier dans fish : `echo $PYTHONPYCACHEPREFIX` doit afficher `/home/ogu/.cache/python` (effectif après reconnexion de session).
+
 ## 01 — Multimédia
 
 - [11.22 — Amplifaya — moteur headless et interface](#1122--amplifaya--moteur-headless-et-interface)
@@ -240,20 +251,21 @@ Fonctions principales :
 - **Étiquettes de texte** : déplacement à la souris et modification par double-clic.
 - **Retouches** : recadrage, rotation et retournement.
 - **Historique** : annuler avec `Ctrl+Z`, rétablir avec `Ctrl+Maj+Z`.
+- **Copier le texte de l’image** (51.6.0) : bouton dans la barre de titre ou `Ctrl+Maj+C`, Tesseract français/anglais, texte copié dans le presse-papiers avec le nombre de mots ; lignes recollées en paragraphes (code, listes et menus gardent leurs retours à la ligne).
 
 #### Flux de travail avec les captures d’écran
 
 1. Faire une capture d’écran GNOME et cliquer sur sa notification pour l’ouvrir dans Polaroid.
 2. Cliquer sur le bouton de recadrage pour ouvrir l’éditeur, puis ajouter les annotations.
-3. Cliquer sur **Remplacer** : le fichier est remplacé par l’image annotée, celle-ci est copiée dans le presse-papiers et l’original est conservé sept jours dans `~/.cache/polaroid/originals/`.
+3. Cliquer sur **Remplacer** : le fichier est remplacé par l’image annotée, celle-ci est copiée dans le presse-papiers et l’original est conservé **72 heures** dans `~/.cache/polaroid/originals/`.
 
 #### Installation et remplacement de Loupe
 
-Le paquet Arch compilé est fourni dans [le dossier Polaroid](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/01-Multimedia/Polaroid/), avec les sources `sources_POLAROID-51.5.3.tar.xz`. Désinstaller d'abord Loupe, puis installer le paquet local depuis ce dossier :
+Le paquet Arch compilé est fourni dans [le dossier Polaroid](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/01-Multimedia/Polaroid/), avec les sources `sources_POLAROID-51.6.0.tar.xz`. Désinstaller d'abord Loupe, puis installer le paquet local depuis ce dossier :
 
 ```fish
 sudo pacman -Rns loupe
-sudo pacman -U ./polaroid-51.5.3-1-x86_64.pkg.tar.zst
+sudo pacman -U ./polaroid-51.6.0-1-x86_64.pkg.tar.zst
 ```
 
 Lancer ensuite Polaroid depuis la grille d’applications GNOME ou avec `polaroid`.
@@ -344,19 +356,19 @@ Une capture de l'interface de Decibel n'a pas été fournie dans cet envoi. Elle
 
 ### 11.27 — Disquaire
 
-**Disquaire 1.7.5** est un éditeur GTK4/libadwaita de tags MP3 et FLAC pour GNOME. Il conserve sept éléments — artiste, titre, album, année, genre, pochette et paroles — plus les tags **ReplayGain**. Les autres tags sont supprimés lors du nettoyage automatique ou à l’enregistrement. La date est normalisée à l’année seule.
+**Disquaire 1.7.6** est un éditeur GTK4/libadwaita de tags MP3 et FLAC pour GNOME. Il conserve sept éléments — artiste, titre, album, année, genre, pochette et paroles — plus les tags **ReplayGain**. Les autres tags sont supprimés lors du nettoyage automatique ou à l’enregistrement. La date est normalisée à l’année seule.
 
 La version documentée propose notamment le nettoyage automatique, la normalisation des dates et pochettes, la recherche globale avec index en cache, l’édition groupée, la mise en forme artiste/titre, la réserve de pochettes par genre, la recherche de paroles LRCLIB avec traitement en lot, la recherche floue de doublons, la conversion FLAC vers MP3 320 kb/s et l’annulation des dernières opérations.
 
 Les modifications de pochette, la mise en forme et les valeurs récupérées en ligne sont enregistrées directement. Les modifications manuelles dans les champs restent en attente, signalées par un point bleu. Le nettoyage automatique peut être désactivé dans les préférences.
 
-**Installation du paquet 1.7.5** :
+**Installation du paquet 1.7.6** :
 
 ~~~fish
-sudo pacman -U "Ressources/Applis vibe codées en Libadwaita/01-Multimedia/Disquaire/disquaire-1.7.5-1-any.pkg.tar.zst"
+sudo pacman -U "Ressources/Applis vibe codées en Libadwaita/01-Multimedia/Disquaire/disquaire-1.7.6-1-any.pkg.tar.zst"
 ~~~
 
-Le dossier contient le paquet 1.7.5 (et ses sources).
+Le dossier contient le paquet 1.7.6 (et ses sources).
 
 
 
@@ -431,18 +443,18 @@ Voir le [README de SPECTACLE](../Ressources/Applis%20vibe%20codées%20en%20Libad
 
 ### 11.3 — Grimoire
 
-Éditeur Markdown local GTK4/libadwaita utilisant **GtkSourceView 5** et **WebKitGTK 6**. **Version documentée : 0.3.0.** Il permet de parcourir des dossiers de documents Markdown, d’éditer les fichiers et d’afficher leur rendu.
+Éditeur Markdown local GTK4/libadwaita utilisant **GtkSourceView 5** et **WebKitGTK 6**. **Version documentée : 0.3.1.** Il permet de parcourir des dossiers de documents Markdown, d’éditer les fichiers et d’afficher leur rendu.
 
-La version 0.3.0 ajoute les actions sur les notes (renommer, dupliquer, déplacer, afficher dans Fichiers, épingler dans le widget, créer un rendez-vous et supprimer avec annulation pendant 5 secondes), le renommage des dossiers épinglés et l’accès aux notes depuis la recherche GNOME. Les notes épinglées sont également consultables dans le menu de l’horloge GNOME avec [Topbar](11-applications-vibe-coded.md#1146--topbar) : catégories, recherche, tâches, couleurs, rendez-vous et corbeille, avec le raccourci `Super+Alt+N`. L’icône violette est fournie à toutes les tailles, dock compris.
+La version 0.3.1 charge WebKit à la demande (ouverture plus rapide en mode Code), répare l'export PDF dans toutes les langues et affiche la version du paquet dans « À propos ». La version 0.3.0 ajoute les actions sur les notes (renommer, dupliquer, déplacer, afficher dans Fichiers, épingler dans le widget, créer un rendez-vous et supprimer avec annulation pendant 5 secondes), le renommage des dossiers épinglés et l’accès aux notes depuis la recherche GNOME. Les notes épinglées sont également consultables dans le menu de l’horloge GNOME avec [Topbar](11-applications-vibe-coded.md#1146--topbar) : catégories, recherche, tâches, couleurs, rendez-vous et corbeille, avec le raccourci `Super+Alt+N`. L’icône violette est fournie à toutes les tailles, dock compris.
 
-**Paquet fourni : `grimoire-ogu-0.3.0-11-any.pkg.tar.zst`.**
+**Paquet fourni : `grimoire-ogu-0.3.1-1-any.pkg.tar.zst`** (sources : `grimoire-ogu-0.3.1-1-sources.tar.gz`).
 
 Pour le widget de notes dans le menu de l'horloge, installer également **Topbar**. Voir les README dédiés de [Grimoire](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/02-Bureautique-et-redaction/Grimoire/readme_grimoire.md) et de [Topbar](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Topbar/).
 
 ### Installation
 
 ```fish
-sudo pacman -U ./grimoire-ogu-0.3.0-11-any.pkg.tar.zst
+sudo pacman -U ./grimoire-ogu-0.3.1-1-any.pkg.tar.zst
 grimoire
 ```
 
@@ -516,7 +528,7 @@ Pour le guide complet, voir le README de Casier dans le dossier de l’applicati
 
 ### 11.24 — Dactylo
 
-**Dactylo** (paquet **0.21.1**) est un traitement de texte GNOME en Rust, GTK4/libadwaita, basé sur `letters-core` de gtk-office-suite. Il prend en charge DOCX, ODT, Markdown, texte brut, HTML et la lecture/export PDF. Les nouveautés des versions 0.11.1 à 0.21.1 ne sont pas encore détaillées ; celles documentées depuis 0.8.0 comprennent un aperçu paginé en direct, l’OCR français (images et PDF scannés), une règle graduée, des commandes de paragraphe plus compactes, la correction orthographique globale, un mode concentration amélioré et des corrections de sélection, de défilement et de copie sur clé USB.
+**Dactylo** (paquet **0.21.3**) est un traitement de texte GNOME en Rust, GTK4/libadwaita, basé sur `letters-core` de gtk-office-suite. Il prend en charge DOCX, ODT, Markdown, texte brut, HTML et la lecture/export PDF. Les nouveautés **0.21.2 et 0.21.3** conservent les puces personnalisées des documents (✓, ▪, ➢…, reprises avec Entrée), la taille des lignes vides et le retrait/centrage des tableaux dans les DOCX, et suppriment les lignes vides parasites des fins de section continues de LibreOffice. Les fonctions documentées depuis 0.8.0 comprennent un aperçu paginé en direct, l’OCR français (images et PDF scannés), une règle graduée, des commandes de paragraphe plus compactes, la correction orthographique globale, un mode concentration amélioré et des corrections de sélection, de défilement et de copie sur clé USB.
 
 ### Nouveautés 0.8.1 à 0.11.0
 
@@ -540,10 +552,10 @@ L’archive se trouve dans `Ressources/Applis vibe codées en Libadwaita/02-Bure
 
 ### Installation
 
-**Paquet fourni : `dactylo-0.21.1-1-x86_64.pkg.tar.zst`** (remplace l’ancien paquet `samizdat`), avec ses sources `dactylo-0.21.1-sources.tar.gz`. Les dépendances OCR `tesseract` et `tesseract-data-fra` sont déclarées.
+**Paquet fourni : `dactylo-0.21.3-1-x86_64.pkg.tar.zst`** (remplace l’ancien paquet `samizdat`), avec ses sources `dactylo-0.21.3-sources.tar.gz`. Les dépendances OCR `tesseract` et `tesseract-data-fra` sont déclarées.
 
 ```fish
-sudo pacman -U "Ressources/Applis vibe codées en Libadwaita/02-Bureautique-et-redaction/Dactylo/dactylo-0.21.1-1-x86_64.pkg.tar.zst"
+sudo pacman -U "Ressources/Applis vibe codées en Libadwaita/02-Bureautique-et-redaction/Dactylo/dactylo-0.21.3-1-x86_64.pkg.tar.zst"
 ```
 
 
@@ -587,14 +599,14 @@ Le guide complet `docs/GUIDE.md` est fourni avec les sources et couvre les fonct
 
 Gestionnaire de fichiers GTK4/libadwaita à deux panneaux, inspiré de Nautilus. Chaque panneau peut afficher un emplacement local ou une URI GVfs telle que FTP, SFTP ou SMB. Les transferts sont effectués directement entre les deux panneaux.
 
-**Paquet fourni : `fret-0.2.0-44-any.pkg.tar.zst`.**
+**Paquet fourni : `fret-0.2.0-47-any.pkg.tar.zst`** (sources : `fret-0.2.0-47-sources.zip`). La version 0.2.0-47 regroupe le bouton « Choisir un dossier » avec l’arborescence dans la barre de chemin et refond le panneau de transfert (badge d’état, statistiques, fichier en cours avec progression).
 
 ![Interface de Fret](../Ressources/screenshots/vibe-coded/fret.png)
 
 ### Installation
 
 ```fish
-sudo pacman -U ./fret-0.2.0-44-any.pkg.tar.zst
+sudo pacman -U ./fret-0.2.0-47-any.pkg.tar.zst
 ```
 
 
@@ -640,11 +652,11 @@ Une réservation d'adresse IP dans la box facilite les connexions répétées. L
 
 Frontend GTK4/libadwaita minimaliste pour JDownloader 2. Il permet de récupérer des liens, sélectionner les fichiers utiles, les ajouter à la file de téléchargement et suivre les téléchargements. L'AppImage embarque son propre Java et JDownloader. Une extension complémentaire pour Vivaldi envoie les URL au logiciel via le protocole `grabber://`.
 
-**AppImage fournie : `Grabber.AppImage`** (version **0.17.1**). Le runtime est le runtime officiel AppImage **type 2**, compatible **FUSE 3**. Les sources Python (package `jd_adwaita/` seul) sont dans `grabber-0.17.1-sources.zip`.
+**AppImage fournie : `Grabber.AppImage`** (version **0.18.0**). Le runtime est le runtime officiel AppImage **type 2**, compatible **FUSE 3**. Les sources Python (package `jd_adwaita/` seul) sont dans `grabber-0.18.0-sources.zip`.
 
 Depuis la **0.16.2**, Grabber lance le trieur de Téléchargements (unité user `Trieur.service`) à la fin de chaque téléchargement, JDownloader **et** yt-dlp compris (module `jd_adwaita/sorter.py`). Demande sans effet ni erreur si le trieur n'est pas installé. C'est ce déclenchement qui remplace l'ancien `Trieur.timer` retiré (voir [9.5 — Trieur](../docs/09-nautilus-workflow.md#95--trieur-automatique-de-téléchargements)).
 
-⚠️ **Renseigner le champ « Dossier après tri »** (Réglages → Téléchargements) avec **`/home/ogu/.local/share/.media-index`** : c'est là que le trieur range les vidéos. Sans cette valeur, Grabber retombe sur son défaut `~/Vidéos/.DEV` et le bouton **Lecture** / **Ouvrir le dossier** d'une vidéo déjà triée ne la retrouve plus. La **0.16.3** corrige la persistence de ce réglage (`sorted_dir` retenu au redémarrage). La **0.17.1** ajoute l'import de listes de liens `.txt` (fichier ou dossier surveillé, avec scan des `.txt` déjà présents au démarrage).
+⚠️ **Renseigner le champ « Dossier après tri »** (Réglages → Téléchargements) avec **`/home/ogu/.local/share/.media-index`** : c'est là que le trieur range les vidéos. Sans cette valeur, Grabber retombe sur son défaut `~/Vidéos/.DEV` et le bouton **Lecture** / **Ouvrir le dossier** d'une vidéo déjà triée ne la retrouve plus. La **0.16.3** corrige la persistence de ce réglage (`sorted_dir` retenu au redémarrage). La **0.17.1** ajoute l'import de listes de liens `.txt` (fichier ou dossier surveillé, avec scan des `.txt` déjà présents au démarrage). La **0.18.0** repère et regroupe les liens aux noms proches (badge « rang / total »), réorganise le pied des téléchargements (en cours/en attente, vitesse, temps restant), ajoute `Ctrl+V` au niveau fenêtre pour coller des liens et adapte l'icône d'ouverture au type de fichier (lecture pour les médias, ouverture pour les documents et archives).
 
 ![Interface de Grabber](../Ressources/screenshots/vibe-coded/grabber.png)
 
@@ -1312,7 +1324,7 @@ Extension GNOME Shell maison **50 et 51** : masque les fenêtres des applis choi
 
 Super+Q **cache** les fenêtres des applis choisies (sans les déplacer ni les minimiser) et les **verrouille** : impossible de les rappeler par le dock, Alt+Tab, la vue d'ensemble, Super+1…9 ou une notification. Il laisse ouvrir de **nouvelles fenêtres** de ces applis pour faire illusion, ouvre au premier plan les **applis de vitrine**, met en **pause** ce qui joue (lecteurs MPRIS, Vivaldi compris), **coupe les bulles** de notification et affiche une petite icône d'écran dans les Quick Settings. Un second Super+Q **restaure** tout : fenêtres, focus, notifications ; referme les applis de vitrine lancées pour l'occasion ; peut relancer la lecture (désactivé par défaut). Le mode reste actif pendant le verrouillage de l'écran.
 
-- **Applis** : applis à cacher (le bouton + liste toutes les applis, même celles absentes du menu comme Showtime) et applis de vitrine (Panoptic, Livret…).
+- **Applis** : applis à cacher (le bouton + liste toutes les applis, même celles absentes du menu comme Showtime-ogu) et applis de vitrine (Panoptic, Livret…).
 - **Comportement** : raccourci, icône, nouvelles fenêtres, pause et reprise de la lecture, bulles de notification, fermeture des applis de vitrine.
 - **Limites connues** : le point « appli ouverte » reste visible sous l'icône du dock ; déclenchée pendant que la vue d'ensemble est ouverte, son animation peut montrer les fenêtres une fraction de seconde ; les anciennes notifications restent dans le menu de l'heure.
 

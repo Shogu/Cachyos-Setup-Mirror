@@ -1,4 +1,4 @@
-# Polaroid — nouveautés 51.2 → 51.5
+# Polaroid — nouveautés 51.2 → 51.6
 
 Polaroid est un fork de Loupe (GNOME 51, Rust, GTK4/libadwaita). C'est une visionneuse d'images avec un éditeur d'annotations, pensé pour les captures d'écran.
 
@@ -95,12 +95,20 @@ Le SVG est redessiné à la taille demandée (rendu glycin/librsvg) : l'image re
 
 ---
 
+## Copier le texte de l'image (51.6)
+
+Bouton **Copier le texte** dans la barre de titre, raccourci **Ctrl+Maj+C**. Tesseract (français et anglais) lit l'image affichée en arrière-plan, le texte est copié dans le presse-papiers et un message indique le nombre de mots reconnus.
+
+Les lignes d'un texte suivi sont recollées en paragraphes, sans les coupures de mots ; le code, les listes et les menus gardent leurs retours à la ligne. Nouvelles dépendances : `tesseract`, `tesseract-data-fra`, `tesseract-data-eng`.
+
+---
+
 ## Installation et mise à jour
 
 ```
-sudo pacman -U polaroid-51.5.3-1-x86_64.pkg.tar.zst
+sudo pacman -U polaroid-51.6.0-1-x86_64.pkg.tar.zst
 pkill -x polaroid   # ferme l'ancienne version restée en mémoire
-pacman -Q polaroid  # doit afficher 51.5.3-1
+pacman -Q polaroid  # doit afficher 51.6.0-1
 ```
 
-Les sources et le PKGBUILD sont dans `sources_POLAROID-51.5.3.tar.xz`.
+Les sources et le PKGBUILD sont dans `sources_POLAROID-51.6.0.tar.xz`.

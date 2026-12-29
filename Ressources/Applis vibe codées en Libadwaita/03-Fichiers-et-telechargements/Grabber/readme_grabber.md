@@ -11,7 +11,7 @@ JDownloader 2. Elle ne cherche pas à reproduire l'interface Java ni ses
 milliers de réglages : son objectif est de trouver des liens, choisir les
 fichiers utiles, les télécharger et suivre la file.
 
-Version documentée : 0.17.1 (AppImage fournie : Grabber.AppImage ; sources Python dans grabber-0.17.1-sources.zip, package jd_adwaita seul, sans tests ni script de build).
+Version documentée : 0.18.0 (AppImage fournie : Grabber.AppImage ; sources Python dans grabber-0.18.0-sources.zip, package jd_adwaita seul, sans tests ni script de build).
 
 Ce que fait Grabber
 Interface et identité GNOME
@@ -226,6 +226,14 @@ sous-dossier de paquet JDownloader, déclenche le tri dès sa fin.
 Depuis la **0.17.1**, Grabber peut importer des URL depuis des fichiers texte :
 - action de menu **« Importer des liens depuis un fichier »** (choix d'un `.txt`) ;
 - option **« Importer les listes de liens déposées »** (Réglages → Téléchargements) : un dossier surveillé (`link_import_dir`, défaut `~/Téléchargements/Documents`) est observé ; tout `.txt` déposé/déplacé y est collecté puis supprimé s'il contenait des liens. Au démarrage (ou à l'activation), un scan unique importe aussi les `.txt` déjà présents (un seul passage différé pour le lot).
+
+### Nouveautés 0.18.0
+
+- **Noms proches repérés dans Grabber** : les liens dont les noms se ressemblent (identifiant, qualité ou « (2) » ignorés) sont rapprochés dans la liste et marqués d'un badge « rang / total » ; deux identifiants numériques différents ne sont jamais considérés comme doublons (`jd_adwaita/duplicates.py`).
+- **Pied des téléchargements réorganisé** : compte des téléchargements en cours et en attente, vitesse globale, temps restant estimé et progression, sur des lignes distinctes.
+- **Ctrl+V** au niveau de la fenêtre colle des liens du presse-papiers sans passer par le champ de saisie (sans effets sur les champs de texte focalisés).
+- **Icône d'ouverture selon le type** : triangle de lecture pour les médias, icône d'ouverture pour les documents et archives.
+- Le renifleur WebKitGTK 6.0 (facultatif), yt-dlp et JDownloader forment la chaîne de téléchargement ; voir le README des sources et ses journaux `~/.cache/jd-adwaita/webkit-*.log`.
 
 ⚠️ **Rappel de configuration — champ « Dossier après tri ».** Le trieur range les
 vidéos dans `~/.local/share/.media-index`. Le bouton Lecture et « Ouvrir le

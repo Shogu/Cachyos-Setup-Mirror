@@ -3,11 +3,11 @@ Fret  - appli perso libadwaita type Nautilus pour transfert locaux et ftp, avec 
 
 ![Interface de Fret](../../screenshots/vibe-coded/fret.png)
 
-Version du paquet actuellement fourni : `0.2.0-44`.
+Version du paquet actuellement fourni : `0.2.0-47`.
 
 Installation : 
 ```fish
-sudo pacman -U ./fret-0.2.0-44-any.pkg.tar.zst
+sudo pacman -U ./fret-0.2.0-47-any.pkg.tar.zst
 ```
 
 
@@ -15,6 +15,23 @@ Désinstallation :
 ```fish
 sudo pacman -Rns fret
 ```
+
+## Nouveautés 0.2.0-47
+
+- Barre de chemin : le bouton « Choisir un dossier » est regroupé avec le bouton d'arborescence dans un groupe lié.
+- Panneau de transfert repensé : badge d'état coloré, statistiques (progression, vitesse, transféré, fichiers), fichier en cours avec barre de progression fine ; au repos, le panneau tient sur une ligne.
+
+### Prérequis Python — cache des fichiers compilés
+
+Avant d'installer une application Python, rediriger les caches `.pyc` de Python vers `~/.cache/python` :
+
+```fish
+mkdir -p ~/.config/environment.d
+echo 'PYTHONPYCACHEPREFIX=${HOME}/.cache/python' > ~/.config/environment.d/python.conf
+```
+
+Vérifier dans fish : `echo $PYTHONPYCACHEPREFIX` doit afficher `/home/ogu/.cache/python` (effectif après reconnexion de session).
+
 
 # Fret
 
@@ -200,7 +217,7 @@ sudo pacman -S --needed base-devel
 La version actuellement produite est :
 
 ```bash
-sudo pacman -U ./fret-0.2.0-44-any.pkg.tar.zst
+sudo pacman -U ./fret-0.2.0-47-any.pkg.tar.zst
 ```
 
 Le paquet installe le programme dans `/usr/lib/fret`, le lanceur dans

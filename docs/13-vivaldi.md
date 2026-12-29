@@ -265,7 +265,11 @@ Mod Vivaldi injecté dans `window.html`, qui remplace **Rehistoria Auto Delete**
 
 - chaque URL visitée est retirée de `chrome.history` (et donc des suggestions de la barre d'adresse) ;
 - à la fermeture de l'onglet, ses URL sont retirées des sessions récemment fermées (Ctrl+Maj+T et la corbeille d'onglets ne les restaurent plus) ;
+- quand un onglet rejoint un de ces espaces (règle d'espace, déplacement), les pages qu'il a ouvertes dans la minute précédente sont aussi retirées ;
+- les adresses demandées avant une redirection (serveur ou JavaScript) sont retirées avec la page d'arrivée, et la page de résultats de recherche qui a ouvert l'onglet protégé est retirée ;
 - quand l'onglet actif est dans un de ces espaces, `U+2063` est ajouté au titre de la fenêtre — lu par `clipboard@ogu`, qui ne l'enregistre pas (voir [11.49 — Clipboard](11-applications-vibe-coded.md#1149--clipboard)).
+
+La section `[mots-clés]` du même fichier ajoute un filtre indépendant des espaces : toute page dont l'adresse ou le titre contient un de ces mots (casse ignorée, adresse décodée) est retirée de l'historique dès sa visite, quel que soit l'espace, et l'historique existant est purgé de ces pages à chaque démarrage de Vivaldi. Retirer une URL de `chrome.history` la retire aussi des suggestions de la barre d'adresse (historique, historique tapé, raccourcis de l'omnibox et recherches passées).
 
 Les cookies et les sessions de connexion ne sont pas touchés.
 
@@ -274,20 +278,20 @@ Les cookies et les sessions de connexion ne sont pas touchés.
 Le paquet Arch `vivaldi_workspace-history-filter` est déposé dans [Workspace History Filter](../Ressources/Logiciels/Vivaldi/Extensions%20Vivaldi%20vibe-coded/Workspace%20History%20Filter/README.md). L'installer puis redémarrer Vivaldi :
 
 ```fish
-sudo pacman -U ./vivaldi_workspace-history-filter-1.0-1-any.pkg.tar.zst
+sudo pacman -U ./vivaldi_workspace-history-filter-1.1-1-any.pkg.tar.zst
 ```
 
 Le hook pacman réinjecte le mod après chaque mise à jour de Vivaldi.
 
-### Changer les espaces
+### Changer les espaces et ajouter des mots-clés
 
-Modifier `/etc/vivaldi_workspace-history-filter.conf` (un nom par ligne, exactement comme dans Vivaldi), puis :
+Modifier `/etc/vivaldi_workspace-history-filter.conf` : un nom d'espace par ligne, exactement comme dans Vivaldi ; sous la ligne `[mots-clés]`, un mot-clé par ligne (les lignes commençant par `#` sont des commentaires). Ensuite :
 
 ```fish
 sudo vivaldi_workspace-history-filter-inject
 ```
 
-et redémarrer Vivaldi.
+et redémarrer Vivaldi. Au démarrage, les pages déjà dans l'historique qui contiennent un mot-clé sont effacées ; préférer des mots précis.
 
 ### Désinstallation
 

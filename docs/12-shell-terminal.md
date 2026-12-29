@@ -34,6 +34,17 @@ Rouvrir Nautilus pour retrouver les actions. Le dossier de dépôt contient un R
 
 ## 12.2 — Fish, GNOME Text Editor et Micro
 
+### Cache Python — variable d'environnement
+
+Rediriger les caches `.pyc` de Python vers `~/.cache/python`, **avant d'installer les applis Python** :
+
+```fish
+mkdir -p ~/.config/environment.d
+echo 'PYTHONPYCACHEPREFIX=${HOME}/.cache/python' > ~/.config/environment.d/python.conf
+```
+
+Vérifier dans fish : `echo $PYTHONPYCACHEPREFIX` doit afficher `/home/ogu/.cache/python` (variable chargée à la prochaine ouverture de session).
+
 ### Zoxide avec Fish
 
 Installer puis ajouter dans `~/.config/fish/config.fish` :

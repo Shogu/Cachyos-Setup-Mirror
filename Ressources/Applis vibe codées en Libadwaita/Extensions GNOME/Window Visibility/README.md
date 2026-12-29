@@ -27,7 +27,7 @@ gnome-extensions enable window-visibility@ogu
 
 ## Réglages
 
-- **Applis** : applis à cacher (le bouton + liste toutes les applis, même celles absentes du menu comme Showtime) et applis de vitrine (Panoptic, Livret…).
+- **Applis** : applis à cacher (le bouton + liste toutes les applis, même celles absentes du menu comme Showtime-ogu) et applis de vitrine (Panoptic, Livret…).
 - **Comportement** : raccourci, icône, nouvelles fenêtres, pause et reprise de la lecture, bulles de notification, fermeture des applis de vitrine.
 
 ## Limites connues

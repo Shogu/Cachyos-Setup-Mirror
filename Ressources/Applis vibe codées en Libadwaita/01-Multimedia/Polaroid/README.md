@@ -9,6 +9,7 @@
 - Les étiquettes se déplacent à la souris et se modifient par double-clic.
 - Recadrage, rotation et retournement.
 - Annuler / rétablir : `Ctrl+Z` et `Ctrl+Maj+Z`.
+- **Copier le texte de l’image** : bouton dans la barre de titre ou `Ctrl+Maj+C`, reconnaissance Tesseract (français et anglais), texte copié dans le presse-papiers avec le nombre de mots reconnu.
 
 ## Captures d’écran
 
@@ -18,20 +19,22 @@
 4. Cliquer sur **Remplacer** :
    - le fichier est remplacé par la version annotée ;
    - l’image annotée est copiée dans le presse-papiers ;
-   - l’original est conservé sept jours dans `~/.cache/polaroid/originals/`.
+   - l’original est conservé **72 heures** dans `~/.cache/polaroid/originals/`.
 
 ## Installation
 
-Ajouter manuellement le paquet compilé `polaroid-51.5.3-1-x86_64.pkg.tar.zst` dans ce dossier. Depuis la racine du dépôt, désinstaller Loupe puis installer Polaroid :
+Ajouter manuellement le paquet compilé `polaroid-51.6.0-1-x86_64.pkg.tar.zst` dans ce dossier. Depuis la racine du dépôt, désinstaller Loupe puis installer Polaroid :
 
 ```fish
 sudo pacman -Rns loupe
-sudo pacman -U "Ressources/Applis vibe codées en Libadwaita/01-Multimedia/Polaroid/polaroid-51.5.3-1-x86_64.pkg.tar.zst"
+sudo pacman -U "Ressources/Applis vibe codées en Libadwaita/01-Multimedia/Polaroid/polaroid-51.6.0-1-x86_64.pkg.tar.zst"
 ```
 
 Lancer l’application avec `polaroid`, ou depuis la grille d’applications GNOME.
 
-Les nouveautés apportées par les versions **51.2 → 51.5** (nouveaux outils d'annotation, préférences, export SVG → PNG…) sont détaillées dans [READMEpolaroid.md](READMEpolaroid.md).
+Le paquet déclare `tesseract`, `tesseract-data-fra` et `tesseract-data-eng` pour la reconnaissance de texte.
+
+Les nouveautés apportées par les versions **51.2 → 51.6** (nouveaux outils d'annotation, préférences, export SVG → PNG…) sont détaillées dans [READMEpolaroid.md](READMEpolaroid.md).
 
 ## Licence
 

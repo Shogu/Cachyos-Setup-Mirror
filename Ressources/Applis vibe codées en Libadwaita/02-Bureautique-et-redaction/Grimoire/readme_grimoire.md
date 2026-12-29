@@ -1,12 +1,12 @@
-# Grimoire 0.3.0
+# Grimoire 0.3.1
 
 Éditeur Markdown local, Python / GTK 4 / libadwaita / GtkSourceView 5 / WebKitGTK 6.
 
 ## Version fournie
 
-Le paquet actuellement fourni dans le dépôt est `grimoire-ogu-0.3.0-11-any.pkg.tar.zst`. Les mentions 0.1.x et 0.2.x plus bas correspondent à l’historique des évolutions et ne désignent pas le paquet actuel.
+Le paquet actuellement fourni dans le dépôt est `grimoire-ogu-0.3.1-1-any.pkg.tar.zst`. Les mentions 0.1.x et 0.2.x plus bas correspondent à l’historique des évolutions et ne désignent pas le paquet actuel.
 
-Le dépôt documente **Grimoire 0.3.0**, fourni sous forme du paquet `grimoire-ogu-0.3.0-11-any.pkg.tar.zst`. Les mentions 0.1.x et 0.2.x plus bas correspondent à l'historique des évolutions et ne désignent pas le paquet actuel. La révision `-11` poursuit la lignée de `-4`, elle-même issue de la révision `-3` de `~/Projets` (celle installée sur la machine au 4 novembre) à laquelle furent ajoutées les fonctions détaillées ci-dessous ; le `-1` du dépôt gitlab était antérieur à `-3` et ne doit pas être réinstallé.
+Le dépôt documente **Grimoire 0.3.1**, fourni sous forme du paquet `grimoire-ogu-0.3.1-1-any.pkg.tar.zst` avec ses sources `grimoire-ogu-0.3.1-1-sources.tar.gz`. Les mentions 0.1.x et 0.2.x plus bas correspondent à l'historique des évolutions et ne désignent pas le paquet actuel. La révision `0.3.1-1` poursuit la lignée de `0.3.0-11`, elle-même issue de la révision `-3` de `~/Projets`.
 
 ### Version 0.3.0
 
@@ -27,13 +27,25 @@ Le dépôt documente **Grimoire 0.3.0**, fourni sous forme du paquet `grimoire-o
 - **Titre et nom de fichier synchronisés** : renommer une note met à jour son premier titre `# H1` quand ce titre correspond exactement à l'ancien nom de fichier (un titre écrit à la main, différent du nom, n'est jamais écrasé). Un bloc de code en tout début de fichier protège le premier `#` d'une réécriture, de même qu'un titre de niveau 2 ou plus.
 - Grimoire ne plafonne pas les noms saisis au renommage ; la limite de 80 caractères est appliquée à la création de note, côté widget (voir son README).
 
+
+### Prérequis Python — cache des fichiers compilés
+
+Avant d'installer une application Python, rediriger les caches `.pyc` de Python vers `~/.cache/python` :
+
+```fish
+mkdir -p ~/.config/environment.d
+echo 'PYTHONPYCACHEPREFIX=${HOME}/.cache/python' > ~/.config/environment.d/python.conf
+```
+
+Vérifier dans fish : `echo $PYTHONPYCACHEPREFIX` doit afficher `/home/ogu/.cache/python` (effectif après reconnexion de session).
+
 ## Installer sur Arch ou CachyOS
 
 Téléchargez le paquet dans Téléchargements puis exécutez :
 
 ```fish
 cd ~/Téléchargements
-sudo pacman -U ./grimoire-ogu-0.3.0-11-any.pkg.tar.zst
+sudo pacman -U ./grimoire-ogu-0.3.1-1-any.pkg.tar.zst
 grimoire
 ```
 
@@ -47,6 +59,13 @@ Pacman installe les dépendances des dépôts si elles sont absentes. Pas de com
 - **Renommer un dossier épinglé** : utiliser le crayon dans le sélecteur de dossiers. Les onglets ouverts, les dossiers épinglés et les réglages du widget suivent le nouveau nom.
 - **Recherche GNOME** : rechercher un mot dans la vue d'ensemble pour retrouver les notes des dossiers épinglés ; cliquer sur un résultat ouvre la note dans Grimoire.
 - **Icône violette** à toutes les tailles, y compris dans le dock.
+
+## Nouveautés 0.3.1
+
+- **Ouverture plus rapide** : WebKitGTK n'est chargé qu'au premier passage en mode Scindé ou Rendu, ou au premier export PDF ; l'application s'ouvre toujours en mode Code.
+- **Lanceur `main.py`** : `grimoire.py` est importé comme module, donc mis en cache par Python ; le bytecode est livré dans le paquet.
+- **Export PDF** : l'imprimante « Imprimer dans un fichier » est reconnue dans toutes les langues de session ; plus de message « PDF enregistré » après un échec.
+- **À propos** : la version affichée suit celle du paquet (0.3.1).
 
 ## Fonctions
 
@@ -176,7 +195,7 @@ Le paquet 0.1.1 transmis avait une taille de zéro octet : problème de livraiso
 
 Garder les versions de l'application, de `build.py`, du `PKGBUILD` et de ce document cohérentes. Préserver les protections contre les conflits de fichiers et les dialogues d'abandon des changements. Pour toute évolution, vérifier sur GNOME les trois issues du dialogue, les ouvertures externes, le renommage, le dossier épinglé, le sommaire et l'apparence de l'icône en clair et en sombre. Les tests automatisés ne remplacent pas ces vérifications graphiques.
 
-Les onglets, la récursivité des dossiers, la synchronisation du défilement et les optimisations pour gros fichiers sont des pistes possibles, pas des fonctions promises ou déjà présentes. Ne pas ajouter d'export HTML/PDF : il a été explicitement exclu.
+Les optimisations pour gros fichiers sont des pistes possibles, pas des fonctions promises ou déjà présentes. Pas d'export HTML ; l'export PDF existe depuis la révision 0.3.0-8.
 
 ## Diagnostic de lancement
 

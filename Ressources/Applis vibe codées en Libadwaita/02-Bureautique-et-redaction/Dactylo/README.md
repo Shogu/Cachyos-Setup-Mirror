@@ -1,6 +1,6 @@
-# Dactylo 0.21.1
+# Dactylo 0.21.3
 
-Traitement de texte GNOME léger, écrit en Rust avec GTK4/libadwaita et basé sur **letters-core**, le moteur de documents de [gtk-office-suite](https://github.com/tuna-os/gtk-office-suite) (GPL-3.0). Dactylo vise les cours, sujets et documents élèves, avec une interface native GNOME plutôt qu’une suite bureautique complète. Ce README regroupe les fonctions de la version 0.8.0 et les ajouts des versions 0.8.1 à 0.11.0. Le paquet fourni est en **0.21.1** : les versions 0.11.1 à 0.21.1 figurent dans les métadonnées de l’application (dates seulement, sans notes de version) et leurs nouveautés ne sont pas encore détaillées ici.
+Traitement de texte GNOME léger, écrit en Rust avec GTK4/libadwaita et basé sur **letters-core**, le moteur de documents de [gtk-office-suite](https://github.com/tuna-os/gtk-office-suite) (GPL-3.0). Dactylo vise les cours, sujets et documents élèves, avec une interface native GNOME plutôt qu’une suite bureautique complète. Ce README regroupe les fonctions de la version 0.8.0 et les ajouts des versions suivantes. Le paquet fourni est en **0.21.3** ; les nouveautés 0.21.2 et 0.21.3 sont détaillées ci-dessous.
 
 ## Formats
 
@@ -12,13 +12,14 @@ Traitement de texte GNOME léger, écrit en Rust avec GTK4/libadwaita et basé s
 - Police, taille, couleur, surlignage en six couleurs, gras, italique, souligné et barré.
 - Typographie française automatique : espaces insécables, guillemets français, apostrophe typographique et points de suspension.
 - Styles de paragraphes (corps de texte, titres 1 à 4), alignements, interligne, retraits et listes à puces/numérotées multiniveaux.
+- Puces propres au document (✓, ▪, ➢, « o »…) reconnues comme listes, rendues et réécrites telles quelles ; Entrée reprend la puce.
 - Menu de style représenté par une icône ¶ : l’infobulle indique le style sous le curseur et le menu coche le style courant. Raccourcis Ctrl+1 à Ctrl+3 pour les titres.
 - Bouton de retrait unique : ajoute ou retire le retrait ; dans une liste, passe au sous-niveau ou revient au premier niveau. Tab et Maj+Tab conservent la navigation par niveau.
 - Boutons séparés pour aligner à gauche et centrer ; la flèche du bouton Centrer donne accès à l’alignement à droite, au justifié, à l’interligne et à la numérotation des lignes.
 - Numérotation des lignes de textes de français : repère toutes les cinq lignes, avec redémarrage à 1 pour chaque texte ; export pris en charge en PDF, DOCX et ODT.
 - Six styles de cartouches (Définition, Problématique, À retenir, Extrait, Document, Sujet), personnalisation des coins, du trait et du fond ; sortie par Entrée sur ligne vide ou Maj+Entrée.
 - Formes : flèches, carré, rectangle, cercle et étoile, avec six couleurs ou contour transparent.
-- Tableaux avec ajout/suppression de lignes et colonnes ; les styles de cellules sont conservés.
+- Tableaux avec ajout/suppression de lignes et colonnes ; les styles de cellules sont conservés, ainsi que le retrait et le centrage du tableau (DOCX).
 - Frises chronologiques avec échelle en années et dates sous forme d’années, périodes, dates avant notre ère ou jour/mois. Double-clic pour les modifier ; les données restent enregistrées dans le texte alternatif de l’image.
 - Liens hypertexte avec Ctrl+K.
 
@@ -157,16 +158,22 @@ Les préférences (`Ctrl+,`) règlent la police/taille, le modèle de démarrage
 - Dans un cartouche justifié, une ligne terminée par un retour à la ligne peut être étirée ; les modèles utilisent l’alignement à gauche.
 - Les commentaires et le suivi des modifications ne sont pas proposés.
 
+## Nouveautés 0.21.2 et 0.21.3
+
+- **Puces personnalisées** : une puce propre au document (✓, ▪, ➢, « o »…) suivie d'une tabulation est reconnue comme un élément de liste, affichée telle quelle et réécrite à l'identique ; Entrée la reprend pour l'élément suivant.
+- **DOCX** : la taille de la marque de paragraphe est conservée pour les lignes vides (hauteur de leur police) ; le retrait (`w:tblInd`) et le centrage (`w:jc`) des tableaux sont lus, appliqués à l'affichage et réécrits.
+- **Fins de section continues** : les paragraphes vides que LibreOffice ajoute pour porter un saut de section continu ne produisent plus de ligne vide parasite ; les cartouches et zones sont remis à leur place.
+
 ## Compiler et installer
 
 Les dépendances OCR à conserver dans le paquet Dactylo sont `tesseract` et `tesseract-data-fra`.
 
-**Paquet fourni :** `dactylo-0.21.1-1-x86_64.pkg.tar.zst` (app id `io.gitlab.shogu.Dactylo`, commande `dactylo`). Il remplace l’ancien paquet `samizdat` (`provides`/`replaces`). Polices Luciole et OpenDyslexic embarquées. Sources jointes : `dactylo-0.21.1-sources.tar.gz`.
+**Paquet fourni :** `dactylo-0.21.3-1-x86_64.pkg.tar.zst` (app id `io.gitlab.shogu.Dactylo`, commande `dactylo`). Il remplace l’ancien paquet `samizdat` (`provides`/`replaces`). Polices Luciole et OpenDyslexic embarquées. Sources jointes : `dactylo-0.21.3-sources.tar.gz`.
 
 Depuis ce dossier :
 
 ```fish
-sudo pacman -U ./dactylo-0.21.1-1-x86_64.pkg.tar.zst
+sudo pacman -U ./dactylo-0.21.3-1-x86_64.pkg.tar.zst
 ```
 
 Dépendances déclarées : gtk4, libadwaita, poppler-glib, libavif, curl, hunspell, hunspell-fr, tesseract, tesseract-data-fra ; `abiword` en option (ouverture .doc/.rtf).
