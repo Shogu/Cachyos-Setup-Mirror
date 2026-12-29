@@ -420,6 +420,14 @@ Vérification préalable effectuée (décembre 2026) : aucun `import secretstora
 
 > Note : `-Rddn` est utilisé car `python-secretstorage` était marqué « explicitement installé » (donc pas un orphelin `-Qtd`) — le `-dd` contourne la vérification des dépendances entre les deux paquets retirés ensemble.
 
+### Bibliothèque NetworkManager (libnma)
+
+- `libnma` : bibliothèque de dialogues NetworkManager (GTK3), installée explicitement et requise par aucun paquet. Sa suppression est sans risque ; `libnma-common` reste installé car il est requis par `libnma-gtk4` (utilisé par `gnome-shell` et `gnome-control-center`).
+
+```fish
+sudo pacman -Rns libnma
+```
+
 ## 2.3 — Conserver les firmwares nécessaires
 
 ```
