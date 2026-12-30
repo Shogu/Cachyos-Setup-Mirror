@@ -186,7 +186,7 @@ gsettings set org.gnome.settings-daemon.plugins.housekeeping donation-reminder-e
 
 ### Réglages rapides avec Quick Settings
 
-L’extension maison **Quick Settings v65** reprend le panneau des réglages rapides : ordre des tuiles, affichage compact de la batterie (autonomie, pourcentage et puissance instantanée en watts), boutons Réglages et Power scindés, et un anneau qui suit les transferts. Les tuiles Ne pas déranger et Mode avion sont masquées par défaut, comme dans l’ancienne UI Management. Depuis la **v65**, le menu du bouton scindé **Réglages** ouvre **Éditeur Bureau** (renommé d’Iconostase), qui remplace à son tour Ajustements/GNOME Tweaks.
+L’extension maison **Quick Settings v66** reprend le panneau des réglages rapides : ordre des tuiles, affichage compact de la batterie (autonomie, pourcentage et puissance instantanée en watts), boutons Réglages et Power scindés, et un anneau qui suit les transferts. Les tuiles Ne pas déranger et Mode avion sont masquées par défaut, comme dans l’ancienne UI Management. Depuis la **v66**, le menu du bouton scindé **Réglages** propose **Bureau**, **Extensions** et **Registre** (l’éditeur dconf) — Bureau est l’application qui a remplacé Iconostase puis Éditeur Bureau, et qui reprend elle-même Ajustements/GNOME Tweaks.
 
 Voir [Extensions GNOME — Quick Settings](08-gnome-extensions.md#82--les-six-extensions), [Applications Vibe Coded — Quick Settings](11-applications-vibe-coded.md#1147--quick-settings) et [son dossier](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Quick%20Settings/). Pour la barre du haut et le menu de l'horloge (bouton Activités masqué, coins arrondis, notes, lecteur, calendrier), voir [Topbar](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Topbar/).
 
@@ -282,11 +282,11 @@ Utiliser ce setup d’icônes d’applications et de dossiers afin de conserver 
   <img src="../Ressources/screenshots/gnome-icons-folders-setup.png" alt="Setup d’icônes et dossiers GNOME" width="900">
 </p>
 
-### Éditeur Bureau — icônes, dossiers, lanceurs, apparence et démarrage
+### Bureau — icônes, dossiers, lanceurs, apparence et démarrage
 
-**Éditeur Bureau** (version **0.4.0**, ex-**Iconostase**) est l’application GNOME du setup dédiée aux icônes des applications installées, à la personnalisation des dossiers, à l’édition des lanceurs `.desktop`, et aux réglages d’**apparence** (polices, curseur, icônes, thème GTK3, fond d’écran, barre de titre) et au **démarrage** (entrées `~/.config/autostart` et services `/etc/xdg/autostart`). Elle reprend les clés de **GNOME Tweaks**, qui peut donc être désinstallé.
+**Bureau** (paquet `editeur-bureau`, version **0.4.1**, ex-**Iconostase** puis ex-**Éditeur Bureau**) est l’application GNOME du setup dédiée aux icônes des applications installées, à la personnalisation des dossiers, à l’édition des lanceurs `.desktop`, et aux réglages d’**apparence** (polices, curseur, icônes, thème GTK3, fond d’écran, barre de titre) et au **démarrage** (entrées `~/.config/autostart` et services `/etc/xdg/autostart`). Elle reprend les clés de **GNOME Tweaks**, qui peut donc être désinstallé.
 
-Le dossier [Éditeur Bureau](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/04-Bureau-et-personnalisation/%C3%89diteur%20Bureau/) regroupe son paquet, ses sources, ses sauvegardes et son README. La procédure de [refonte des icônes et de restauration de la sauvegarde](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/04-Bureau-et-personnalisation/%C3%89diteur%20Bureau/README.md#circuit-de-refonte-dicones) décrit aussi le kit qui réapplique les icônes aux dossiers de cours synchronisés dans Dropbox.
+Le dossier [Bureau](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/04-Bureau-et-personnalisation/Bureau/) regroupe son paquet, ses sources, ses sauvegardes et son README. La procédure de [refonte des icônes et de restauration de la sauvegarde](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/04-Bureau-et-personnalisation/Bureau/README.md#circuit-de-refonte-dicones) décrit aussi le kit qui réapplique les icônes aux dossiers de cours synchronisés dans Dropbox.
 
 ---
 
