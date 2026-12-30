@@ -258,7 +258,7 @@ Dans les paramètres GNOME, affecter :
 
 ## 7.12 — Désactiver les autostarts inutilisés
 
-Deux entrées sont visées : le bus d'accessibilité (AT‑SPI) et les notifications Evolution. Leur consommation mémoire est négligeable — quelques dizaines de ko de RAM et un pic CPU imperceptible lorsqu’une alerte d’accessibilité se déclenche.
+Trois entrées sont visées : le bus d'accessibilité (AT‑SPI), les notifications Evolution et le surveillant de disques de GNOME Disques. Leur consommation mémoire est négligeable — quelques dizaines de ko de RAM et un pic CPU imperceptible lorsqu’une alerte d’accessibilité se déclenche.
 
 Ne pas toucher aux fichiers de `/etc/xdg/autostart/` : un paquet peut les recréer. Placer à la place, dans le dossier utilisateur, un fichier de même nom avec `Hidden=true`, qui neutralise l'entrée système et qu'aucune mise à jour ne remplace :
 
@@ -266,7 +266,10 @@ Ne pas toucher aux fichiers de `/etc/xdg/autostart/` : un paquet peut les recré
 mkdir -p ~/.config/autostart
 printf '[Desktop Entry]\nType=Application\nHidden=true\n' > ~/.config/autostart/at-spi-dbus-bus.desktop
 printf '[Desktop Entry]\nType=Application\nHidden=true\n' > ~/.config/autostart/org.gnome.Evolution-alarm-notify.desktop
+printf '[Desktop Entry]\nType=Application\nHidden=true\n' > ~/.config/autostart/org.gnome.SettingsDaemon.DiskUtilityNotify.desktop
 ```
+
+Le surveillant de disques (`org.gnome.SettingsDaemon.DiskUtilityNotify`) ne fonctionne que sur les disques **SATA** : il signale le montage/démontage des disques et leur état de santé (SMART). Il ne concerne pas les SSD **NVMe**, qui ne passent pas par ce chemin — d'où son retrait sans perte sur une machine entièrement NVMe.
 
 Les changements sont pris en compte à la prochaine ouverture de session. Pour arrêter tout de suite le processus d'Evolution déjà lancé : `pkill -f evolution-alarm-notify`. Ne pas confondre ces entrées avec les services utilisateur masqués dans [Allégement système](02-system-cleanup.md#24--masquer-les-services-système-et-utilisateur-inutilisés).
 
