@@ -127,14 +127,11 @@ nécessiter un redémarrage de Nautilus pour rafraîchir l'affichage.
 ## Sauvegardes
 
 Deux archives séparées, un seul « Importer une sauvegarde… » qui reconnaît laquelle c'est. Deux sauvegardes sont
-rangées dans ce dossier (Sauvegardes de l'utilisatrice, exportées depuis l'appli) :
+rangées dans ce dossier (exportées depuis Bureau 0.4.1) :
 
-- `iconostase-icones-2026-12-30.tar.gz` : icônes, lanceurs, dossiers.
-- `iconostase-bureau-2026-12-30.tar.gz` : réglages d'apparence modifiés, entrées de démarrage, scripts qu'elles lancent
+- `editeur-icones-2026-12-30.tar.gz` : icônes, lanceurs, dossiers.
+- `editeur-bureau-2026-12-30.tar.gz` : réglages d'apparence modifiés, entrées de démarrage, scripts qu'elles lancent
   et fond d'écran quand ils sont dans le dossier personnel. Les thèmes installés par paquet n'y sont pas.
-
-Par convention, les archives produites par l'appli s'appellent `editeur-icones-DATE.tar.gz` et
-`editeur-bureau-DATE.tar.gz`. Ici, les noms fournis (`iconostase-*`) ont été conservés tels quels.
 
 Les archives **Iconostase** de version antérieure restent **importables** par l'appli. À l'import, un résumé
 s'affiche avant de restaurer. Les dossiers Dropbox gardent « Recréer s'il manque » désactivé pour ne pas devancer le
