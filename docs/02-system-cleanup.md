@@ -92,6 +92,7 @@ sudo rm -rf /usr/share/gnome-shell/extensions/pamac-updates@manjaro.org
 
 ```fish
 sudo rm -f /etc/xdg/autostart/pamac-tray.desktop /etc/xdg/autostart/pamac-tray-budgie.desktop
+# Les fichiers pamac‑tray.desktop et pamac‑tray‑budgie.desktop ont été supprimés via cette commande.
 ```
 
 **Retrait de Flathub et Flatpak :** après l'installation de Pamac, supprimer le dépôt distant Flathub puis le paquet Flatpak si l'on ne souhaite pas le conserver :

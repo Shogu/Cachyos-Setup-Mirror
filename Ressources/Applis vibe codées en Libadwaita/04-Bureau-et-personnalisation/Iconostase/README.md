@@ -1,18 +1,30 @@
 # Iconostase
 
-Iconostase rassemble en une seule appli GNOME (GTK4 / libadwaita, Python) tout ce qui touche à l'habillage du bureau :
-les icônes des applications, en couleur **et** en symbolique, les lanceurs du menu et les icônes des dossiers.
+Icônes, lanceurs, dossiers, apparence du bureau et applications au démarrage, dans une seule appli GNOME
+(GTK4 / libadwaita, Python).
 
-Application adaptée à GNOME 50/51 et enrichie avec les outils maison `icones-ogu` et `dossiers-ogu`.
-Usage strictement personnel.
+Application adaptée à GNOME 50/51. Dérivée de Libre Menu Editor ; les réglages d'apparence reprennent des clés de
+**GNOME Tweaks** (© 2011 John Stowers, GPL-3.0). Usage strictement personnel.
+
+| Onglet | Contenu |
+|---|---|
+| Applications | Lanceurs `.desktop`, icône couleur et symbolique |
+| Dossiers | Icônes et visibilité des dossiers |
+| Apparence | Polices et leur rendu, curseur, icônes, thème GTK3, fond d'écran, barre de titre, collage au clic du milieu |
+| Démarrage | Entrées de `~/.config/autostart` et services de `/etc/xdg/autostart` |
+
+Depuis la **0.3.0**, Iconostase reprend les réglages relevés dans **GNOME Tweaks** (onglet Apparence) : celui-ci
+peut donc être **désinstallé**. La **0.3.2** inclut l'interrupteur « Coller avec le clic du milieu » dans l'export
+du bureau. Dans le menu des réglages de **Quick Settings** (bouton scindé), **Iconostase remplace Ajustements**,
+voir le [README de Quick Settings](../Extensions%20GNOME/Quick%20Settings/README.md).
 
 ## Installation
 
 ```sh
-sudo pacman -U iconostase-0.2.11-1-any.pkg.tar.zst
+sudo pacman -U iconostase-0.3.2-1-any.pkg.tar.zst
 ```
 
-Dépendances : `python`, `python-gobject`, `gtk4`, `libadwaita`, `gdk-pixbuf2`, `librsvg`.
+Dépendances : `python`, `python-gobject`, `gtk4`, `libadwaita`, `gdk-pixbuf2`, `gsettings-desktop-schemas`, `librsvg`.
 Le code est installé dans `/usr/lib/iconostase/`, avec un lanceur minimal `/usr/bin/iconostase`.
 
 ## Ce que fait l'appli
@@ -53,6 +65,17 @@ Les badges de la liste signalent les lanceurs à revoir :
 
 Les icônes passent par l'attribut `metadata::custom-icon` de GVfs, celui que lit Fichiers.
 
+### Onglet Apparence (reprend GNOME Tweaks)
+
+Polices (interface, documents, monospace) et leur rendu (échelle, antialiasing, hinting), curseur, thème des
+icônes, thème GTK3, fond d'écran, barre de titre et collage au clic du milieu. Les boutons **Réinitialiser** et
+**Enregistrer** en bas appliquent ou annulent en bloc. Les réglages relevés sont exportés dans la sauvegarde du bureau.
+
+### Onglet Démarrage
+
+Entrées de `~/.config/autostart` et services de `/etc/xdg/autostart`. Une entrée est désactivée par
+`Hidden=true` dans son fichier : c'est la clé que lit systemd, qui lance les entrées.
+
 ### Menu principal
 
 | Entrée | Rôle |
@@ -61,7 +84,7 @@ Les icônes passent par l'attribut `metadata::custom-icon` de GVfs, celui que li
 | Importer des icônes redessinées… | Reprend un ZIP de `nom.svg` / `nom-symbolic.svg` : installe les icônes et corrige `Icon=` des lanceurs concernés |
 | Lanceurs orphelins… | Lanceurs dont la commande n'existe plus : masquer, ou supprimer pour les lanceurs faits main |
 | Annuler la dernière modification | Revient en arrière, jusqu'aux 20 derniers changements |
-| Exporter la sauvegarde… / Importer une sauvegarde… | Archive complète pour une réinstallation |
+| Exporter la sauvegarde… / Importer une sauvegarde… | Archive(s) pour une réinstallation |
 
 Le menu ⋮ d'un lanceur propose aussi **Exporter l'icône…** pour une seule appli.
 
@@ -88,17 +111,13 @@ Le script copie les SVG dans `~/.local/share/iconostase/dossiers/`, pose les ic�
 
 Le script cible une arborescence précise sous `~/Dropbox` : les dossiers absents sont signalés et ignorés, à l'exception des répertoires annuels `Dropboxable` qu'il crée. Pour le classement automatique des sous-dossiers, il laisse intactes les icônes personnalisées qui ne proviennent pas de ce kit ; les dossiers explicitement listés reçoivent l'icône prévue par le script. Il peut être relancé. Fichiers peut nécessiter un redémarrage de Nautilus pour rafraîchir l'affichage.
 
-## Sauvegarde
+## Sauvegardes
 
-L'archive `iconostase-AAAA-MM-JJ.tar.gz` contient :
+Deux archives séparées, un seul « Importer une sauvegarde… » qui reconnaît laquelle c'est :
 
-```
-manifeste.json   version, date, nombres, dossiers masqués
-icones/          icônes des applis (nom.svg, nom-symbolic.svg, PNG)
-lanceurs/        les .desktop de ~/.local/share/applications
-dossiers/        icônes des dossiers
-dossiers.json    dossiers, icônes, « recréer s'il manque », dossiers masqués
-```
+- `iconostase-icones-DATE.tar.gz` : icônes, lanceurs, dossiers.
+- `iconostase-bureau-DATE.tar.gz` : réglages d'apparence modifiés, entrées de démarrage, scripts qu'elles lancent et
+  fond d'écran quand ils sont dans le dossier personnel. Les thèmes installés par paquet n'y sont pas.
 
 À l'import, un résumé s'affiche avant de restaurer. Les dossiers Dropbox gardent « Recréer s'il manque » désactivé
 pour ne pas devancer le client Dropbox ; ils sont signalés « laissés tels quels » tant qu'ils n'existent pas.
@@ -114,6 +133,8 @@ pour ne pas devancer le client Dropbox ; ils sont signalés « laissés tels que
 | `~/.local/share/iconostase/historique/` | instantanés pour « Annuler » |
 | `~/.local/share/iconostase/config.json` | réglages de la fenêtre |
 
+Les réglages d'**Apparence** tiennent dans les clés GSettings correspondantes (polices, curseur, thème, fond d'écran, barre de titre), comme celles de GNOME Tweaks.
+
 ## Développement
 
 ```
@@ -122,7 +143,11 @@ iconostase/
   application.py           fenêtre, menus, export/import, annulation
   base_application.py      Adw.Application, chemins, thème d'icônes
   settings_page.py         page d'édition d'un lanceur
+  appearance_page.py       onglet Apparence (clés de GNOME Tweaks)
+  startup_page.py          onglet Démarrage (autostart)
   desktop_entry.py         lecture/écriture des .desktop
+  desktop_settings.py      clés d'apparence reprises de GNOME Tweaks
+  autostart.py             entrées de démarrage
   icon_store.py            pose des icônes couleur et symbolique
   icon_batch.py            export/import d'icônes en lot
   history.py               instantanés et annulation
@@ -130,6 +155,7 @@ iconostase/
   folders_page.py          onglet Dossiers
   backup.py                sauvegarde complète
   orphans_dialog.py, icons_export_dialog.py
+  filters.py, launcher_updates.py, text_editor.py, debug_log.py
   core/                    échappement Exec=, évènements, config, surveillance de fichiers
   widgets/                 lignes, liste, navigateur d'icônes, menus
 fr.po                      traduction française (compilée en locale/fr/LC_MESSAGES/iconostase.mo)
@@ -146,6 +172,13 @@ msgfmt -o locale/fr/LC_MESSAGES/iconostase.mo fr.po
 Code écrit selon les règles GNOME (EGO / gjs.guide) : une seule version cible, pas de vérifications défensives,
 pas d'appels shell évitables (seul `gtk-update-icon-cache` reste, faute d'API).
 
+## Versions
+
+- **0.3.2** : interrupteur « Coller avec le clic du milieu », inclus dans l'export du bureau.
+- **0.3.0** : onglets Apparence et Démarrage (GNOME Tweaks désinstallable), export séparé icônes / bureau,
+  boutons Réinitialiser et Enregistrer en bas.
+
 ## Licence
 
-GPL-3.0-or-later (mentions de copyright d'origine : © 2022 Free Software Foundation).
+GPL-3.0-or-later (mentions de copyright d'origine : © 2022 Free Software Foundation,
+© 2011 John Stowers et contributeurs pour les clés d'apparence de GNOME Tweaks).

@@ -186,7 +186,7 @@ gsettings set org.gnome.settings-daemon.plugins.housekeeping donation-reminder-e
 
 ### Réglages rapides avec Quick Settings
 
-L’extension maison **Quick Settings v62** reprend le panneau des réglages rapides : ordre des tuiles, affichage compact de la batterie (autonomie, pourcentage et puissance instantanée en watts), boutons Réglages et Power scindés, et un anneau qui suit les transferts. Les tuiles Ne pas déranger et Mode avion sont masquées par défaut, comme dans l’ancienne UI Management.
+L’extension maison **Quick Settings v64** reprend le panneau des réglages rapides : ordre des tuiles, affichage compact de la batterie (autonomie, pourcentage et puissance instantanée en watts), boutons Réglages et Power scindés, et un anneau qui suit les transferts. Les tuiles Ne pas déranger et Mode avion sont masquées par défaut, comme dans l’ancienne UI Management. Depuis la **v64**, le menu du bouton scindé **Réglages** ouvre **Iconostase** (à la place d’Ajustements/GNOME Tweaks).
 
 Voir [Extensions GNOME — Quick Settings](08-gnome-extensions.md#82--les-six-extensions), [Applications Vibe Coded — Quick Settings](11-applications-vibe-coded.md#1147--quick-settings) et [son dossier](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Quick%20Settings/). Pour la barre du haut et le menu de l'horloge (bouton Activités masqué, coins arrondis, notes, lecteur, calendrier), voir [Topbar](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Topbar/).
 
@@ -258,7 +258,7 @@ Dans les paramètres GNOME, affecter :
 
 ## 7.12 — Désactiver les autostarts inutilisés
 
-Deux entrées sont visées : le bus d'accessibilité et les notifications Evolution.
+Deux entrées sont visées : le bus d'accessibilité (AT‑SPI) et les notifications Evolution. Leur consommation mémoire est négligeable — quelques dizaines de ko de RAM et un pic CPU imperceptible lorsqu’une alerte d’accessibilité se déclenche.
 
 Ne pas toucher aux fichiers de `/etc/xdg/autostart/` : un paquet peut les recréer. Placer à la place, dans le dossier utilisateur, un fichier de même nom avec `Hidden=true`, qui neutralise l'entrée système et qu'aucune mise à jour ne remplace :
 
@@ -282,9 +282,9 @@ Utiliser ce setup d’icônes d’applications et de dossiers afin de conserver 
   <img src="../Ressources/screenshots/gnome-icons-folders-setup.png" alt="Setup d’icônes et dossiers GNOME" width="900">
 </p>
 
-### Iconostase — icônes, dossiers et lanceurs
+### Iconostase — icônes, dossiers, lanceurs, apparence et démarrage
 
-**Iconostase** est l’application GNOME du setup dédiée à la gestion des icônes des applications installées, à la personnalisation des dossiers et à l’édition des lanceurs `.desktop`.
+**Iconostase** (version **0.3.2**) est l’application GNOME du setup dédiée aux icônes des applications installées, à la personnalisation des dossiers, à l’édition des lanceurs `.desktop`, et depuis la **0.3.0** aux réglages d’**apparence** (polices, curseur, icônes, thème GTK3, fond d’écran, barre de titre) et au **démarrage** (entrées `~/.config/autostart` et services `/etc/xdg/autostart`). Elle reprend les clés de **GNOME Tweaks**, qui peut donc être désinstallé.
 
 Le dossier [Iconostase](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/04-Bureau-et-personnalisation/Iconostase/) regroupe son paquet, ses sources et son README. La procédure de [refonte des icônes et de restauration de la sauvegarde](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/04-Bureau-et-personnalisation/Iconostase/README.md#circuit-de-refonte-dicones) décrit aussi le kit qui réapplique les icônes aux dossiers de cours synchronisés dans Dropbox.
 

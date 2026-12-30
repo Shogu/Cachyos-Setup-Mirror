@@ -1,4 +1,4 @@
-# Quick Settings v62
+# Quick Settings v64
 
 Extension GNOME Shell 50 et 51 pour la zone des Quick Settings : tuiles, menu et icônes à droite de la barre du haut.
 
@@ -61,6 +61,8 @@ GNOME Shell 51.2, avec de fausses applis Fret et Grabber. GNOME 50 : déclaré c
 
 ## Versions
 
+- **v64** : menu Réglages : Iconostase remplace Ajustements, ordre alphabétique.
+- **v63** : menu Alimentation dans l'ordre Redémarrer, Reconnexion, Suspendre, Verrouiller.
 - **v62** : menu Ressources refait : grille de 4 jauges (processeur, graphique, mémoire, disque), orange à 80 %, rouge à 90 % ; température et batterie en texte ; plus de réseau.
 - **v61** : la tuile Dropbox liste les derniers fichiers arrivés, même anciens. Un fichier renommé ou déplacé remonte aussi.
 - **v60** : plus de bulle « Énergie · Économie » quand la batterie devient faible, GNOME affiche déjà sa notification.
