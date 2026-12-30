@@ -5,7 +5,7 @@ set -u
 
 KIT="$(cd "$(dirname "$0")" && pwd)"
 # Les icônes vont directement dans le dossier d'Iconostase : ses sauvegardes les contiennent.
-STORE="$HOME/.local/share/iconostase/dossiers"
+STORE="$HOME/.local/share/editeur-bureau/dossiers"
 ANCIEN="$HOME/.local/share/icones-dossiers"
 D="$HOME/Dropbox"
 T="$D/LYCEE/CLASSES/TERMINALE BAC PRO"

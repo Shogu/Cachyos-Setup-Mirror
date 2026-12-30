@@ -1,4 +1,4 @@
-# Quick Settings v64
+# Quick Settings v65
 
 Extension GNOME Shell 50 et 51 pour la zone des Quick Settings : tuiles, menu et icônes à droite de la barre du haut.
 
@@ -61,6 +61,7 @@ GNOME Shell 51.2, avec de fausses applis Fret et Grabber. GNOME 50 : déclaré c
 
 ## Versions
 
+- **v65** : menu Réglages : Éditeur Bureau remplace Iconostase (même appli, renommée).
 - **v64** : menu Réglages : Iconostase remplace Ajustements, ordre alphabétique.
 - **v63** : menu Alimentation dans l'ordre Redémarrer, Reconnexion, Suspendre, Verrouiller.
 - **v62** : menu Ressources refait : grille de 4 jauges (processeur, graphique, mémoire, disque), orange à 80 %, rouge à 90 % ; température et batterie en texte ; plus de réseau.

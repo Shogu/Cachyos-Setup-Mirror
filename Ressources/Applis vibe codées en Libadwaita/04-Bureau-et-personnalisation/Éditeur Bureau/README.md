@@ -1,8 +1,7 @@
-# Iconostase
+# Éditeur Bureau
 
-Icônes, lanceurs, dossiers, apparence du bureau et applications au démarrage, dans une seule appli GNOME
-(GTK4 / libadwaita, Python).
-
+Icônes, lanceurs, dossiers, apparence du bureau et applications au démarrage, dans une seule appli GTK4/libadwaita.
+S'appelait **Iconostase** jusqu'à la **0.3.2**.
 Application adaptée à GNOME 50/51. Dérivée de Libre Menu Editor ; les réglages d'apparence reprennent des clés de
 **GNOME Tweaks** (© 2011 John Stowers, GPL-3.0). Usage strictement personnel.
 
@@ -13,19 +12,24 @@ Application adaptée à GNOME 50/51. Dérivée de Libre Menu Editor ; les régla
 | Apparence | Polices et leur rendu, curseur, icônes, thème GTK3, fond d'écran, barre de titre, collage au clic du milieu |
 | Démarrage | Entrées de `~/.config/autostart` et services de `/etc/xdg/autostart` |
 
-Depuis la **0.3.0**, Iconostase reprend les réglages relevés dans **GNOME Tweaks** (onglet Apparence) : celui-ci
-peut donc être **désinstallé**. La **0.3.2** inclut l'interrupteur « Coller avec le clic du milieu » dans l'export
-du bureau. Dans le menu des réglages de **Quick Settings** (bouton scindé), **Iconostase remplace Ajustements**,
-voir le [README de Quick Settings](../Extensions%20GNOME/Quick%20Settings/README.md).
+Depuis la **0.3.0**, l'appli reprend les réglages relevés dans **GNOME Tweaks** (onglet Apparence) : celui-ci peut donc
+être **désinstallé**. La **0.4.0** la renomme **Éditeur Bureau**, lui donne de nouvelles icônes et la masque du lanceur
+(`NoDisplay=true`) : elle s'ouvre depuis la roue des Quick Settings, où elle remplace Éditeur dconf/Extensions par
+élément bouton scindé des réglages. Dans le menu **Réglages** de **Quick Settings v65**, **Éditeur Bureau** remplace
+Iconostase (renommé), voir le [README de Quick Settings](../Extensions%20GNOME/Quick%20Settings/README.md).
 
 ## Installation
 
 ```sh
-sudo pacman -U iconostase-0.3.2-1-any.pkg.tar.zst
+sudo pacman -U editeur-bureau-0.4.0-1-any.pkg.tar.zst
 ```
 
 Dépendances : `python`, `python-gobject`, `gtk4`, `libadwaita`, `gdk-pixbuf2`, `gsettings-desktop-schemas`, `librsvg`.
-Le code est installé dans `/usr/lib/iconostase/`, avec un lanceur minimal `/usr/bin/iconostase`.
+Le code est installé dans `/usr/lib/editeur-bureau/`, avec un lanceur minimal `/usr/bin/editeur-bureau`.
+
+> **Migration automatique au premier lancement** : l'ancien dossier `~/.local/share/iconostase` est déplacé vers
+> `~/.local/share/editeur-bureau`, et un lien `iconostase` reste à sa place pour les dossiers dont l'icône y pointe
+> encore. Ne pas déplacer ni supprimer ces données à la main.
 
 ## Ce que fait l'appli
 
@@ -44,7 +48,7 @@ et le lanceur reçoit `Icon=nom` (sans chemin). C'est indispensable : GNOME ne t
 d'une icône que par son nom (`nom-symbolic`). Un lanceur qui désigne son icône par un chemin affiche un bouton
 **Convertir** qui fait cette opération d'un clic.
 
-Si une appli livre des PNG en tailles fixes, Iconostase pose aussi des PNG de ton icône dans ces tailles :
+Si une appli livre des PNG en tailles fixes, Éditeur Bureau pose aussi des PNG de ton icône dans ces tailles :
 sinon GNOME préférerait ceux du paquet.
 
 Les badges de la liste signalent les lanceurs à revoir :
@@ -99,28 +103,36 @@ Un point sur le bouton de menu rappelle que des modifications n'ont pas encore �
 
 ### Kit d'icônes des dossiers Dropbox
 
-Le sous-dossier [Backup icones](Backup%20icones/) conserve deux éléments complémentaires : la sauvegarde complète Iconostase à restaurer dans l'application et le kit autonome `icones-dossiers-kit_dropbox.zip`. Le kit contient les SVG de dossiers et le script `icones-dossiers-kit_dropbox.sh` (également livré seul à côté de l'archive de sauvegarde).
+Le sous-dossier [Backup icones](Backup%20icones/) conserve deux éléments complémentaires : le kit autonome
+`icones-dossiers-kit_dropbox.zip` et le script `icones-dossiers-kit_dropbox.sh` (également livré seul à côté).
 
-Pour l'utiliser après avoir restauré la sauvegarde Iconostase :
+Pour l'utiliser :
 
 1. Décompresser `icones-dossiers-kit_dropbox.zip` dans le même dossier que le script, afin d'obtenir le sous-dossier `icones/`.
-2. Fermer Iconostase.
+2. Fermer Éditeur Bureau.
 3. Depuis ce dossier, lancer `bash ./icones-dossiers-kit_dropbox.sh`.
 
-Le script copie les SVG dans `~/.local/share/iconostase/dossiers/`, pose les icônes sur les dossiers Dropbox prévus (séances, séquences, cartes, matières, classes et dossiers administratifs), puis attribue automatiquement une icône aux sous-dossiers reconnus sous `Dropbox/LYCEE` et `Dropbox/Dropboxable`. Il actualise aussi `dossiers.json` pour qu'Iconostase reprenne ces icônes dans ses prochaines sauvegardes.
+Le script copie les SVG dans `~/.local/share/editeur-bureau/dossiers/`, pose les icônes sur les dossiers Dropbox prévus
+(séances, séquences, cartes, matières, classes et dossiers administratifs), puis attribue automatiquement une icône
+aux sous-dossiers reconnus sous `Dropbox/LYCEE` et `Dropbox/Dropboxable`. Il actualise aussi `dossiers.json` pour que
+l'appli reprenne ces icônes dans ses prochaines sauvegardes.
 
-Le script cible une arborescence précise sous `~/Dropbox` : les dossiers absents sont signalés et ignorés, à l'exception des répertoires annuels `Dropboxable` qu'il crée. Pour le classement automatique des sous-dossiers, il laisse intactes les icônes personnalisées qui ne proviennent pas de ce kit ; les dossiers explicitement listés reçoivent l'icône prévue par le script. Il peut être relancé. Fichiers peut nécessiter un redémarrage de Nautilus pour rafraîchir l'affichage.
+Le script cible une arborescence précise sous `~/Dropbox` : les dossiers absents sont signalés et ignorés, à
+l'exception des répertoires annuels `Dropboxable` qu'il crée. Pour le classement automatique des sous-dossiers, il
+laisse intactes les icônes personnalisées qui ne proviennent pas de ce kit. Il peut être relancé. Fichiers peut
+nécessiter un redémarrage de Nautilus pour rafraîchir l'affichage.
 
 ## Sauvegardes
 
 Deux archives séparées, un seul « Importer une sauvegarde… » qui reconnaît laquelle c'est :
 
-- `iconostase-icones-DATE.tar.gz` : icônes, lanceurs, dossiers.
-- `iconostase-bureau-DATE.tar.gz` : réglages d'apparence modifiés, entrées de démarrage, scripts qu'elles lancent et
+- `editeur-icones-DATE.tar.gz` : icônes, lanceurs, dossiers.
+- `editeur-bureau-DATE.tar.gz` : réglages d'apparence modifiés, entrées de démarrage, scripts qu'elles lancent et
   fond d'écran quand ils sont dans le dossier personnel. Les thèmes installés par paquet n'y sont pas.
 
-À l'import, un résumé s'affiche avant de restaurer. Les dossiers Dropbox gardent « Recréer s'il manque » désactivé
-pour ne pas devancer le client Dropbox ; ils sont signalés « laissés tels quels » tant qu'ils n'existent pas.
+Les archives **Iconostase** de version antérieure restent **importables** par l'appli. À l'import, un résumé
+s'affiche avant de restaurer. Les dossiers Dropbox gardent « Recréer s'il manque » désactivé pour ne pas devancer le
+client Dropbox.
 
 ## Où sont les données
 
@@ -128,18 +140,20 @@ pour ne pas devancer le client Dropbox ; ils sont signalés « laissés tels que
 |---|---|
 | `~/.local/share/icons/hicolor/` | icônes installées (thème utilisateur) |
 | `~/.local/share/applications/` | lanceurs modifiés ou faits main |
-| `~/.local/share/iconostase/icones/` | collection des icônes sources |
-| `~/.local/share/iconostase/dossiers/`, `dossiers.json` | icônes et plan des dossiers |
-| `~/.local/share/iconostase/historique/` | instantanés pour « Annuler » |
-| `~/.local/share/iconostase/config.json` | réglages de la fenêtre |
+| `~/.local/share/editeur-bureau/icones/` | collection des icônes sources |
+| `~/.local/share/editeur-bureau/dossiers/`, `dossiers.json` | icônes et plan des dossiers |
+| `~/.local/share/editeur-bureau/historique/` | instantanés pour « Annuler » |
+| `~/.local/share/editeur-bureau/backups/` | copies de sauvegarde des lanceurs |
+| `~/.local/share/editeur-bureau/origines/` | icônes d'origine |
+| `~/.local/share/editeur-bureau/config.json` | réglages de la fenêtre |
 
 Les réglages d'**Apparence** tiennent dans les clés GSettings correspondantes (polices, curseur, thème, fond d'écran, barre de titre), comme celles de GNOME Tweaks.
 
 ## Développement
 
 ```
-main.py                    point d'entrée (gettext, nom du processus)
-iconostase/
+main.py                    point d'entrée (gettext, nom du processus, migration au démarrage)
+editeur_bureau/
   application.py           fenêtre, menus, export/import, annulation
   base_application.py      Adw.Application, chemins, thème d'icônes
   settings_page.py         page d'édition d'un lanceur
@@ -154,19 +168,20 @@ iconostase/
   folder_icons.py          icônes, création et masquage des dossiers
   folders_page.py          onglet Dossiers
   backup.py                sauvegarde complète
+  data_migration.py        migration des données depuis iconostase (premier lancement)
   orphans_dialog.py, icons_export_dialog.py
   filters.py, launcher_updates.py, text_editor.py, debug_log.py
   core/                    échappement Exec=, évènements, config, surveillance de fichiers
   widgets/                 lignes, liste, navigateur d'icônes, menus
-fr.po                      traduction française (compilée en locale/fr/LC_MESSAGES/iconostase.mo)
-build_pkg.sh               construit le paquet pacman sans makepkg
+po/fr.po                   traduction française (compilée dans locale/fr/LC_MESSAGES/editeur_bureau.mo)
+build_pkg.sh               construit le paquet pacman sans makepkg (gettext, bsdtar, zstd)
 convertir_pyz.py           convertit les anciens exports icones-ogu et dossiers-ogu en sauvegarde
 ```
 
-Après une modification de `fr.po` :
+Après une modification de `po/fr.po` :
 
 ```sh
-msgfmt -o locale/fr/LC_MESSAGES/iconostase.mo fr.po
+msgfmt -o locale/fr/LC_MESSAGES/editeur_bureau.mo po/fr.po
 ```
 
 Code écrit selon les règles GNOME (EGO / gjs.guide) : une seule version cible, pas de vérifications défensives,
@@ -174,6 +189,8 @@ pas d'appels shell évitables (seul `gtk-update-icon-cache` reste, faute d'API).
 
 ## Versions
 
+- **0.4.0** : renommée Éditeur Bureau, nouvelles icônes, masquée du lanceur, migration automatique des données
+  d'iconostase.
 - **0.3.2** : interrupteur « Coller avec le clic du milieu », inclus dans l'export du bureau.
 - **0.3.0** : onglets Apparence et Démarrage (GNOME Tweaks désinstallable), export séparé icônes / bureau,
   boutons Réinitialiser et Enregistrer en bas.
