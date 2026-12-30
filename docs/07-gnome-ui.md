@@ -288,6 +288,32 @@ Utiliser ce setup d’icônes d’applications et de dossiers afin de conserver 
 
 Le dossier [Bureau](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/04-Bureau-et-personnalisation/Bureau/) regroupe son paquet, ses sources, ses sauvegardes et son README. La procédure de [refonte des icônes et de restauration de la sauvegarde](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/04-Bureau-et-personnalisation/Bureau/README.md#circuit-de-refonte-dicones) décrit aussi le kit qui réapplique les icônes aux dossiers de cours synchronisés dans Dropbox.
 
+#### Restaurer les icônes, l’apparence et les dossiers
+
+Bureau (paquet `editeur-bureau`) restaure presque tout. Le kit complète pour les **dossiers profonds** : Bureau ne retrouve
+seul que les icônes des dossiers à un ou deux niveaux sous le dossier personnel, comme `Dropbox/LYCEE`.
+
+L’ordre compte :
+
+1. Installer les thèmes : `adw-gtk3` et les curseurs phinger.
+2. Installer Bureau : `sudo pacman -U editeur-bureau-*.pkg.tar.zst`.
+3. Lancer `editeur-bureau`, puis menu, « Importer une sauvegarde… », une fois par archive :
+   - `editeur-icones-DATE.tar.gz` : icônes, lanceurs, dossiers ;
+   - `editeur-bureau-DATE.tar.gz` : apparence et applis au démarrage.
+4. Installer Dropbox et **attendre la fin de la synchronisation** : le script ignore les dossiers absents.
+5. Fermer Bureau, puis poser les icônes :
+   ```sh
+   mkdir -p /tmp/kit-icones
+   unzip -o icones-dossiers-kit_dropbox.zip -d /tmp/kit-icones
+   bash /tmp/kit-icones/poser-icones.sh
+   nautilus -q
+   ```
+6. Lire le résultat. Les « dossiers introuvables » sont ceux qui ont été renommés, supprimés ou pas encore synchronisés.
+   Le script peut être relancé sans risque.
+
+À savoir : le script crée les dossiers `Dropbox/Dropboxable/Dropboxable 2025` à `2030` s’ils manquent. Il ne touche pas
+aux icônes personnalisées des sous-dossiers de cours, mais remet celles du kit sur les dossiers qu’il nomme.
+
 ---
 
 [Accueil](../README.md) · [Précédent](06-network.md) · [Suivant](08-gnome-extensions.md)

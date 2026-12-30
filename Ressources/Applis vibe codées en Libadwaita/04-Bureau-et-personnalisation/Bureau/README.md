@@ -105,14 +105,19 @@ Un point sur le bouton de menu rappelle que des modifications n'ont pas encore �
 
 ### Kit d'icônes des dossiers Dropbox
 
-Le sous-dossier [Backup icones](Backup%20icones/) conserve deux éléments complémentaires : le kit autonome
-`icones-dossiers-kit_dropbox.zip` et le script `icones-dossiers-kit_dropbox.sh` (également livré seul à côté).
+Le sous-dossier [Backup icones](Backup%20icones/) conserve le kit autonome `icones-dossiers-kit_dropbox.zip` (65 icônes
+et le script `poser-icones.sh`) ainsi que le script seul `icones-dossiers-kit_dropbox.sh` (identique, pour lecture).
 
 Pour l'utiliser :
 
-1. Décompresser `icones-dossiers-kit_dropbox.zip` dans le même dossier que le script, afin d'obtenir le sous-dossier `icones/`.
-2. Fermer Bureau.
-3. Depuis ce dossier, lancer `bash ./icones-dossiers-kit_dropbox.sh`.
+1. Fermer Bureau.
+2. Décompresser le kit pour obtenir le script et les icônes :
+   ```sh
+   mkdir -p /tmp/kit-icones && unzip -o icones-dossiers-kit_dropbox.zip -d /tmp/kit-icones
+   bash /tmp/kit-icones/poser-icones.sh
+   nautilus -q
+   ```
+   (Ou, sans décompacter : `bash icones-dossiers-kit_dropbox.sh` depuis le dossier qui contient le kit.)
 
 Le script copie les SVG dans `~/.local/share/editeur-bureau/dossiers/`, pose les icônes sur les dossiers Dropbox prévus
 (séances, séquences, cartes, matières, classes et dossiers administratifs), puis attribue automatiquement une icône
@@ -127,7 +132,7 @@ nécessiter un redémarrage de Nautilus pour rafraîchir l'affichage.
 ## Sauvegardes
 
 Deux archives séparées, un seul « Importer une sauvegarde… » qui reconnaît laquelle c'est. Deux sauvegardes sont
-rangées dans ce dossier (exportées depuis Bureau 0.4.1) :
+rangées dans le sous-dossier [Backup icones](Backup%20icones/) (exportées depuis Bureau 0.4.1) :
 
 - `editeur-icones-2026-12-30.tar.gz` : icônes, lanceurs, dossiers.
 - `editeur-bureau-2026-12-30.tar.gz` : réglages d'apparence modifiés, entrées de démarrage, scripts qu'elles lancent

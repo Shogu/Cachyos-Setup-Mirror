@@ -1,16 +1,23 @@
 #!/usr/bin/env bash
 # Pose les icônes de dossiers (attribut metadata::custom-icon, lu par Fichiers).
-# Sans risque à relancer. Iconostase (0.2.3 et plus) reprend ensuite ces icônes dans sa sauvegarde.
+# Sans risque à relancer, Bureau fermé. À garder pour une réinstallation : la sauvegarde de Bureau ne retrouve seule
+# que les dossiers situés à un ou deux niveaux sous le dossier personnel.
 set -u
 
 KIT="$(cd "$(dirname "$0")" && pwd)"
-# Les icônes vont directement dans le dossier d'Iconostase : ses sauvegardes les contiennent.
+# Dossier de données de Bureau (paquet editeur-bureau) : ses sauvegardes contiennent ces icônes.
 STORE="$HOME/.local/share/editeur-bureau/dossiers"
 ANCIEN="$HOME/.local/share/icones-dossiers"
+ICONOSTASE="$HOME/.local/share/iconostase"
 D="$HOME/Dropbox"
 T="$D/LYCEE/CLASSES/TERMINALE BAC PRO"
 P="$D/LYCEE/CLASSES/1 BAC PRO"
 S="$D/LYCEE/CLASSES/2 BAC PRO"
+
+if [ -d "$ICONOSTASE" ] && [ ! -L "$ICONOSTASE" ] && [ ! -e "${STORE%/*}" ]; then
+    echo "Les données d'Iconostase n'ont pas encore été reprises : ouvre Bureau une fois, ferme-le, puis relance ce script."
+    exit 1
+fi
 
 mkdir -p "$STORE"
 cp -f "$KIT"/icones/*.svg "$STORE"/
@@ -93,7 +100,7 @@ poser fish            "$HOME/.config/fish"
 poser extensions      "$HOME/.local/share/gnome-shell/extensions"
 poser bin             "$HOME/.local/bin"
 
-auto=$(python3 - "$STORE" "$ANCIEN" "$D/LYCEE" "$D/Dropboxable" <<'PY'
+auto=$(python3 - "$STORE" "$ANCIEN" "$ICONOSTASE" "$D/LYCEE" "$D/Dropboxable" <<'PY'
 import os
 import re
 import sys
@@ -101,7 +108,7 @@ import unicodedata
 
 from gi.repository import Gio
 
-store, ancien, roots = sys.argv[1], sys.argv[2], sys.argv[3:]
+store, former, roots = sys.argv[1], sys.argv[2:4], sys.argv[4:]
 ATTRIBUTE = "metadata::custom-icon"
 RULES = [
     ("theme", r"^theme\s*(\d+\s*)?-"),
@@ -131,7 +138,7 @@ def plain(text):
 def apply(path, icon):
     folder = Gio.File.new_for_path(path)
     current = folder.query_info(ATTRIBUTE, Gio.FileQueryInfoFlags.NONE, None).get_attribute_string(ATTRIBUTE)
-    if current and not (Gio.File.new_for_uri(current).get_path() or "").startswith((store, ancien)):
+    if current and not (Gio.File.new_for_uri(current).get_path() or "").startswith((store, *former)):
         return 0
     target = Gio.File.new_for_path(os.path.join(store, f"folder-{icon}.svg")).get_uri()
     folder.set_attribute_string(ATTRIBUTE, target, Gio.FileQueryInfoFlags.NONE, None)
@@ -153,7 +160,7 @@ for root in roots:
 print(count)
 PY
 )
-# Met à jour la liste d'Iconostase pour qu'elle suive les icônes posées ici (Iconostase doit être fermé).
+# Met à jour la liste de Bureau pour qu'elle suive les icônes posées ici.
 python3 - "$STORE" <<'PY'
 import json
 import os
