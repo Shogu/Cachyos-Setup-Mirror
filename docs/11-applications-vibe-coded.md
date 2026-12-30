@@ -447,14 +447,14 @@ Voir le [README de SPECTACLE](../Ressources/Applis%20vibe%20codées%20en%20Libad
 
 La version 0.3.1 charge WebKit à la demande (ouverture plus rapide en mode Code), répare l'export PDF dans toutes les langues et affiche la version du paquet dans « À propos ». La version 0.3.0 ajoute les actions sur les notes (renommer, dupliquer, déplacer, afficher dans Fichiers, épingler dans le widget, créer un rendez-vous et supprimer avec annulation pendant 5 secondes), le renommage des dossiers épinglés et l’accès aux notes depuis la recherche GNOME. Les notes épinglées sont également consultables dans le menu de l’horloge GNOME avec [Topbar](11-applications-vibe-coded.md#1146--topbar) : catégories, recherche, tâches, couleurs, rendez-vous et corbeille, avec le raccourci `Super+Alt+N`. L’icône violette est fournie à toutes les tailles, dock compris.
 
-**Paquet fourni : `grimoire-ogu-0.3.1-1-any.pkg.tar.zst`** (sources : `grimoire-ogu-0.3.1-1-sources.tar.gz`).
+**Paquet fourni : `grimoire-ogu-0.3.1-2-any.pkg.tar.zst`** (sources : `grimoire-ogu-0.3.1-2-sources.tar.gz`).
 
 Pour le widget de notes dans le menu de l'horloge, installer également **Topbar**. Voir les README dédiés de [Grimoire](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/02-Bureautique-et-redaction/Grimoire/readme_grimoire.md) et de [Topbar](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/Topbar/).
 
 ### Installation
 
 ```fish
-sudo pacman -U ./grimoire-ogu-0.3.1-1-any.pkg.tar.zst
+sudo pacman -U ./grimoire-ogu-0.3.1-2-any.pkg.tar.zst
 grimoire
 ```
 

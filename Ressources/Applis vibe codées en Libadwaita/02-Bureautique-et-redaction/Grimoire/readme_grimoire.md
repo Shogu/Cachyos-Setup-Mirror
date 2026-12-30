@@ -4,9 +4,9 @@
 
 ## Version fournie
 
-Le paquet actuellement fourni dans le dépôt est `grimoire-ogu-0.3.1-1-any.pkg.tar.zst`. Les mentions 0.1.x et 0.2.x plus bas correspondent à l’historique des évolutions et ne désignent pas le paquet actuel.
+Le paquet actuellement fourni dans le dépôt est `grimoire-ogu-0.3.1-2-any.pkg.tar.zst`. Les mentions 0.1.x et 0.2.x plus bas correspondent à l’historique des évolutions et ne désignent pas le paquet actuel.
 
-Le dépôt documente **Grimoire 0.3.1**, fourni sous forme du paquet `grimoire-ogu-0.3.1-1-any.pkg.tar.zst` avec ses sources `grimoire-ogu-0.3.1-1-sources.tar.gz`. Les mentions 0.1.x et 0.2.x plus bas correspondent à l'historique des évolutions et ne désignent pas le paquet actuel. La révision `0.3.1-1` poursuit la lignée de `0.3.0-11`, elle-même issue de la révision `-3` de `~/Projets`.
+Le dépôt documente **Grimoire 0.3.1**, fourni sous forme du paquet `grimoire-ogu-0.3.1-2-any.pkg.tar.zst` avec ses sources `grimoire-ogu-0.3.1-2-sources.tar.gz`. Les mentions 0.1.x et 0.2.x plus bas correspondent à l'historique des évolutions et ne désignent pas le paquet actuel. La révision `0.3.1-2` poursuit la lignée de `0.3.0-11`, elle-même issue de la révision `-3` de `~/Projets`.
 
 ### Version 0.3.0
 
@@ -45,7 +45,7 @@ Téléchargez le paquet dans Téléchargements puis exécutez :
 
 ```fish
 cd ~/Téléchargements
-sudo pacman -U ./grimoire-ogu-0.3.1-1-any.pkg.tar.zst
+sudo pacman -U ./grimoire-ogu-0.3.1-2-any.pkg.tar.zst
 grimoire
 ```
 
