@@ -11,7 +11,7 @@
 Les dossiers sont classés par usage principal. Les extensions GNOME Shell restent regroupées dans [Extensions GNOME](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/).
 
 - **01 — Multimédia** : Amplifaya, Calculette, Carrousel, Chihiro, Decibel, Disquaire, SPECTACLE, Semitone, Polaroid.
-- **02 — Bureautique et rédaction** : Alexandrie, Casier, Grimoire, Grille, Dactylo, Maquette.
+- **02 — Bureautique et rédaction** : Alexandrie, Casier, Grimoire, Grille, Dactylo, Leaf, Maquette.
 - **03 — Fichiers et téléchargements** : Fret, Quai, Grabber, Valise.
 
 Les personnalisations propres à Nautilus sont désormais regroupées dans [Ressources/Logiciels/Nautilus](../Ressources/Logiciels/Nautilus/README.md) et documentées au [chapitre 9](09-nautilus-workflow.md). Le composant **Thumbnailer Sushi** a rejoint cette centralisation : son dossier et sa documentation sont regroupés avec les autres composants Nautilus, et sa section ci-dessous reste la référence de son fonctionnement.
@@ -46,6 +46,7 @@ Vérifier dans fish : `echo $PYTHONPYCACHEPREFIX` doit afficher `/home/ogu/.cach
 - [11.3 — Grimoire](#113--grimoire)
 - [11.23 — Grille](#1123--grille)
 - [11.24 — Dactylo](#1124--dactylo)
+- [11.52 — Leaf](#1152--leaf)
 - [11.30 — Alexandrie](#1130--alexandrie)
 - [11.34 — Maquette](#1134--maquette)
 - [11.38 — Casier](#1138--casier)
@@ -558,6 +559,38 @@ L’archive se trouve dans `Ressources/Applis vibe codées en Libadwaita/02-Bure
 sudo pacman -U "Ressources/Applis vibe codées en Libadwaita/02-Bureautique-et-redaction/Dactylo/dactylo-0.21.3-1-x86_64.pkg.tar.zst"
 ```
 
+### 11.52 — Leaf
+
+**Leaf** (paquet **0.1.0.beta.1-9**) est un traitement de texte GNOME en Rust, GTK4/libadwaita, basé sur **Leaf** de frandavid100/leaf (GPL-3.0), dont le moteur documentaire est **WordCraft**. C'est la version personnelle : aucun changement au moteur, seul l'hôte GTK (`src/gnome/*`) est modifié. Il ouvre et enregistre les fichiers Word (docx) et LibreOffice (odt).
+
+- **Français** : interface et correcteur d'orthographe en français, catalogue gettext `leaf` (langue du système en anglais, espagnol et français).
+- **Barre d'outils en haut**, allégée (sans le bouton de style « Normal » ni barre de défilement) ; **règle toujours visible**, aux couleurs de GNOME, sans recouvrir le texte.
+- **Zoom à 125 %** à chaque ouverture et **texte justifié** pour les nouveaux documents.
+- **Page toujours claire**, même en thème sombre.
+- **Lecture du texte d'une image** (OCR Tesseract français) : bouton « Ajouter son texte » après insertion d'une image ; Ctrl+Z retire le texte.
+- Bouton **Nouvel onglet** à côté d'Annuler.
+- **Ouvrir un PDF** : le texte arrive dans un document modifiable (lu par OCR si c'est un scan), une page par page.
+- **Livret de séquence** (menu principal) : plusieurs documents réunis en un PDF, avec page de garde, sommaire et numéros de page.
+- Outil **Frise chronologique** (zone Insérer) : dates et événements dessinés en image, modifiable par clic droit → « Modifier la frise… ».
+- Bouton **Bordures** : encadre les paragraphes sélectionnés en un clic (un second clic enlève le cadre).
+- Outil **Mise en page** (papier, orientation paysage, marges).
+- **Exporter → Enregistrer en DOCX et PDF** : enregistre le document et crée, à côté, le PDF du même nom.
+
+**Icône** : machine à écrire redessinée (celle de Dactylo), installée sous le nom de Leaf.
+
+### Installation
+
+**Paquet fourni : `leaf-0.1.0.beta.1-9-x86_64.pkg.tar.zst`**, avec l'archive `leaf-ogu-docs.zip` (README, `MEMO-TECHNIQUE.md`, `leaf-ogu.patch`, catalogue `fr.po`, icônes). Dépendances optdepend : `tesseract` + `tesseract-data-fra` (lecture du texte des images et des PDF), `poppler` + `poppler-glib` (ouverture des PDF, livret).
+
+```fish
+sudo pacman -U "Ressources/Applis vibe codées en Libadwaita/02-Bureautique-et-redaction/Leaf/leaf-0.1.0.beta.1-9-x86_64.pkg.tar.zst"
+```
+
+La commande est `leaf` ; app id `io.github.frandavid100.leaf`. Depuis la racine du dépôt, l'équivalent du dossier pour résoudre les dépendances OCR :
+
+```fish
+sudo pacman -S --needed poppler poppler-glib tesseract tesseract-data-fra
+```
 
 ### 11.30 — Alexandrie
 
