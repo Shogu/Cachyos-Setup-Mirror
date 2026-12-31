@@ -4,7 +4,11 @@ Ce dossier accueille le paquet Arch compilé **nautilus-tools-ogu**. Déposer ic
 
 L'extension, native (une bibliothèque `libnautilus-tools-ogu.so`), ajoute les actions suivantes à Nautilus.
 
-Version fournie : **0.11.2** (paquet `nautilus-tools-ogu-0.11.2-1-x86_64.pkg.tar.zst`, sources `nautilus-tools-ogu-0.11.2-sources.tar.gz`).
+Version fournie : **0.12.1** (paquet `nautilus-tools-ogu-0.12.1-1-x86_64.pkg.tar.zst`, sources `nautilus-tools-ogu-0.12.1-sources.tar.gz`).
+
+### Arborescence de la barre latérale (0.12)
+
+Une flèche à droite du dossier personnel, des favoris (`/` compris) et des disques déplie leurs sous-dossiers sur plusieurs niveaux (dossiers cachés exclus ; pas de flèche sur Favoris, Réseau ni Corbeille). Un clic sur le nom ouvre le dossier, un clic du milieu ou <kbd>Ctrl</kbd>+clic ouvre un nouvel onglet. Des fichiers lâchés sur un sous-dossier y vont par les opérations de Nautilus (progression, conflits, annulation) : déplacés sur le même disque, copiés sinon. Ce qui est déplié le reste jusqu'à la fermeture de Nautilus et suit les sous-dossiers créés, renommés ou supprimés ; un interrupteur « Arborescence dans la barre latérale » se trouve dans Préférences › Outils › Navigation. Depuis la 0.12.1, la ligne du dossier ouvert est en surbrillance, du même gris qu'un favori sélectionné ; si le dossier est replié, rien n'est mis en évidence et rien ne se déplie tout seul.
 
 ### Page « Outils » des Préférences (0.11.0)
 

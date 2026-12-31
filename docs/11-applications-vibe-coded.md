@@ -277,7 +277,7 @@ Licence : **GPL-3.0-or-later**, comme Loupe.
 
 ### 11.40 — Carrousel — Google Photos dans une fenêtre GNOME
 
-**Carrousel 2.0.0** enveloppe [Google Photos](https://photos.google.com) dans une véritable fenêtre GTK4/libadwaita, avec WebKitGTK, et y ajoute une bibliothèque des photos locales du disque. Il conserve l'interface et les fonctions du service web officiel tout en apportant une barre latérale et une intégration GNOME natives. La version 2.0.0 fiabilise l’export : téléchargement confié à Google (sélection complète, vidéos, dossier verrouillé), archive extraite automatiquement dans un dossier daté d’Images, photo ouverte téléchargée via le bouton de Google (vidéos comprises). Projet personnel, non affilié à Google.
+**Carrousel 2.0.1** enveloppe [Google Photos](https://photos.google.com) dans une véritable fenêtre GTK4/libadwaita, avec WebKitGTK, et y ajoute une bibliothèque des photos locales du disque. Il conserve l'interface et les fonctions du service web officiel tout en apportant une barre latérale et une intégration GNOME natives. La version 2.0.0 fiabilise l’export : téléchargement confié à Google (sélection complète, vidéos, dossier verrouillé), archive extraite automatiquement dans un dossier daté d’Images, photo ouverte téléchargée via le bouton de Google (vidéos comprises). La version 2.0.1 épure la barre latérale : les albums et catégories automatiques que Google ajoute à son menu (Réseaux sociaux, Notes, Identité…) sont masqués par défaut et activables dans les préférences, les doublons sont écartés, et l'entrée « Paramètres » en double disparaît. Projet personnel, non affilié à Google.
 
 La Library API Google Photos ne donnant plus accès à l'ensemble de la photothèque des utilisateurs depuis le 31 mars 2025, Carrousel utilise le site officiel plutôt qu'un client natif indépendant.
 
@@ -301,10 +301,10 @@ La Library API Google Photos ne donnant plus accès à l'ensemble de la phototh�
 
 #### Installation
 
-Le paquet Arch précompilé `carrousel-2.0.0-1-any.pkg.tar.zst` est fourni dans [le dossier Carrousel](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/01-Multimedia/Carrousel/). Depuis la racine du dépôt :
+Le paquet Arch précompilé `carrousel-2.0.1-1-any.pkg.tar.zst` est fourni dans [le dossier Carrousel](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/01-Multimedia/Carrousel/). Depuis la racine du dépôt :
 
 ```fish
-sudo pacman -U "Ressources/Applis vibe codées en Libadwaita/01-Multimedia/Carrousel/carrousel-2.0.0-1-any.pkg.tar.zst"
+sudo pacman -U "Ressources/Applis vibe codées en Libadwaita/01-Multimedia/Carrousel/carrousel-2.0.1-1-any.pkg.tar.zst"
 ```
 
 Dépendances principales : `python`, `python-gobject`, `gtk4`, `libadwaita` (≥ 1.5) et `webkitgtk-6.0`. Le paquet configure le schéma GSettings et les caches d'icônes et de menus à l'installation.

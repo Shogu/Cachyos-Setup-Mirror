@@ -45,7 +45,7 @@ Carrousel utilise l'interface web officielle dans une vue WebKitGTK et l'habille
 ### Google Photos
 
 - **Barre latérale rangée en catégories** : *Google Photos* (toutes les photos, albums, favoris, récemment ajoutées, partages), *Catégories* (documents, captures d'écran, lieux, vidéos…), *Rangement* (archive, dossier verrouillé, corbeille), et en bas Paramètres et les boutons de Google.
-- **Entrées superflues masquées** par défaut (Notifications, Boutique d'impression, Téléchargements de l'application, Aide) ; chaque entrée s'affiche ou se masque dans Préférences > Barre latérale.
+- **Entrées superflues masquées** par défaut (Notifications, Boutique d'impression, Téléchargements de l'application, Aide), ainsi que les albums nommés et les catégories automatiques que Google ajoute à son menu au fil du temps (Réseaux sociaux, Notes, Identité…) : seules les entrées de base s'affichent tant qu'on n'en active pas d'autres ; les doublons sont écartés ; chaque entrée s'affiche ou se masque dans Préférences > Barre latérale.
 - **Entrées Google construites à partir du menu de Google** : Carrousel lit les entrées du menu latéral de Google Photos (Photos, Explorer, Partage, Albums, Utilitaires, Archive, Dossier verrouillé, Corbeille…) et les recrée avec des icônes Adwaita. Les adresses viennent de Google : elles restent justes si Google les change. L'entrée active suit la page affichée.
 - **Boutons de Google dans la barre latérale** : Créer, Aide, Paramètres, Applications Google et Compte sont regroupés en bas de la barre latérale et déclenchent les vrais boutons de Google.
 - **Menus de Google masqués** pour éviter les doublons (option désactivable). Les boutons d'origine sont rendus invisibles sans être retirés, pour que leurs menus s'ouvrent au bon endroit.
@@ -91,7 +91,7 @@ Carrousel utilise l'interface web officielle dans une vue WebKitGTK et l'habille
 ### Paquet précompilé
 
 ```sh
-sudo pacman -U carrousel-2.0.0-1-any.pkg.tar.zst
+sudo pacman -U carrousel-2.0.1-1-any.pkg.tar.zst
 ```
 
 ### Depuis les sources
@@ -245,6 +245,7 @@ Le magasin rond d'un projecteur de diapositives, dont une diapo sortie montre un
 
 ## Historique
 
+- **2.0.1** : la barre latérale ne se remplit plus des albums et catégories que Google ajoute à son menu (masqués par défaut, activables dans les préférences) ; plus de « Paramètres » en double.
 - **2.0.0** : export fiable : téléchargement confié à Google (sélection complète, vidéos, dossier verrouillé), archive extraite automatiquement dans un dossier daté d'Images ; photo ouverte téléchargée via le bouton de Google (vidéos comprises).
 - **1.9.2** : Télécharger refait : original trouvé aussi dans les images de fond, repli sur le bouton de Google ; sélection téléchargée photo par photo (plus de .zip), message unique à la fin ; alerte si rien ne démarre.
 - **1.9.1** : un seul bouton Télécharger dans les barres de la photo et de la sélection Google (celui de Google est retiré, celui de Carrousel télécharge l'original dans Images).
@@ -267,10 +268,6 @@ Le magasin rond d'un projecteur de diapositives, dont une diapo sortie montre un
 - **1.0.2** : masquage du menu latéral de Google Photos (option), inspecteur web via `CARROUSEL_INSPECTOR=1`.
 - **1.0.1** : entrée « Dossier verrouillé » dans la barre latérale.
 - **1.0.0** : première version.
-
-## Applications personnalisées
-
-- **Calculette** (calculette-1.0-1-x86_64.pkg.tar.zst) – Remplace l'application GNOME Calculator native. Installation : `sudo pacman -U calculette-1.0-1-x86_64.pkg.tar.zst`. Pensez à désinstaller `org.gnome.Calculator` et à mettre à jour le layout GNOME (voir `Sauvegardes/sauvegarde-extensions/reglages-shell.txt`) en remplaçant `org.gnome.Calculator.desktop` par `io.gitlab.shogu.Calculette.desktop`.
 
 ## Licence
 
