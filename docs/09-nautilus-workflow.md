@@ -104,17 +104,22 @@ numérotés `nom (2).ext` si le nom est déjà pris : rien n'est jamais écrasé
 
 ### Partage du travail avec Grabber
 
-Grabber télécharge ses vidéos dans `~/Téléchargements/.grabber_downloads`, un
-dossier qu'il crée et gère seul : le trieur **ne le touche jamais**. La musique
-téléchargée par Grabber va dans `~/Téléchargements/Audio`.
+Grabber télécharge ses vidéos dans son propre dossier caché `~/.grabber_downloads`,
+au dossier personnel (hors de `~/Téléchargements`). Depuis la **0.21.0** il l'y
+range directement ; avant, ce dossier vivait dans `~/Téléchargements/.grabber_downloads`.
+Le trieur **ne le touche jamais**. La musique téléchargée par Grabber va dans
+`~/Téléchargements/Audio`.
 
 ### Contenu du tri
 
 1. **Vidéos** (mp4, mkv, avi, mov, flv, wmv, mpeg, mpg, webm, m4v, ogv) : toute
    vidéo terminée trouvée dans `~/Téléchargements`, **à n'importe quelle
    profondeur**, part vers `~/Vidéos`, sous son vrai nom. Le chemin de `~/Vidéos`
-   vient de `xdg-user-dir VIDEOS` (le nom suit la langue de la session). Seuls
-   `~/.grabber_downloads` et `~/Téléchargements/Audio` sont écartés de ce tri.
+   vient de `xdg-user-dir VIDEOS` (le nom suit la langue de la session). Est
+   écarté `~/Téléchargements/Audio` (la musique de Grabber). Le trieur ignore
+   aussi, par prudence, le chemin historique `~/Téléchargements/.grabber_downloads` :
+   vide depuis la bascule vers `~/.grabber_downloads`, il reste exclu tant que des
+   fichiers d'une 0.19/0.20 pas encore masqués peuvent y traîner.
 2. **Le reste, à la racine de `~/Téléchargements` seulement** :
    - `Archives/` : zip, 7z, rar, tar, gz, xz, zst, paquets Arch `.pkg.tar.*`, **AppImage, deb, rpm** ;
    - `ISOs/` : iso, img et fichiers associés ;

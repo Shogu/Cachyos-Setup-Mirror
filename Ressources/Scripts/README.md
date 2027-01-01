@@ -26,10 +26,12 @@ fin de chaque téléchargement :
 
 ## Partage du travail avec Grabber
 
-Grabber télécharge ses vidéos dans `~/Téléchargements/.grabber_downloads`, qu'il
-crée et gère seul : le trieur **ne touche jamais** à ce dossier — y prendre un
-fichier, c'est le prendre pendant l'écriture et laisser Grabber sans son fichier.
-La musique téléchargée par Grabber va dans `~/Téléchargements/Audio`.
+Grabber télécharge ses vidéos dans son propre dossier caché `~/.grabber_downloads`,
+au **dossier personnel** (hors de `~/Téléchargements`). Depuis la **0.21.0**, il
+l'y range directement ; avant, il vivait dans `~/Téléchargements/.grabber_downloads`.
+Le trieur ne touche jamais à ce territoire — y prendre un fichier, c'est le
+prendre pendant l'écriture. La musique téléchargée par Grabber va dans
+`~/Téléchargements/Audio`.
 
 Le trieur s'occupe de tout ce qui arrive dans `~/Téléchargements` par un autre
 chemin (extensions navigateur, copies à la main) : il sort les vidéos vers
@@ -52,9 +54,12 @@ déclenche le tri.
 
 1. **Vidéos** (mp4, mkv, avi, mov, flv, wmv, mpeg, mpg, webm, m4v, ogv) : toute
    vidéo terminée **dans `~/Téléchargements`, à n'importe quelle profondeur**,
-   part vers `~/Vidéos`, sous son vrai nom. Sont écartés `~/.grabber_downloads`
-   et `~/Téléchargements/Audio`. Le chemin de `~/Vidéos` vient de
-   `xdg-user-dir VIDEOS` (le nom suit la langue de la session).
+   part vers `~/Vidéos`, sous son vrai nom. Est écarté `~/Téléchargements/Audio`
+   (la musique de Grabber). Le trieur ignore aussi, par prudence, le chemin
+   historique `~/Téléchargements/.grabber_downloads` : vide depuis la bascule
+   vers `~/.grabber_downloads`, il reste exclu le temps que la 0.19/0.20 laisse
+   des fichiers pas encore masqués traîner dans l'ancien dossier. Le chemin de
+   `~/Vidéos` vient de `xdg-user-dir VIDEOS` (le nom suit la langue de la session).
 2. **Le reste, à la racine de `~/Téléchargements` seulement**, trié par type :
    Archives, Archives (paquets/AppImage), ISOs, Documents, Code, Pictures,
    Audio.
