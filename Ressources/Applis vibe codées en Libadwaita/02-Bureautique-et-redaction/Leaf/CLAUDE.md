@@ -5,14 +5,15 @@ Traitement de texte GNOME en Rust, GTK4/libadwaita, basé sur **Leaf** de
 moteur documentaire est **WordCraft** (rev
 `62943b41be4b0a51aec895e7b52c35104e2418c8`). C'est la version personnelle de
 l'utilisatrice : interface et correcteur **en français**, barre d'outils en
-haut, règle fixe, page toujours claire, OCR des images, bouton Mise en page,
-Nouvel onglet, ouverture des PDF (OCR si scan), livret de séquence, frise
-chronologique, « Enregistrer en DOCX et PDF ». La documentation utilisateur de
+haut (îlots nommés), règle fixe, page toujours claire, OCR des images, bouton
+Mise en page, Nouvel onglet / Ouvrir, ouverture des PDF (OCR si scan), livret
+de séquence, frise chronologique, « Enregistrer en DOCX et PDF », PDF allégés à
+l'export, double clic sur le titre pour nommer. La documentation utilisateur de
 référence est le [README Leaf](README.md).
 
 ## État du dossier
 
-- Paquet livré : `leaf-0.1.0.beta.1-9-x86_64.pkg.tar.zst` (`pkgname=leaf`,
+- Paquet livré : `leaf-0.1.0.beta.1-14-x86_64.pkg.tar.zst` (`pkgname=leaf`,
   app id `io.github.frandavid100.leaf`, commande `leaf`, binaire installé sous
   `/opt/leaf/bin/leaf` via le lien `/usr/bin/leaf`). Licence GPL-3.0-or-later.
 - Purpose perso : le moteur WordCraft n'est **pas** modifié — seul l'hôte GTK
@@ -22,7 +23,7 @@ référence est le [README Leaf](README.md).
   nouvelle version), `leaf-ogu.patch` (diff de la branche `barre-en-haut` sur
   `main`), le catalogue `fr.po` (traduction française) et les icônes
   `icone-leaf*.svg`.
-- README et `docs/11` doivent être alignés sur le paquet 0.1.0.beta.1-9.
+- README et `docs/11` doivent être alignés sur le paquet 0.1.0.beta.1-14.
 
 ## Architecture et compilation
 

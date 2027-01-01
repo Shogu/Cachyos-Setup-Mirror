@@ -1,9 +1,8 @@
 [Unit]
-Description=Surveille Téléchargements et Téléchargements/VDH
+Description=Surveille Téléchargements
 
 [Path]
 PathChanged=%h/Téléchargements
-PathChanged=%h/Téléchargements/VDH
 Unit=Trieur.service
 
 [Install]

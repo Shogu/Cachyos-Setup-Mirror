@@ -561,16 +561,16 @@ sudo pacman -U "Ressources/Applis vibe codées en Libadwaita/02-Bureautique-et-r
 
 ### 11.52 — Leaf
 
-**Leaf** (paquet **0.1.0.beta.1-9**) est un traitement de texte GNOME en Rust, GTK4/libadwaita, basé sur **Leaf** de frandavid100/leaf (GPL-3.0), dont le moteur documentaire est **WordCraft**. C'est la version personnelle : aucun changement au moteur, seul l'hôte GTK (`src/gnome/*`) est modifié. Il ouvre et enregistre les fichiers Word (docx) et LibreOffice (odt).
+**Leaf** (paquet **0.1.0.beta.1-14**) est un traitement de texte GNOME en Rust, GTK4/libadwaita, basé sur **Leaf** de frandavid100/leaf (GPL-3.0), dont le moteur documentaire est **WordCraft**. C'est la version personnelle : aucun changement au moteur, seul l'hôte GTK (`src/gnome/*`) est modifié. Il ouvre et enregistre les fichiers Word (docx) et LibreOffice (odt).
 
-- **Français** : interface et correcteur d'orthographe en français, catalogue gettext `leaf` (langue du système en anglais, espagnol et français).
-- **Barre d'outils en haut**, allégée (sans le bouton de style « Normal » ni barre de défilement) ; **règle toujours visible**, aux couleurs de GNOME, sans recouvrir le texte.
-- **Zoom à 125 %** à chaque ouverture et **texte justifié** pour les nouveaux documents.
+- **Français** : interface et correcteur d'orthographe en français, catalogue gettext `leaf` (langue du système en anglais, espagnol et français) — correcteur toujours en français, quelle que soit la langue marquée dans le fichier.
+- **Barre d'outils en haut** en **îlots nommés** (Caractères, Paragraphe, Insérer, Page), allégée (sans le bouton de style « Normal » ni barre de défilement) ; **règle toujours visible**, aux couleurs de GNOME, sans recouvrir le texte.
+- **Zoom à 125 %** à chaque ouverture et **texte justifié** pour les nouveaux documents ; zoom réglable dans la barre d'outils (loupe −, valeur, loupe +) et recherche dans « Personnaliser la barre d'outils ».
 - **Page toujours claire**, même en thème sombre.
-- **Lecture du texte d'une image** (OCR Tesseract français) : bouton « Ajouter son texte » après insertion d'une image ; Ctrl+Z retire le texte.
-- Bouton **Nouvel onglet** à côté d'Annuler.
+- **Lecture du texte d'une image** (OCR Tesseract français) : bouton « Ajouter son texte » après insertion d'une image ; Ctrl+Z retire le texte. Les **images insérées sont déplaçables** tout de suite (habillage Carré).
+- Bouton **Ouvrir** à côté d'Annuler (clic pour ouvrir, flèche pour un nouvel onglet) ; **double clic sur le titre** (ou l'onglet) pour nommer le document.
 - **Ouvrir un PDF** : le texte arrive dans un document modifiable (lu par OCR si c'est un scan), une page par page.
-- **Livret de séquence** (menu principal) : plusieurs documents réunis en un PDF, avec page de garde, sommaire et numéros de page.
+- **Livret de séquence** (menu principal) : plusieurs documents réunis en un PDF, avec page de garde, sommaire et numéros de page. Les **PDF sont allégés** (photos recompressées, texte toujours net).
 - Outil **Frise chronologique** (zone Insérer) : dates et événements dessinés en image, modifiable par clic droit → « Modifier la frise… ».
 - Bouton **Bordures** : encadre les paragraphes sélectionnés en un clic (un second clic enlève le cadre).
 - Outil **Mise en page** (papier, orientation paysage, marges).
@@ -580,10 +580,10 @@ sudo pacman -U "Ressources/Applis vibe codées en Libadwaita/02-Bureautique-et-r
 
 ### Installation
 
-**Paquet fourni : `leaf-0.1.0.beta.1-9-x86_64.pkg.tar.zst`**, avec l'archive `leaf-ogu-docs.zip` (README, `MEMO-TECHNIQUE.md`, `leaf-ogu.patch`, catalogue `fr.po`, icônes). Dépendances optdepend : `tesseract` + `tesseract-data-fra` (lecture du texte des images et des PDF), `poppler` + `poppler-glib` (ouverture des PDF, livret).
+**Paquet fourni : `leaf-0.1.0.beta.1-14-x86_64.pkg.tar.zst`**, avec l'archive `leaf-ogu-docs.zip` (README, `MEMO-TECHNIQUE.md`, `leaf-ogu.patch`, catalogue `fr.po`, icônes). Dépendances optdepend : `tesseract` + `tesseract-data-fra` (lecture du texte des images et des PDF), `poppler` + `poppler-glib` (ouverture des PDF, livret).
 
 ```fish
-sudo pacman -U "Ressources/Applis vibe codées en Libadwaita/02-Bureautique-et-redaction/Leaf/leaf-0.1.0.beta.1-9-x86_64.pkg.tar.zst"
+sudo pacman -U "Ressources/Applis vibe codées en Libadwaita/02-Bureautique-et-redaction/Leaf/leaf-0.1.0.beta.1-14-x86_64.pkg.tar.zst"
 ```
 
 La commande est `leaf` ; app id `io.github.frandavid100.leaf`. Depuis la racine du dépôt, l'équivalent du dossier pour résoudre les dépendances OCR :
@@ -685,11 +685,11 @@ Une réservation d'adresse IP dans la box facilite les connexions répétées. L
 
 Frontend GTK4/libadwaita minimaliste pour JDownloader 2. Il permet de récupérer des liens, sélectionner les fichiers utiles, les ajouter à la file de téléchargement et suivre les téléchargements. L'AppImage embarque son propre Java et JDownloader. Une extension complémentaire pour Vivaldi envoie les URL au logiciel via le protocole `grabber://`.
 
-**AppImage fournie : `Grabber.AppImage`** (version **0.18.0**). Le runtime est le runtime officiel AppImage **type 2**, compatible **FUSE 3**. Les sources Python (package `jd_adwaita/` seul) sont dans `grabber-0.18.0-sources.zip`.
+**AppImage fournie : `Grabber.AppImage`** (version **0.19.2**). Le runtime est le runtime officiel AppImage **type 2**, compatible **FUSE 3**. Les sources Python (package `jd_adwaita/` seul) sont dans `grabber-0.19.2-sources.zip`.
 
-Depuis la **0.16.2**, Grabber lance le trieur de Téléchargements (unité user `Trieur.service`) à la fin de chaque téléchargement, JDownloader **et** yt-dlp compris (module `jd_adwaita/sorter.py`). Demande sans effet ni erreur si le trieur n'est pas installé. C'est ce déclenchement qui remplace l'ancien `Trieur.timer` retiré (voir [9.5 — Trieur](../docs/09-nautilus-workflow.md#95--trieur-automatique-de-téléchargements)).
+Grabber télécharge ses vidéos dans `~/Téléchargements/.grabber_downloads`, un dossier qu'il crée et gère seul ; la musique va dans `~/Téléchargements/Audio`. À la fin de chaque téléchargement (JDownloader **et** yt-dlp), Grabber lance le trieur de Téléchargements (unité user `Trieur.service`, module `jd_adwaita/sorter.py`). Demande sans effet ni erreur si le trieur n'est pas installé (voir [9.5 — Trieur](09-nautilus-workflow.md#95--trieur-automatique-de-téléchargements)).
 
-⚠️ **Renseigner le champ « Dossier après tri »** (Réglages → Téléchargements) avec **`/home/ogu/.local/share/.media-index`** : c'est là que le trieur range les vidéos. Sans cette valeur, Grabber retombe sur son défaut `~/Vidéos/.DEV` et le bouton **Lecture** / **Ouvrir le dossier** d'une vidéo déjà triée ne la retrouve plus. La **0.16.3** corrige la persistence de ce réglage (`sorted_dir` retenu au redémarrage). La **0.17.1** ajoute l'import de listes de liens `.txt` (fichier ou dossier surveillé, avec scan des `.txt` déjà présents au démarrage). La **0.18.0** repère et regroupe les liens aux noms proches (badge « rang / total »), réorganise le pied des téléchargements (en cours/en attente, vitesse, temps restant), ajoute `Ctrl+V` au niveau fenêtre pour coller des liens et adapte l'icône d'ouverture au type de fichier (lecture pour les médias, ouverture pour les documents et archives).
+La **0.17.1** ajoute l'import de listes de liens `.txt` (fichier ou dossier surveillé, avec scan des `.txt` déjà présents au démarrage). La **0.18.0** repère et regroupe les liens aux noms proches (badge « rang / total »), réorganise le pied des téléchargements (en cours/en attente, vitesse, temps restant), ajoute `Ctrl+V` au niveau fenêtre pour coller des liens et adapte l'icône d'ouverture au type de fichier. La **0.19.x** déplace la gestion du rangement vidéo dans Grabber même (module `jd_adwaita/library.py`) : les vidéos téléchargées restent dans `.grabber_downloads`, que le trieur ignore.
 
 ![Interface de Grabber](../Ressources/screenshots/vibe-coded/grabber.png)
 

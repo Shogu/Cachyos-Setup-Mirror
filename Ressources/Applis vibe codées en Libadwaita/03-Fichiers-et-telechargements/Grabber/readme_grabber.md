@@ -11,7 +11,7 @@ JDownloader 2. Elle ne cherche pas à reproduire l'interface Java ni ses
 milliers de réglages : son objectif est de trouver des liens, choisir les
 fichiers utiles, les télécharger et suivre la file.
 
-Version documentée : 0.18.0 (AppImage fournie : Grabber.AppImage ; sources Python dans grabber-0.18.0-sources.zip, package jd_adwaita seul, sans tests ni script de build).
+Version documentée : 0.19.2 (AppImage fournie : Grabber.AppImage ; sources Python dans grabber-0.19.2-sources.zip, package jd_adwaita seul, sans tests ni script de build).
 
 Ce que fait Grabber
 Interface et identité GNOME
@@ -191,25 +191,30 @@ Choix du dossier de téléchargement selon le contenu du paquet
 À l'ajout dans la file (LinkGrabber), Grabber choisit le dossier d'après ce
 que le paquet contient :
 
-- paquet qui ne contient que des vidéos : Téléchargements/VDH, sans
-  sous-dossier. Le script trieur les déplace vers
-  ~/.local/share/.media-index dès qu'elles sont terminées (VDH est surveillé
-  par Trieur.path) ;
+- paquet qui ne contient que des vidéos : Téléchargements/.grabber_downloads.
+  Grabber les laisse dans ce dossier, qu'il crée et gère seul : il n'y ajoute
+  qu'un point devant le nom une fois le fichier terminé ;
 - paquet qui ne contient que de la musique : Téléchargements/Audio pour un
   titre seul, Téléchargements/Audio/<nom du paquet> pour un album ;
-- `download_dir` est le dossier de base ; le sous-dossier (VDH ou Audio) n'est
-  ajouté que s'il n'y est pas déjà — jamais de `VDH/VDH` (`content_dir`).
 - paquet mixte : sous-dossier par nom de paquet dans Téléchargements, comme
   avant ;
 - les téléchargements yt-dlp suivent le dossier du paquet, donc les mêmes
   règles ;
-- si l'appel échoue, le paquet garde le dossier choisi par JDownloader ; les
-  vidéos sont alors récupérées par le trieur, lancé à la fin du téléchargement.
+- si l'appel échoue, le paquet garde le dossier choisi par JDownloader.
 
-### Déclenchement du tri des vidéos
+### Rangement des vidéos (0.19.x)
 
-Depuis la **0.16.2**, à la fin de chaque téléchargement (JDownloader **et**
-yt-dlp), Grabber demande le lancement du trieur de Téléchargements :
+Depuis la **0.19.x**, la gestion du rangement vidéo est dans Grabber même
+(module `jd_adwaita/library.py`). Grabber télécharge ses vidéos dans
+`~/Téléchargements/.grabber_downloads` et les y laisse : un fichier terminé ne
+bouge jamais, son chemin est toujours connu, et le bouton de lecture reste
+fiable. Seul le trieur de Téléchargements est concerné par ce dossier : il
+l'ignore (voir `docs/09`).
+
+### Déclenchement du tri
+
+À la fin de chaque téléchargement (JDownloader **et** yt-dlp), Grabber demande
+le lancement du trieur de Téléchargements :
 
 ```python
 systemctl --user start --no-block Trieur.service
@@ -217,9 +222,9 @@ systemctl --user start --no-block Trieur.service
 
 Appel réalisé par le module `jd_adwaita/sorter.py` (`request_sort()`). Si le
 trieur n'est pas installé, la demande est silencieusement ignorée : aucune
-erreur n'est affichée. C'est ce mécanisme qui remplace l'ancien `Trieur.timer`
-(filet périodique), désormais retiré : toute vidéo terminée, même tombée dans un
-sous-dossier de paquet JDownloader, déclenche le tri dès sa fin.
+erreur n'est affichée. Le trieur sort vers `~/Vidéos` les vidéos qui arrivent
+dans `~/Téléchargements` par un autre chemin, et ignore `.grabber_downloads` et
+`Audio`.
 
 ### Import de listes de liens (.txt) — 0.17.1
 
@@ -234,20 +239,6 @@ Depuis la **0.17.1**, Grabber peut importer des URL depuis des fichiers texte :
 - **Ctrl+V** au niveau de la fenêtre colle des liens du presse-papiers sans passer par le champ de saisie (sans effets sur les champs de texte focalisés).
 - **Icône d'ouverture selon le type** : triangle de lecture pour les médias, icône d'ouverture pour les documents et archives.
 - Le renifleur WebKitGTK 6.0 (facultatif), yt-dlp et JDownloader forment la chaîne de téléchargement ; voir le README des sources et ses journaux `~/.cache/jd-adwaita/webkit-*.log`.
-
-⚠️ **Rappel de configuration — champ « Dossier après tri ».** Le trieur range les
-vidéos dans `~/.local/share/.media-index`. Le bouton Lecture et « Ouvrir le
-dossier » d'un téléchargement terminé regardent dans ce même dossier (`sorted_dir`).
-Si ce champ est vide, Grabber utilise son défaut `~/Vidéos/.DEV` (introuvable) et
-ne retrouve plus les vidéos déplacées. Sous **Réglages → groupe Téléchargements →
-« Dossier après tri »**, renseigner **`~/.local/share/.media-index`** (sans
-coller le `~`, écrire le chemin complet). Sans cette valeur, « Ouvrir le dossier »
-pointe vers le dossier de téléchargement, vidé par le tri.
-
-Note **0.16.3** : ce réglage persiste désormais vraiment. Avant, `sorted_dir`,
-absent du dictionnaire des clés connues de `Config.load`, était écrit puis
-**oublié au redémarrage** — d'où un bouton Lecture qui semblait cesser de
-fonctionner après un passage. La valeur est maintenant retenue.
 
 Les données mutables de JDownloader sont conservées dans :
 

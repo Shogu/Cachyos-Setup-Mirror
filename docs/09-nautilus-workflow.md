@@ -87,28 +87,48 @@ Rouvrir Nautilus et vérifier la présence des deux modèles dans le menu de cr�
 
 ## 9.5 — Trieur automatique de Téléchargements
 
-Le script `trieur` range les téléchargements. Il est déclenché de plusieurs façons :
+Le script `trieur` range ce qui arrive dans `~/Téléchargements`. Il est
+déclenché de plusieurs façons :
 
-- **`Trieur.path`** surveille `~/Téléchargements` et `~/Téléchargements/VDH` : dès qu'un fichier arrive ou change dans l'un des deux, il déclenche le service.
-- **Grabber ≥ 0.16.2** lance `Trieur.service` dès qu'un téléchargement se termine (JDownloader **et** yt-dlp), même quand le fichier tombe dans un sous-dossier de paquet — c'est ce qui remplace l'ancien `Trieur.timer`.
-- **Le script lui-même** se relance 30 s plus tard si une vidéo était encore en cours d'écriture (détectée par la fonction `busy`) ; une seule relance en attente à la fois (unit `trieur-relance`).
+- **`Trieur.path`** surveille `~/Téléchargements` : dès qu'un fichier y est posé
+  ou modifié, il déclenche le service.
+- **Grabber** lance `Trieur.service` dès qu'un téléchargement se termine
+  (JDownloader **et** yt-dlp), même quand le fichier tombe dans un sous-dossier
+  de paquet.
+- **Le script lui-même** se relance 30 s plus tard si une vidéo était encore en
+  cours d'écriture (détectée par la fonction `busy`) ; une seule relance en
+  attente à la fois (unit `trieur-relance`).
 
-`Trieur.service` exécute le script immédiatement. Tous les fichiers sont numérotés `nom (2).ext` si le nom est déjà pris : rien n'est jamais écrasé.
+`Trieur.service` exécute le script immédiatement. Tous les fichiers sont
+numérotés `nom (2).ext` si le nom est déjà pris : rien n'est jamais écrasé.
 
-Rangement à la **racine** de `~/Téléchargements` :
+### Partage du travail avec Grabber
 
-- `Archives/` : zip, 7z, rar, tar, gz, xz, zst, paquets Arch `.pkg.tar.*`, **AppImage, deb, rpm** (y compris les doublons renommés en `.pkg (1).tar.zst`).
-- `Audio/` : mp3, flac, opus, ogg, m4a, wav…
-- `Code/` : md, json, yaml, sh, fish, py, js, conf…
-- `Documents/` : pdf, odt, docx, xlsx, pptx, txt et ebooks (epub, mobi, azw3, cbz, cbr…).
-- `Pictures/` : jpg, png, webp, avif, svg…
-- `ISOs/` : iso, img et fichiers associés.
+Grabber télécharge ses vidéos dans `~/Téléchargements/.grabber_downloads`, un
+dossier qu'il crée et gère seul : le trieur **ne le touche jamais**. La musique
+téléchargée par Grabber va dans `~/Téléchargements/Audio`.
 
-Rangement des **vidéos** (mp4, mkv, avi, mov, flv, wmv, mpeg, mpg, webm, m4v, ogv) : toute vidéo terminée trouvée dans `~/Téléchargements` (racine, `VDH/`, sous-dossiers JDownloader) part dans le **dossier-cache** `~/.local/share/.media-index`, caché d'Internet et hors de `~/Vidéos`. En arrivant, son nom prend un point devant : `Film.mp4` devient `.Film.mp4` (les points/soulignés de tête sont retirés d'abord, pour ne jamais produire un `._` ignoré par le lecteur de la TV). Les fichiers et sous-dossiers déposés dans ce dossier par un autre chemin reçoivent le même point au passage suivant. Après un départ, les dossiers vidés sont supprimés en remontant jusqu'à `Téléchargements` (`Téléchargements` et `VDH` sont toujours gardés).
+### Contenu du tri
 
-Sont ignorées pendant le tri (vidéo pas encore finie) : fichiers accompagnés d'un `.part`, `.ytdl` ou `.crdownload`, morceaux intermédiaires de yt-dlp (`.f137.mp4`, `.part-Frag…`), fichiers cachés. Le test d'écriture se fait par la fonction `busy` : filet `.part/.ytdl/.crdownload`, puis `lsof`/`fuser` (un processus tient le fichier), puis deux mesures de taille à une seconde d'intervalle. Une vidéo en cours d'écriture déclenche une relance 30 s plus tard.
+1. **Vidéos** (mp4, mkv, avi, mov, flv, wmv, mpeg, mpg, webm, m4v, ogv) : toute
+   vidéo terminée trouvée dans `~/Téléchargements`, **à n'importe quelle
+   profondeur**, part vers `~/Vidéos`, sous son vrai nom. Le chemin de `~/Vidéos`
+   vient de `xdg-user-dir VIDEOS` (le nom suit la langue de la session). Seuls
+   `~/.grabber_downloads` et `~/Téléchargements/Audio` sont écartés de ce tri.
+2. **Le reste, à la racine de `~/Téléchargements` seulement** :
+   - `Archives/` : zip, 7z, rar, tar, gz, xz, zst, paquets Arch `.pkg.tar.*`, **AppImage, deb, rpm** ;
+   - `ISOs/` : iso, img et fichiers associés ;
+   - `Documents/` : pdf, odt, docx, xlsx, pptx, txt et ebooks (epub, mobi, azw3, cbz, cbr…) ;
+   - `Code/` : md, json, yaml, sh, fish, py, js, conf… ;
+   - `Pictures/` : jpg, png, webp, avif, svg… ;
+   - `Audio/` : mp3, flac, opus, ogg, m4a, wav…
 
-> **Grabber** : renseigner dans ses Réglages (groupe Téléchargements → **« Dossier après tri »**) le chemin **`/home/ogu/.local/share/.media-index`**. C'est là que le trieur range les vidéos ; sans cette valeur, Grabber utilise son défaut `~/Vidéos/.DEV` et le bouton Lecture / « Ouvrir le dossier » d'une vidéo déjà triée ne la retrouve pas.
+Sont ignorées pendant le tri (vidéo pas encore finie) : fichiers accompagnés
+d'un `.part`, `.ytdl` ou `.crdownload`, morceaux intermédiaires de yt-dlp
+(`.f137.mp4`, `.part-Frag…`), fichiers cachés. Le test d'écriture se fait par la
+fonction `busy` : filet `.part/.ytdl/.crdownload`, puis `lsof`/`fuser` (un
+processus tient le fichier), puis deux mesures de taille à une seconde
+d'intervalle. Une vidéo en cours d'écriture déclenche une relance 30 s plus tard.
 
 ### Installation
 
@@ -124,33 +144,14 @@ systemctl --user enable --now Trieur.path
 
 Les unités sont fournies dans le dépôt : [`Scripts/Trieur.path`](../Ressources/Scripts/Trieur.path), [`Scripts/Trieur.service`](../Ressources/Scripts/Trieur.service).
 
-Installer aussi **Grabber ≥ 0.16.2** (voir [11.2](11-applications-vibe-coded.md#112--grabber)) : c'est lui qui déclenche le tri à la fin de chaque téléchargement, en remplacement de l'ancien `Trieur.timer`.
+Installer aussi **Grabber** (voir [11.2](11-applications-vibe-coded.md#112--grabber)) : c'est lui qui déclenche le tri à la fin de chaque téléchargement.
 
-`Trieur.path` (surveille Téléchargements et VDH) :
+`Trieur.path` ne surveille que `~/Téléchargements` :
 
 ```ini
 [Path]
 PathChanged=%h/Téléchargements
-PathChanged=%h/Téléchargements/VDH
 Unit=Trieur.service
-```
-
-⚠️ **Ancien timer à retirer** (s'il est encore présent) :
-
-```fish
-systemctl --user disable --now Trieur.timer
-rm ~/.config/systemd/user/Trieur.timer
-systemctl --user daemon-reload
-```
-
-### Migration d'une installation existante
-
-Le dossier historique `~/Vidéos/.DEV` (vidéos déjà rangées) : le déplacer une fois à la main vers `~/.local/share/.media-index`, puis supprimer `~/Vidéos/.DEV`. Le trieur ajoute ensuite le point aux noms qui ne l'ont pas.
-
-```fish
-mkdir -p ~/.local/share/.media-index
-mv ~/Vidéos/.DEV/* ~/Vidéos/.DEV/.* ~/.local/share/.media-index/ 2>/dev/null; or true
-rmdir ~/Vidéos/.DEV
 ```
 
 ### Vérification et gestion

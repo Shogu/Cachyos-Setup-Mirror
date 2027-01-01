@@ -1,41 +1,39 @@
 # Trieur automatique de Téléchargements
 
-Le script `trieur` range automatiquement ce qui arrive dans `~/Téléchargements`.
-Il est déclenché par les unités systemd utilisateur fournies dans ce dossier,
-**et par Grabber** à la fin de chaque téléchargement :
+Le script `trieur` range ce qui arrive dans `~/Téléchargements`. Il est
+déclenché par l'unité systemd utilisateur `Trieur.path`, **et par Grabber** à la
+fin de chaque téléchargement :
 
-| Fichier | Unités | Rôle |
+| Fichier | Unité | Rôle |
 | --- | --- | --- |
 | `trieur` | — | Le script (logique de tri) |
 | `Trieur.path` | `path` | Déclencheur « à chaud » |
 | `Trieur.service` | `service` | Le travail lui-même (oneshot) |
 
-- `Trieur.path` surveille `~/Téléchargements` **et** `~/Téléchargements/VDH`.
-  Dès qu'un fichier y est posé ou modifié, il déclenche `Trieur.service`.
-- `Trieur.service` exécute le script immédiatement (plus aucun `sleep` au
-  démarrage ; les fichiers en cours d'écriture sont gérés par la fonction
-  `busy`, cf. plus bas). L'unité tolère les rafales de démarrage
-  (`StartLimitIntervalSec=15s`, `StartLimitBurst=100`) pour éviter qu'un pic
-  de téléchargements simultanés ne la passe en `failed` (`start-limit-hit`).
-- **Grabber ≥ 0.16.2** déclenche `Trieur.service` (`systemctl --user start --no-block
+- `Trieur.path` surveille `~/Téléchargements`. Dès qu'un fichier y est posé ou
+  modifié, il déclenche `Trieur.service`.
+- `Trieur.service` exécute le script immédiatement. L'unité tolère les rafales
+  de démarrage (`StartLimitIntervalSec=15s`, `StartLimitBurst=100`) pour éviter
+  qu'un pic de téléchargements simultanés ne la passe en `failed`
+  (`start-limit-hit`).
+- **Grabber** déclenche `Trieur.service` (`systemctl --user start --no-block
   Trieur.service`) dès qu'un téléchargement se termine, par JDownloader **et**
   par yt-dlp. Si le trieur n'est pas installé, cette demande est sans effet
-  (aucune erreur affichée). Cela remplace l'ancien `Trieur.timer` (filet de
-  sécurité périodique toutes les 2 minutes), qui est **retiré**.
+  (aucune erreur affichée).
 - Enfin, le script se **relance lui-même** 30 s plus tard si une vidéo était
   encore **en cours d'écriture** (détectée par la fonction `busy`, cf. plus bas).
   Une seule relance en attente à la fois (unit `trieur-relance`).
 
-## Comment une vidéo JDownloader est rangée sans le timer
+## Partage du travail avec Grabber
 
-Autrefois, un `Trieur.timer` repassait toutes les 2 minutes pour rattraper les
-vidéos tombées dans un **sous-dossier de paquet créé par JDownloader** (`.path`
-ne voit que la racine et VDH), et les paquets dont Grabber n'avait pas pu choisir
-le dossier de destination.
+Grabber télécharge ses vidéos dans `~/Téléchargements/.grabber_downloads`, qu'il
+crée et gère seul : le trieur **ne touche jamais** à ce dossier — y prendre un
+fichier, c'est le prendre pendant l'écriture et laisser Grabber sans son fichier.
+La musique téléchargée par Grabber va dans `~/Téléchargements/Audio`.
 
-Ce besoin est désormais couvert par **Grabber 0.16.2**, qui lance `Trieur.service`
-à la fin de chaque téléchargement — même quand le fichier atterrit dans un
-sous-dossier. Le timer n'est donc plus nécessaire et a été supprimé.
+Le trieur s'occupe de tout ce qui arrive dans `~/Téléchargements` par un autre
+chemin (extensions navigateur, copies à la main) : il sort les vidéos vers
+`~/Vidéos`, sous leur vrai nom, et trie le reste par type.
 
 ## Installation
 
@@ -47,28 +45,22 @@ systemctl --user daemon-reload
 systemctl --user enable --now Trieur.path
 ```
 
-Installer aussi Grabber ≥ 0.16.2 (voir `docs/11`) pour que chaque téléchargement
-déclenche le tri — c'est le remplaçant du timer.
-
-## Suppression de l'ancien timer (migration)
-
-Si l'ancien `Trieur.timer` est encore présent :
-
-```fish
-systemctl --user disable --now Trieur.timer
-rm ~/.config/systemd/user/Trieur.timer
-systemctl --user daemon-reload
-```
+Installer aussi Grabber (voir `docs/11`) pour que chaque téléchargement
+déclenche le tri.
 
 ## Contenu du tri
 
-- **Racine de `~/Téléchargements`** : tri par type (Archives, Audio, Code,
-  Documents, Pictures, ISOs, Paquets Arch/AppImage/deb/rpm).
-- **Vidéos** (mp4, mkv, avi, mov, flv, wmv, mpeg, mpg, webm, m4v, ogv) : toute
-  vidéo terminée dans `~/Téléchargements` part vers `~/.local/share/.media-index`
-  avec un point devant le nom (`.Film.mp4`), dossier-cache hors de `~/Vidéos`.
-- **Destination** : `~/.local/share/.media-index` (variable `DEV` en tête du
-  script) ; l'ancien `~/Vidéos/.DEV` y est déplacé une fois à la main.
+1. **Vidéos** (mp4, mkv, avi, mov, flv, wmv, mpeg, mpg, webm, m4v, ogv) : toute
+   vidéo terminée **dans `~/Téléchargements`, à n'importe quelle profondeur**,
+   part vers `~/Vidéos`, sous son vrai nom. Sont écartés `~/.grabber_downloads`
+   et `~/Téléchargements/Audio`. Le chemin de `~/Vidéos` vient de
+   `xdg-user-dir VIDEOS` (le nom suit la langue de la session).
+2. **Le reste, à la racine de `~/Téléchargements` seulement**, trié par type :
+   Archives, Archives (paquets/AppImage), ISOs, Documents, Code, Pictures,
+   Audio.
+
+Tous les fichiers sont numérotés `nom (2).ext` si le nom est déjà pris : rien
+n'est jamais écrasé.
 
 ## Comment le script décide-t-il qu'une vidéo est finie ?
 
