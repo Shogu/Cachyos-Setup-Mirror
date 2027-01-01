@@ -2,7 +2,8 @@
 
 Icônes, lanceurs, dossiers, apparence du bureau et applications au démarrage, dans une seule appli GTK4/libadwaita.
 Paquet, commande et données : `editeur-bureau`. S'appelait **Iconostase** jusqu'à la **0.3.2**, puis **Éditeur Bureau**
-en **0.4.0** ; depuis la **0.4.1** le nom affiché est **Bureau**.
+en **0.4.0** ; depuis la **0.4.1** le nom affiché est **Bureau**. La **0.4.2** renomme les sauvegardes exportées en
+`BACKUP-Bureau-*`.
 Application adaptée à GNOME 50/51. Dérivée de Libre Menu Editor ; les réglages d'apparence reprennent des clés de
 **GNOME Tweaks** (© 2011 John Stowers, GPL-3.0). Usage strictement personnel.
 
@@ -23,7 +24,7 @@ Depuis la **0.3.0**, l'appli reprend les réglages relevés dans **GNOME Tweaks*
 ## Installation
 
 ```sh
-sudo pacman -U editeur-bureau-0.4.1-1-any.pkg.tar.zst
+sudo pacman -U editeur-bureau-0.4.2-1-any.pkg.tar.zst
 ```
 
 Dépendances : `python`, `python-gobject`, `gtk4`, `libadwaita`, `gdk-pixbuf2`, `gsettings-desktop-schemas`, `librsvg`.
@@ -132,11 +133,11 @@ nécessiter un redémarrage de Nautilus pour rafraîchir l'affichage.
 ## Sauvegardes
 
 Deux archives séparées, un seul « Importer une sauvegarde… » qui reconnaît laquelle c'est. Deux sauvegardes sont
-rangées dans le sous-dossier [Backup icones](Backup%20icones/) (exportées depuis Bureau 0.4.1) :
+rangées dans le sous-dossier [Backup icones](Backup%20icones/) (exportées depuis Bureau 0.4.2) :
 
-- `editeur-icones-2026-12-30.tar.gz` : icônes, lanceurs, dossiers.
-- `editeur-bureau-2026-12-30.tar.gz` : réglages d'apparence modifiés, entrées de démarrage, scripts qu'elles lancent
-  et fond d'écran quand ils sont dans le dossier personnel. Les thèmes installés par paquet n'y sont pas.
+- `BACKUP-Bureau-icones-2027-01-01.tar.gz` : icônes, lanceurs, dossiers.
+- `BACKUP-Bureau-Réglages-2027-01-01.tar.gz` : réglages d'apparence modifiés, entrées de démarrage, scripts qu'elles
+  lancent et fond d'écran quand ils sont dans le dossier personnel. Les thèmes installés par paquet n'y sont pas.
 
 Les archives **Iconostase** de version antérieure restent **importables** par l'appli. À l'import, un résumé
 s'affiche avant de restaurer. Les dossiers Dropbox gardent « Recréer s'il manque » désactivé pour ne pas devancer le
@@ -197,6 +198,7 @@ pas d'appels shell évitables (seul `gtk-update-icon-cache` reste, faute d'API).
 
 ## Versions
 
+- **0.4.2** : sauvegardes exportées renommées `BACKUP-Bureau-{icones|Réglages}-DATE.tar.gz` (au lieu d'`editeur-*`).
 - **0.4.1** : nom affiché « Bureau » (raccourci d'Éditeur Bureau).
 - **0.4.0** : renommée Éditeur Bureau, nouvelles icônes, masquée du lanceur, migration automatique des données
   d'iconostase.

@@ -287,7 +287,7 @@ Utiliser ce setup d’icônes d’applications et de dossiers afin de conserver 
 
 ### Bureau — icônes, dossiers, lanceurs, apparence et démarrage
 
-**Bureau** (paquet `editeur-bureau`, version **0.4.1**, ex-**Iconostase** puis ex-**Éditeur Bureau**) est l’application GNOME du setup dédiée aux icônes des applications installées, à la personnalisation des dossiers, à l’édition des lanceurs `.desktop`, et aux réglages d’**apparence** (polices, curseur, icônes, thème GTK3, fond d’écran, barre de titre) et au **démarrage** (entrées `~/.config/autostart` et services `/etc/xdg/autostart`). Elle reprend les clés de **GNOME Tweaks**, qui peut donc être désinstallé.
+**Bureau** (paquet `editeur-bureau`, version **0.4.2**, ex-**Iconostase** puis ex-**Éditeur Bureau**) est l’application GNOME du setup dédiée aux icônes des applications installées, à la personnalisation des dossiers, à l’édition des lanceurs `.desktop`, et aux réglages d’**apparence** (polices, curseur, icônes, thème GTK3, fond d’écran, barre de titre) et au **démarrage** (entrées `~/.config/autostart` et services `/etc/xdg/autostart`). Elle reprend les clés de **GNOME Tweaks**, qui peut donc être désinstallé.
 
 Le dossier [Bureau](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/04-Bureau-et-personnalisation/Bureau/) regroupe son paquet, ses sources, ses sauvegardes et son README. La procédure de [refonte des icônes et de restauration de la sauvegarde](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/04-Bureau-et-personnalisation/Bureau/README.md#circuit-de-refonte-dicones) décrit aussi le kit qui réapplique les icônes aux dossiers de cours synchronisés dans Dropbox.
 
@@ -301,8 +301,8 @@ L’ordre compte :
 1. Installer les thèmes : `adw-gtk3` et les curseurs phinger.
 2. Installer Bureau : `sudo pacman -U editeur-bureau-*.pkg.tar.zst`.
 3. Lancer `editeur-bureau`, puis menu, « Importer une sauvegarde… », une fois par archive :
-   - `editeur-icones-DATE.tar.gz` : icônes, lanceurs, dossiers ;
-   - `editeur-bureau-DATE.tar.gz` : apparence et applis au démarrage.
+   - `BACKUP-Bureau-icones-DATE.tar.gz` : icônes, lanceurs, dossiers ;
+   - `BACKUP-Bureau-Réglages-DATE.tar.gz` : apparence et applis au démarrage.
 4. Installer Dropbox et **attendre la fin de la synchronisation** : le script ignore les dossiers absents.
 5. Fermer Bureau, puis poser les icônes :
    ```sh

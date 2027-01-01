@@ -104,7 +104,7 @@ Voir [11.32 — Polaroid](11-applications-vibe-coded.md#1132--polaroid) pour les
 - **Pacto** : installer [le gestionnaire maison des fichiers `.pacnew` et `.pacsave`](11-applications-vibe-coded.md#119--pacto).
 - **Radar** : installer [l’outil maison de recherche de fichiers](11-applications-vibe-coded.md#1110--radar).
 - **Silo** : installer [l’interface maison du dépôt GitLab](11-applications-vibe-coded.md#1111--silo).
-- **Bureau** : application unifiée (version **0.4.1**, ex-Iconostase / ex-Éditeur Bureau ; paquet `editeur-bureau`) pour les icônes des applications, les dossiers, les lanceurs `.desktop`, les réglages d’apparence et le démarrage — elle reprend les clés de **GNOME Tweaks** (désinstallable) et remplace les anciens outils Icônes UI et PLACES ([présentation](11-applications-vibe-coded.md#1125--bureau)).
+- **Bureau** : application unifiée (version **0.4.2**, ex-Iconostase / ex-Éditeur Bureau ; paquet `editeur-bureau`) pour les icônes des applications, les dossiers, les lanceurs `.desktop`, les réglages d’apparence et le démarrage — elle reprend les clés de **GNOME Tweaks** (désinstallable) et remplace les anciens outils Icônes UI et PLACES ([présentation](11-applications-vibe-coded.md#1125--bureau)).
 - **Sismographe** : installer [l’outil maison d’analyse du démarrage et des journaux](11-applications-vibe-coded.md#1113--sismographe).
 - **Snapper GTK4** : installer [l’interface GTK4/libadwaita pour Snapper et Limine](11-applications-vibe-coded.md#1114--snapper-gtk4).
 
