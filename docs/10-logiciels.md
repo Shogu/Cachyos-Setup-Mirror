@@ -36,7 +36,7 @@ Vérifier dans fish : `echo $PYTHONPYCACHEPREFIX` doit afficher `/home/ogu/.cach
 
 - **Maquette** : éditeur et outil de mise en page PDF GTK4/libadwaita pour assembler, réordonner, recadrer, annoter par ajout de texte et préparer des brochures ou livrets. Voir [11.34 — Maquette](11-applications-vibe-coded.md#1134--maquette) ; paquet local dans [son dossier](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/02-Bureautique-et-redaction/Maquette/).
 
-- **Dactylo** : installer [le traitement de texte GTK4/libadwaita](11-applications-vibe-coded.md#1124--dactylo), en version 0.21.3 : aperçu paginé en direct, OCR français pour images/PDF scannés, règle graduée, export PDF et prise en charge des puces personnalisées et des tableaux DOCX. Voir [11.24 — Dactylo](11-applications-vibe-coded.md#1124--dactylo).
+- **Dactylo** : installer [le traitement de texte GTK4/libadwaita](11-applications-vibe-coded.md#1124--dactylo), en version 1.0.0 : interface et correcteur d'orthographe en français, barre d'outils en haut, OCR des images et des PDF, livret de séquence, frise chronologique, règle fixe. Voir [11.24 — Dactylo](11-applications-vibe-coded.md#1124--dactylo).
 
 - **Grille** : [visionneuse simple de fichiers tableurs, codée avec Claude](11-applications-vibe-coded.md#1123--grille).
 

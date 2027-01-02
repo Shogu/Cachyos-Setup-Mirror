@@ -11,7 +11,7 @@
 Les dossiers sont classés par usage principal. Les extensions GNOME Shell restent regroupées dans [Extensions GNOME](../Ressources/Applis%20vibe%20codées%20en%20Libadwaita/Extensions%20GNOME/).
 
 - **01 — Multimédia** : Amplifaya, Calculette, Carrousel, Chihiro, Decibel, Disquaire, SPECTACLE, Semitone, Polaroid.
-- **02 — Bureautique et rédaction** : Alexandrie, Casier, Grimoire, Grille, Dactylo, Leaf, Maquette.
+- **02 — Bureautique et rédaction** : Alexandrie, Casier, Grimoire, Grille, Dactylo, Maquette.
 - **03 — Fichiers et téléchargements** : Fret, Quai, Grabber, Valise.
 
 Les personnalisations propres à Nautilus sont désormais regroupées dans [Ressources/Logiciels/Nautilus](../Ressources/Logiciels/Nautilus/README.md) et documentées au [chapitre 9](09-nautilus-workflow.md). Le composant **Thumbnailer Sushi** a rejoint cette centralisation : son dossier et sa documentation sont regroupés avec les autres composants Nautilus, et sa section ci-dessous reste la référence de son fonctionnement.
@@ -46,7 +46,6 @@ Vérifier dans fish : `echo $PYTHONPYCACHEPREFIX` doit afficher `/home/ogu/.cach
 - [11.3 — Grimoire](#113--grimoire)
 - [11.23 — Grille](#1123--grille)
 - [11.24 — Dactylo](#1124--dactylo)
-- [11.52 — Leaf](#1152--leaf)
 - [11.30 — Alexandrie](#1130--alexandrie)
 - [11.34 — Maquette](#1134--maquette)
 - [11.38 — Casier](#1138--casier)
@@ -529,17 +528,24 @@ Pour le guide complet, voir le README de Casier dans le dossier de l’applicati
 
 ### 11.24 — Dactylo
 
-**Dactylo** (paquet **0.21.3**) est un traitement de texte GNOME en Rust, GTK4/libadwaita, basé sur `letters-core` de gtk-office-suite. Il prend en charge DOCX, ODT, Markdown, texte brut, HTML et la lecture/export PDF. Les nouveautés **0.21.2 et 0.21.3** conservent les puces personnalisées des documents (✓, ▪, ➢…, reprises avec Entrée), la taille des lignes vides et le retrait/centrage des tableaux dans les DOCX, et suppriment les lignes vides parasites des fins de section continues de LibreOffice. Les fonctions documentées depuis 0.8.0 comprennent un aperçu paginé en direct, l’OCR français (images et PDF scannés), une règle graduée, des commandes de paragraphe plus compactes, la correction orthographique globale, un mode concentration amélioré et des corrections de sélection, de défilement et de copie sur clé USB.
+**Dactylo** (paquet **1.0.0**) est un traitement de texte GNOME en Rust, GTK4/libadwaita, version personnelle (en français) dérivée du moteur documentaire **WordCraft**. Il ouvre et enregistre les fichiers Word (docx) et LibreOffice (odt), et lit le texte des PDF. Le paquet `dactylo` 1.0.0 **remplace** l'ancien Dactylo 0.21.3 (Rust/letters-core) ainsi que l'ancien paquet Leaf.
 
-### Nouveautés 0.8.1 à 0.11.0
+### Fonctions principales
 
-- **Aperçu en direct** : panneau à droite, F12 pour l’afficher/masquer, rendu différé après la frappe, suivi de la page et du curseur, clic pour positionner le curseur et double-clic pour ouvrir l’outil d’une image, frise, tableau ou cartouche. Largeur mémorisée ; panneau masqué en mode concentration et dans les onglets PDF.
-- **OCR en français** : Tesseract reconnaît le texte imprimé d’une image collée, d’un fichier image ou d’un PDF scanné. Le texte peut remplacer l’image collée, être inséré sous une image ou être copié depuis un onglet PDF. Les pages PDF sont traitées avec progression ; une opération OCR s’annule en un seul Ctrl+Z. L’écriture manuscrite et les documents complexes en plusieurs colonnes restent moins bien reconnus.
-- **Règle graduée** : Ctrl+R, graduation tous les 0,25 cm, réglage du retrait du paragraphe et lignes repères verticales.
-- **Paragraphes et orthographe** : style courant indiqué par l’icône ¶, retrait basculant, boutons dédiés d’alignement à gauche et de centrage ; « Corriger tout le document » applique la première suggestion après confirmation, avec une seule annulation.
-- **Mode concentration et interface** : page blanche plein écran, ligne en cours centrée si l’option est activée, entrée/sortie sans perdre la position du curseur. Barre d’outils plus compacte, Annuler/Rétablir à gauche, boutons d’insertion regroupés dans « + » lorsque la fenêtre est étroite.
-- **Préférences** : aperçu à droite au démarrage et bouton OCR masquable.
-- **Corrections** : la sélection est conservée lors du changement de police, taille ou couleur ; le clic dans la page ne provoque plus de remontée intempestive ; les erreurs d’enregistrement expliquent la cause probable ; la copie sur clé USB passe par des fichiers préparés localement.
+- **Français** : interface et correcteur d'orthographe en français, catalogue gettext (langue du système en anglais, espagnol et français) — correcteur toujours en français, quelle que soit la langue marquée dans le fichier.
+- **Barre d'outils en haut** en **îlots nommés** (Caractères, Paragraphe, Insérer, Page), allégée (sans le bouton de style « Normal » ni barre de défilement) ; **règle toujours visible**, aux couleurs de GNOME, sans recouvrir le texte.
+- **Zoom à 125 %** à chaque ouverture et **texte justifié** pour les nouveaux documents ; zoom réglable dans la barre d'outils (loupe −, valeur, loupe +) et recherche dans « Personnaliser la barre d'outils ». L'outil **Police** affiche le nom de la police du texte, écrit dans cette police.
+- **Page toujours claire**, même en thème sombre.
+- **Lecture du texte d'une image** (OCR Tesseract français) : bouton « Ajouter son texte » après insertion d'une image ; Ctrl+Z retire le texte. Les **images insérées sont déplaçables** tout de suite (habillage Carré).
+- Bouton **Ouvrir** à côté d'Annuler (clic pour ouvrir, flèche pour un nouvel onglet) ; **double clic sur le titre** (ou l'onglet) pour nommer le document.
+- **Ouvrir un PDF** : le texte arrive dans un document modifiable (lu par OCR si c'est un scan), une page par page.
+- **Livret de séquence** (menu principal) : plusieurs documents réunis en un PDF, avec page de garde, sommaire et numéros de page. Les **PDF sont allégés** (photos recompressées, texte toujours net).
+- Outil **Frise chronologique** (zone Insérer) : dates et événements dessinés en image, modifiable par clic droit → « Modifier la frise… ».
+- Bouton **Bordures** : encadre les paragraphes sélectionnés en un clic (un second clic enlève le cadre).
+- Outil **Mise en page** (papier, orientation paysage, marges).
+- **Exporter → Enregistrer en DOCX et PDF** : enregistre le document et crée, à côté, le PDF du même nom.
+
+**Icône** : machine à écrire.
 
 ### Modèles fournis
 
@@ -553,40 +559,13 @@ L’archive se trouve dans `Ressources/Applis vibe codées en Libadwaita/02-Bure
 
 ### Installation
 
-**Paquet fourni : `dactylo-0.21.3-1-x86_64.pkg.tar.zst`** (remplace l’ancien paquet `samizdat`), avec ses sources `dactylo-0.21.3-sources.tar.gz`. Les dépendances OCR `tesseract` et `tesseract-data-fra` sont déclarées.
+**Paquet fourni : `dactylo-1.0.0-2-x86_64.pkg.tar.zst`**, avec ses sources `dactylo-1.0.0-sources.tar.gz`. Il **remplace** l'ancien paquet Dactylo 0.21.3 et l'ancien paquet `leaf`. Dépendances optdepend : `tesseract` + `tesseract-data-fra` (lecture du texte des images et des PDF), `poppler` + `poppler-glib` (ouverture des PDF, livret), `ghostscript` (PDF allégés).
 
 ```fish
-sudo pacman -U "Ressources/Applis vibe codées en Libadwaita/02-Bureautique-et-redaction/Dactylo/dactylo-0.21.3-1-x86_64.pkg.tar.zst"
+sudo pacman -U "Ressources/Applis vibe codées en Libadwaita/02-Bureautique-et-redaction/Dactylo/dactylo-1.0.0-2-x86_64.pkg.tar.zst"
 ```
 
-### 11.52 — Leaf
-
-**Leaf** (paquet **0.1.0.beta.1-14**) est un traitement de texte GNOME en Rust, GTK4/libadwaita, basé sur **Leaf** de frandavid100/leaf (GPL-3.0), dont le moteur documentaire est **WordCraft**. C'est la version personnelle : aucun changement au moteur, seul l'hôte GTK (`src/gnome/*`) est modifié. Il ouvre et enregistre les fichiers Word (docx) et LibreOffice (odt).
-
-- **Français** : interface et correcteur d'orthographe en français, catalogue gettext `leaf` (langue du système en anglais, espagnol et français) — correcteur toujours en français, quelle que soit la langue marquée dans le fichier.
-- **Barre d'outils en haut** en **îlots nommés** (Caractères, Paragraphe, Insérer, Page), allégée (sans le bouton de style « Normal » ni barre de défilement) ; **règle toujours visible**, aux couleurs de GNOME, sans recouvrir le texte.
-- **Zoom à 125 %** à chaque ouverture et **texte justifié** pour les nouveaux documents ; zoom réglable dans la barre d'outils (loupe −, valeur, loupe +) et recherche dans « Personnaliser la barre d'outils ».
-- **Page toujours claire**, même en thème sombre.
-- **Lecture du texte d'une image** (OCR Tesseract français) : bouton « Ajouter son texte » après insertion d'une image ; Ctrl+Z retire le texte. Les **images insérées sont déplaçables** tout de suite (habillage Carré).
-- Bouton **Ouvrir** à côté d'Annuler (clic pour ouvrir, flèche pour un nouvel onglet) ; **double clic sur le titre** (ou l'onglet) pour nommer le document.
-- **Ouvrir un PDF** : le texte arrive dans un document modifiable (lu par OCR si c'est un scan), une page par page.
-- **Livret de séquence** (menu principal) : plusieurs documents réunis en un PDF, avec page de garde, sommaire et numéros de page. Les **PDF sont allégés** (photos recompressées, texte toujours net).
-- Outil **Frise chronologique** (zone Insérer) : dates et événements dessinés en image, modifiable par clic droit → « Modifier la frise… ».
-- Bouton **Bordures** : encadre les paragraphes sélectionnés en un clic (un second clic enlève le cadre).
-- Outil **Mise en page** (papier, orientation paysage, marges).
-- **Exporter → Enregistrer en DOCX et PDF** : enregistre le document et crée, à côté, le PDF du même nom.
-
-**Icône** : machine à écrire redessinée (celle de Dactylo), installée sous le nom de Leaf.
-
-### Installation
-
-**Paquet fourni : `leaf-0.1.0.beta.1-14-x86_64.pkg.tar.zst`**, avec l'archive `leaf-ogu-docs.zip` (README, `MEMO-TECHNIQUE.md`, `leaf-ogu.patch`, catalogue `fr.po`, icônes). Dépendances optdepend : `tesseract` + `tesseract-data-fra` (lecture du texte des images et des PDF), `poppler` + `poppler-glib` (ouverture des PDF, livret).
-
-```fish
-sudo pacman -U "Ressources/Applis vibe codées en Libadwaita/02-Bureautique-et-redaction/Leaf/leaf-0.1.0.beta.1-14-x86_64.pkg.tar.zst"
-```
-
-La commande est `leaf` ; app id `io.github.frandavid100.leaf`. Depuis la racine du dépôt, l'équivalent du dossier pour résoudre les dépendances OCR :
+La commande est `dactylo` ; app id `io.github.frandavid100.leaf`. Depuis la racine du dépôt, l'équivalent du dossier pour résoudre les dépendances OCR :
 
 ```fish
 sudo pacman -S --needed poppler poppler-glib tesseract tesseract-data-fra

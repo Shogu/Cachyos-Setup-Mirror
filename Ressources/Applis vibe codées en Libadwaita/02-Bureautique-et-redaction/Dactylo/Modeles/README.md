@@ -1,4 +1,4 @@
-# Modèles Dactylo 0.8.0
+# Modèles Dactylo
 
 Le dépôt contient l’archive **`Modèles de cours en docx (Dactylo).tar.xz`**, qui regroupe quatre modèles pédagogiques préétablis :
 
@@ -15,4 +15,4 @@ Le dépôt contient l’archive **`Modèles de cours en docx (Dactylo).tar.xz`**
 4. Utiliser la fonction d’importation de modèle et sélectionner les fichiers DOCX extraits.
 5. Si souhaité, définir le modèle de démarrage dans les préférences.
 
-Les modèles importés par l’ancien build sont conservés dans `~/.local/share/samizdat/modeles` ; le chemin du build Dactylo reste à confirmer. Les fichiers présents dans le dépôt ne sont pas importés automatiquement par l’application.
+Les modèles importés sont conservés dans le dossier des modèles configuré dans les préférences de Dactylo (via le menu principal → Préférences → Nouveaux documents → dossier des modèles). Les fichiers présents dans le dépôt ne sont pas importés automatiquement par l’application.

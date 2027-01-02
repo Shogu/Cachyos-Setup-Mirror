@@ -4,7 +4,11 @@ Ce dossier accueille le paquet Arch compilé **nautilus-tools-ogu**. Déposer ic
 
 L'extension, native (une bibliothèque `libnautilus-tools-ogu.so`), ajoute les actions suivantes à Nautilus.
 
-Version fournie : **0.12.1** (paquet `nautilus-tools-ogu-0.12.1-1-x86_64.pkg.tar.zst`, sources `nautilus-tools-ogu-0.12.1-sources.tar.gz`).
+Version fournie : **0.12.2** (paquet `nautilus-tools-ogu-0.12.2-1-x86_64.pkg.tar.zst`, sources `nautilus-tools-ogu-0.12.2-sources.tar.gz`).
+
+### Fichiers cachés masqués à l'ouverture (0.12.2)
+
+Les fichiers cachés sont masqués à chaque ouverture de Fichiers, même s'ils étaient affichés (<kbd>Ctrl</kbd>+<kbd>H</kbd>) à la fermeture : fermer la dernière fenêtre suffit, même si Nautilus reste lancé en arrière-plan. Les fenêtres « Ouvrir » / « Enregistrer » des applis GTK 4 partagent ce réglage et repartent masquées aussi. Un interrupteur **« Fichiers cachés masqués à l'ouverture »** se trouve dans Préférences › Outils › Navigation.
 
 ### Arborescence de la barre latérale (0.12)
 

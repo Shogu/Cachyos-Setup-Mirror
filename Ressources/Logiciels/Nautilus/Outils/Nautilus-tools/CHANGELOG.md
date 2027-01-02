@@ -1,3 +1,8 @@
+## 0.12.2
+
+- Fichiers cachés masqués à chaque ouverture de Fichiers, même s'ils étaient affichés (Ctrl+H) à la fermeture. Fermer la dernière fenêtre suffit, même si Nautilus reste lancé en arrière-plan. Les fenêtres « Ouvrir » / « Enregistrer » des applis GTK 4 partagent ce réglage et repartent masquées aussi.
+- Interrupteur « Fichiers cachés masqués à l'ouverture » dans Préférences › Outils › Navigation.
+
 ## 0.12.1
 
 - Arborescence de la barre latérale : la ligne du dossier ouvert est en surbrillance, du même gris qu'un favori sélectionné. Si ce dossier est replié, rien n'est mis en évidence et rien ne se déplie tout seul, comme dans Nautilus.
